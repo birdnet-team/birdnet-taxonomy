@@ -43,7 +43,7 @@ HOST_NAME=https://birdnet.cornell.edu
 
 1. Update or collect raw source data as needed.
 2. Rebuild metadata with `python -m build.metadata` or `python -m build.metadata --merge-only`.
-3. If description coverage changed, run `python -m utils.audit_descriptions --output dev/description_audit.csv` or the same command against `dev/BirdNET_Taxonomy_<version>.json`.
+3. If description coverage changed, run `python -m utils.audit_descriptions --output dev/description_audit.csv` or the same command against `dev/BirdNET+_Taxonomy_<version>.json`.
 4. If image behavior changed, run `python -m collectors.images` or test the image proxy directly.
 5. Verify the resulting files in `dist/` or `dev/`.
 6. Update documentation when behavior or contributor workflow changes.
@@ -59,7 +59,9 @@ AviList is the bird authority: bird records use the AviList scientific name,
 and iNat taxa AviList lumps or treats as subspecies are folded into the AviList
 species as aliases. When a bird is renamed by an AviList release, update
 references to it in `overrides/*.csv` to the new name (the build fails on
-unknown names), keeping the old name as an alias where it helps lookups.
+unknown names). The old name must stay an alias: the record takes over its BirdNET ID
+through it, and the build fails when a record with an ID disappears and no record holds
+its name as an alias. See [BirdNET IDs](docs/metadata.md#birdnet-ids).
 
 After collector changes or new source releases, check the build output for:
 `Identifiers shared by several records` (must be 0; the build fails otherwise),
@@ -72,7 +74,11 @@ Stale shared IDs in cached raw data can be re-resolved with
 Non-species sound classes are the only exception. Add them to
 `overrides/sound_classes.csv`, not in biological taxonomy or priority-species
 overrides. These records use the English display name as `scientific_name` and
-must carry `record_type: sound_class` in built metadata.
+must carry `record_type: sound_class` in built metadata. To rename a class, change
+`name` and put the former name in `scientific_aliases`, so it keeps its BirdNET ID.
+Localized names go in `overrides/sound_class_names.csv` (`name`, `locale`,
+`common_name`, `source`). Set `source` to `reviewed` for a name you checked; rows marked
+`llm` are machine translations that still need a review.
 
 Scientific and common names must be canonical display names. Do not use
 parenthetical qualifiers, bracketed notes, slash alternatives, or informal
@@ -81,7 +87,7 @@ part of the accepted name.
 
 ## Manual Overrides
 
-Community-maintained manual overrides live in `overrides/species_overrides.csv` and are applied during `python -m build.metadata`. They are tracked in Git and always take precedence over fetched image data. Current support covers image replacement and manual crop anchoring.
+Community-maintained manual overrides live in `overrides/species_overrides.csv` and are applied during `python -m build.metadata`. They are tracked in Git and always take precedence over fetched data. Current support covers image replacement, manual crop anchoring, and replacement GBIF and eBird identifiers.
 
 Rules:
 
@@ -89,6 +95,7 @@ Rules:
 - If any of `image_url`, `image_author`, `image_license`, or `image_source` is set, all four are required.
 - `image_crop_anchor` is optional and must be an integer from `1` to `9`: a 3×3 grid position that bypasses smart crop, where `5` is center crop, `3` is top-right, `7` is bottom-left, etc.
 - `gbif_id` is optional and replaces a wrong GBIF key, such as a homonym in another kingdom. Say why in `notes`.
+- `ebird_code` is optional and gives the code of the eBird subspecies group that matches a species eBird does not rank as one. Say why in `notes`.
 - `source_url` and `notes` are optional but useful for review.
 
 The build fails on invalid anchors, duplicate rows, partial image overrides, or unknown species names.

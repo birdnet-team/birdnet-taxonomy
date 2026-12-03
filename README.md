@@ -14,7 +14,7 @@
 
 Pipeline for collecting and merging species metadata from multiple sources. Covers birds, mammals, insects, reptiles, amphibians, fish, spiders, crustaceans, and reviewed non-species sound classes.
 
-Current working taxonomy version: `v0.5-Nov2026`.
+Current working taxonomy version: `v0.6-Dec2026`.
 
 **Important note: While still in development (i.e., all releases prior to 1.0), species IDs may change. We will freeze species IDs upon official release.**
 
@@ -107,7 +107,7 @@ See also the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 The **code** in this repository is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-The **taxonomy data**, meaning `BirdNET_Taxonomy_<version>.csv` and `.json`, is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE-DATA.md](LICENSE-DATA.md) for what that covers and how to credit the sources.
+The **taxonomy data**, meaning `BirdNET+_Taxonomy_<version>.csv` and `.json`, is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE-DATA.md](LICENSE-DATA.md) for what that covers and how to credit the sources.
 
 Neither license covers the **images**, which the data only links to. Each image has its own license and author (`image_license` and `image_author`), and most restrict reuse: more than 60% are non-commercial, and about 15% are © Macaulay Library.
 

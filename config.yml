@@ -4,11 +4,11 @@
 # locales, taxon groups, API settings, etc.
 
 taxonomy:
-  version: "v0.5-Nov2026"
+  version: "v0.6-Dec2026"
 
-# BirdNET ID ranges (BN + 5 digits, inclusive). --reassign-ids numbers each
-# range alphabetically by scientific name; normal builds append new species
-# after the highest ID in their range.
+# BirdNET ID ranges (BN + 5 digits, inclusive). An ID never moves to another
+# record; a new record gets the next number after the highest ID ever used in
+# its range.
 birdnet_ids:
   birds: [1, 19999]
   non_birds: [20000, 89999]
@@ -134,8 +134,8 @@ translation:
     zh_TRA: "zh"
 
 # Offline build-time metadata quality pruning.
-# Scores are computed before BirdNET IDs are assigned; dropped species do not
-# receive IDs in the generated registry when --reassign-ids is used.
+# Scores are computed before BirdNET IDs are assigned, so a dropped species
+# never gets one.
 metadata_quality:
   enabled: true
   min_score: 20
@@ -152,7 +152,7 @@ metadata_quality:
   # marked low_resource instead.
   keep_registered: true
 
-# Release CSV export (dist/BirdNET_Taxonomy_<version>.csv). The JSON carries every
+# Release CSV export (dist/BirdNET+_Taxonomy_<version>.csv). The JSON carries every
 # locale; the CSV gets one common_name_<locale> column per locale listed here,
 # so the column set stays stable when locale coverage shifts between builds.
 csv_export:
@@ -192,7 +192,7 @@ csv_export:
     - tr
     - uk
     - zh
-    - zh-CN
+    - zh_CN
 
 # AviList checklist download
 avilist:
@@ -207,7 +207,7 @@ avilist:
 # Default models per provider (override with `model:`):
 #   gemini:    gemini-3.1-flash-lite
 #   openai:    gpt-4o-mini
-#   anthropic: claude-haiku-4-5-20251001
+#   anthropic: claude-sonnet-5-5
 llm:
   enabled: true           # merge translate_data.json descriptions into the build
   provider: "auto"        # auto-detect from .env; or "gemini"/"openai"/"anthropic"

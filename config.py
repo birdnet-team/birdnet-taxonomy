@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_FILE = ROOT / "config.yml"
-RELEASE_PREFIX = "BirdNET_Taxonomy_"
+RELEASE_PREFIX = "BirdNET+_Taxonomy_"
 
 
 def load_config() -> dict:
@@ -52,6 +52,11 @@ def release_file(directory: Path, extension: str) -> Path:
     return directory / f"{RELEASE_PREFIX}{get_taxonomy_version()}.{extension}"
 
 
+def id_changes_file(directory: Path) -> Path:
+    """Path of the release's list of BirdNET ID changes since the previous version."""
+    return directory / f"{RELEASE_PREFIX}{get_taxonomy_version()}_id_changes.csv"
+
+
 # Map locale codes to human-readable language names.
 # Used by Claude translations, the web UI, and anywhere a display name is needed.
 LOCALE_NAMES: dict[str, str] = {
@@ -76,7 +81,7 @@ LOCALE_NAMES: dict[str, str] = {
     "sk": "Slovak", "sl": "Slovenian", "sq": "Albanian", "sr": "Serbian",
     "sv": "Swedish", "sw": "Swahili", "ta": "Tamil", "te": "Telugu",
     "th": "Thai", "tr": "Turkish", "uk": "Ukrainian", "vi": "Vietnamese",
-    "zh": "Chinese (Simplified)", "zh_TRA": "Chinese (Traditional)",
+    "zh": "Chinese (Simplified)", "zh_CN": "Chinese (China)", "zh_TRA": "Chinese (Traditional)",
     "zu": "Zulu",
 }
 

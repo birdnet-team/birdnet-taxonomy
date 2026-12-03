@@ -144,6 +144,8 @@ def audit_records(records: list[dict[str, Any]],
             value = record.get(field)
             if value not in (None, ""):
                 id_owners[(field, str(value))].append(rec_id)
+        for code in record.get("ebird_code_aliases") or []:
+            id_owners[("ebird_code", str(code))].append(rec_id)
         common = str(record.get("common_name") or "").strip().lower()
         if common and common != sci.lower():
             common_name_owners[common].append(rec_id)

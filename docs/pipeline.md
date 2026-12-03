@@ -17,7 +17,7 @@ Run collectors in order — later steps depend on earlier output. All scripts ar
 | 9. Avicommons | `python -m collectors.avicommons` | `raw_data/avicommons_data.json` |
 | 10. Sound Classes | `python -m collectors.sound_classes` | `raw_data/sound_classes.json` |
 | 11. LLM Translation (optional) | `python -m collectors.translate` | `raw_data/translate_data.json` |
-| 12. Build | `python -m build.metadata` | `dist/BirdNET_Taxonomy_<version>.{json,csv,zip}`, `raw_data/taxonomy.json` |
+| 12. Build | `python -m build.metadata` | `dist/BirdNET+_Taxonomy_<version>.{json,csv,zip}`, `dist/BirdNET+_Taxonomy_<version>_id_changes.csv`, `raw_data/taxonomy.json` |
 | 13. Images (optional) | `python -m collectors.images` | `dist/images/` (`--dev` → `dev/images/`) |
 
 Steps 1–2 collect taxonomy. Steps 3–4 enrich species with common names, external identifiers, and Wikidata images. Step 5 fetches localized Wikipedia summaries. Steps 6–8 discover Macaulay Library taxon codes, Xeno-Canto name mappings, and observation.org species IDs for cross-referencing audio sources. Step 9 downloads the Avicommons bird photo index, referenced next to each bird's own image. Step 10 collects configured non-species sound classes and their Wikidata labels/Wikimedia images. Step 11 is optional LLM-based translation and description shortening (`llm.enabled` in `config.yml` decides whether the build uses its text). Step 12 merges everything into the final output — no API calls, purely offline — and also writes `raw_data/taxonomy.json`, which later collector runs use as their species list. Step 13 downloads and crops images for the built species list.
@@ -235,7 +235,9 @@ Collects the non-species sound classes in `overrides/sound_classes.csv`. Each ro
 (`name`, `group`, `wikidata_qid`, `audioset_id`, `parent`, `image_file`, `aliases`,
 `scientific_aliases`, `description`) uses its English common name as the final
 `scientific_name`. The collector fetches localized labels from Wikidata and uses a
-licensed Wikimedia Commons image when available. SVG files are skipped.
+licensed Wikimedia Commons image when available. SVG files are skipped. The
+localized names in `overrides/sound_class_names.csv` replace the Wikidata labels in the
+build; its `source` column tells reviewed names from LLM translations.
 Set `image_file` to a Commons filename to override the Wikidata P18 image for a
 specific class. Use `overrides/species_overrides.csv` for fixed crop anchors.
 Classes cover machines and tools, music, geophony, human sounds, and a few top-level
@@ -278,7 +280,7 @@ LLM output is stored in `translate_data.json` and overlaid on Wikipedia extracts
 ```
 GEMINI_API_KEY=...        # gemini-3.1-flash-lite (default for Gemini)
 OPENAI_API_KEY=...        # gpt-4o-mini (default for OpenAI)
-ANTHROPIC_API_KEY=...     # claude-haiku-4-5-20251001 (default for Anthropic)
+ANTHROPIC_API_KEY=...     # claude-sonnet-5-5 (default for Anthropic)
 ```
 
 Override the provider or model per run:
@@ -290,7 +292,7 @@ python -m collectors.translate --provider openai --model gpt-4o
 
 **Target locales:** de, fr, it, es, cs, pt, ru, pl, nl (configurable under `llm.locales` in `config.yml`; English fallbacks are written separately).
 
-LLM descriptions are merged into the build while `llm.enabled` is true in `config.yml` (as in the current configuration and the v0.5 release); set it to `false` to build from Wikipedia texts only.
+LLM descriptions are merged into the build while `llm.enabled` is true in `config.yml` (as in the current configuration and the releases since v0.5); set it to `false` to build from Wikipedia texts only.
 
 | Flag | Description |
 |------|-------------|
@@ -348,7 +350,6 @@ Output fields, quality filtering, and BirdNET IDs are covered in [metadata.md](m
 | `--dev` | Write to dev/ instead of dist/ |
 | `--merge-only` | Skip taxonomy rebuild, re-merge only |
 | `--no-zip` | Skip zip archive creation |
-| `--reassign-ids` | Regenerate all BirdNET IDs from scratch (pre-release only) |
 | `--strict-validation` | Fail if release-gate metadata audit findings remain |
 | `--dry-run` | Show stats without writing |
 
@@ -411,6 +412,7 @@ config.py                  # Configuration helpers for config.yml access
 config.yml                 # Project settings: taxonomy version, groups, filters, API params
 requirements.txt           # Python dependencies
 bn_ids.json                # Persistent BirdNET species ID registry (git-tracked)
+bn_id_changes.csv          # BirdNET ID changes per version since v0.5 (git-tracked)
 build/
     metadata.py            # Merge collected sources into final metadata outputs
 collectors/
@@ -436,9 +438,12 @@ overrides/
     description_overrides.csv  # Git-tracked rejected articles and text fixes
     label_aliases.csv      # Git-tracked reviewed name aliases
     priority_species.csv   # Git-tracked reviewed taxonomy additions
+    retired_ids.csv        # Git-tracked records retired without a successor alias
+    sound_class_names.csv  # Git-tracked localized sound class names
     sound_classes.csv      # Git-tracked reviewed non-species sound classes
     species_aliases.csv    # Git-tracked manual scientific-name aliases
-    species_overrides.csv  # Git-tracked manual image and crop overrides
+    species_overrides.csv  # Git-tracked manual image, crop, and identifier overrides
+    split_from.csv         # Git-tracked former names of split species
 raw_data/                  # Cached upstream source payloads and intermediate collector output
 utils/
     audit_descriptions.py  # Focused description coverage report

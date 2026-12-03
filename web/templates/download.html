@@ -133,11 +133,21 @@
     <div class="dl-card">
         <h3>ZIP</h3>
         <div class="dl-desc">
-            Both CSV and JSON bundled in a single compressed archive.
+            CSV, JSON, and the list of BirdNET ID changes bundled in a single
+            compressed archive.
         </div>
         {% if zip_size %}<div class="dl-meta">{{ zip_size }}</div>{% endif %}
         <a href="{{ base }}/api/download/zip" class="dl-btn">Download ZIP</a>
     </div>
+</div>
+
+<div class="dl-info" style="margin-bottom: 1.5rem;">
+    <h3>BirdNET ID changes</h3>
+    <p>
+        A BirdNET ID never moves to another species. Each version comes with a
+        <a href="{{ base }}/api/download/id-changes">list of ID changes</a> since the
+        previous one: records added, renamed, retired, lumped, or split.
+    </p>
 </div>
 
 <div class="dl-info">

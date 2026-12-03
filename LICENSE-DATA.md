@@ -1,6 +1,6 @@
 # Data License
 
-The BirdNET+ Taxonomy data files, `BirdNET_Taxonomy_<version>.csv` and `.json`,
+The BirdNET+ Taxonomy data files, `BirdNET+_Taxonomy_<version>.csv` and `.json`,
 are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
 License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0).
 
@@ -20,7 +20,7 @@ credit, indicate any changes, and distribute your adaptations under the same lic
 ## Credit
 
 Please credit the version you used, for example:
-*BirdNET+ Taxonomy v0.5-Nov2026, https://birdnet.cornell.edu/taxonomy, CC BY-SA 4.0*.
+*BirdNET+ Taxonomy v0.6-Dec2026, https://birdnet.cornell.edu/taxonomy, CC BY-SA 4.0*.
 
 The data draws on these sources:
 

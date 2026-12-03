@@ -416,7 +416,9 @@ def cache_put(key: Path, value):
 LOCALE_NORMALIZE: dict[str, str] = {
     "nb": "no",
     "pt-br": "pt",
-    "zh-cn": "zh-CN",  # Wikidata lower-cases the region; iNat uses zh-CN
+    # Region variants use an underscore, like eBird's es_ES and pt_PT.
+    "zh-cn": "zh_CN",  # Wikidata
+    "zh-CN": "zh_CN",  # iNat
 }
 
 # Acceptable photo licenses (CC variants, public domain, GFDL).
