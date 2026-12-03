@@ -121,13 +121,13 @@ All list/search endpoints (`/api/species`, `/api/search`) support these paramete
 | `fields` | `?fields=scientific_name,common_name` | Return only specified fields (comma-separated) |
 | `exclude` | `?exclude=common_names,descriptions` | Return all fields except these |
 | `locale` | `?locale=en,de,fr` | Filter `common_names` and `descriptions` to specific locales |
-| `sort` | `?sort=-commonness` | Sort by field; prefix `-` for descending. Records without a value come last. `training_hours` sorts by the training audio of the first configured model |
+| `sort` | `?sort=-commonness` | Sort by field; prefix `-` for descending. Records without a value come last. `training_hours` sorts by the training audio of the model named by `model`, or the first configured model |
 | `group` | `?group=Aves` | Filter by taxon group |
 | `order`, `family`, `genus` | `?family=Turdidae` | Filter by taxonomic order, family, or genus |
 | `has_image` | `?has_image=true` | Filter species with/without images |
 | `has_description` | `?has_description=true` | Filter species with/without English description |
 | `description_source` | `?description_source=llm,wikipedia` | Filter by description source |
-| `model` | `?model=birdnet_v3.0` | Only records that are a class of this model, by its name or key |
+| `model` | `?model=birdnet_v3.0` | Only records that are a class of this model, by its name or key; an unknown model returns HTTP 400 |
 | `min_training_hours` | `?min_training_hours=10` | Minimum hours of training audio in the model named by `model`, or the first configured model |
 | `max_training_hours` | `?max_training_hours=1` | Maximum hours; records without training audio are left out |
 | `min_commonness` | `?min_commonness=80` | Minimum `commonness` (0–100) |

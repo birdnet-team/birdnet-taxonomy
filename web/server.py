@@ -47,6 +47,7 @@ from config import (
 )
 
 _taxonomy_version = get_taxonomy_version()
+_models = get_models()  # read once, like the data: a config change needs a restart
 
 
 # ---------------------------------------------------------------------------
@@ -739,12 +740,15 @@ async def home(request: FRequest, q: str = "", group: str = "",
 
     results = _filter_species(results, order=order, family=family, genus=genus)
 
-    # `model` is a model key: only the classes of that model.
-    models = get_models()
-    model_name = _model_name(model)
-    if model and model_name:
+    # `model` is a model key: only the classes of that model. An unknown key
+    # filters nothing, and hours then refer to the first model.
+    models = _models
+    if _model_name(model) and model:
         results = [r for r in results
-                   if (r.get("models") or {}).get(model_name, {}).get("in_model")]
+                   if (r.get("models") or {}).get(_model_name(model), {}).get("in_model")]
+    else:
+        model = ""
+    model_name = _model_name(model)
     low, high = HOURS_RANGES.get(hours, (None, None))
     if low is not None:
         results = [r for r in results
@@ -765,7 +769,8 @@ async def home(request: FRequest, q: str = "", group: str = "",
     elif sort == "bn":
         results = sorted(results, key=lambda r: r.get("birdnet_id") or "")
     elif sort in ("hours", "hours-asc"):
-        results = _sort_species(results, "-training_hours" if sort == "hours" else "training_hours")
+        results = _sort_species(results, "-training_hours" if sort == "hours" else "training_hours",
+                                model_name)
 
     total = len(results)
     total_hours = sum(_training_hours(r, model_name) or 0 for r in results)
@@ -991,11 +996,10 @@ HOURS_RANGES = {
 
 def _model_name(model: str = "") -> str:
     """Name of the model given by name or key; the first configured model by default."""
-    models = get_models()
-    for m in models:
+    for m in _models:
         if model.lower() in (m["name"].lower(), m["key"].lower()):
             return m["name"]
-    return models[0]["name"] if models and not model else ""
+    return _models[0]["name"] if _models and not model else ""
 
 
 def _training_hours(rec: dict, model_name: str) -> float | None:
@@ -1043,6 +1047,9 @@ def _filter_species(data: list[dict], *,
             result = [r for r in result if (r.get(rank) or "").lower() == value.lower()]
 
     model_name = _model_name(model)
+    if model and not model_name:
+        raise HTTPException(400, f"Unknown model '{model}'. Use: "
+                                 f"{', '.join(m['key'] for m in _models)}")
     if model:
         result = [r for r in result
                   if (r.get("models") or {}).get(model_name, {}).get("in_model")]
@@ -1065,8 +1072,10 @@ def _filter_species(data: list[dict], *,
     return result
 
 
-def _sort_species(data: list[dict], sort: str) -> list[dict]:
-    """Sort species list by field name.  Prefix with ``-`` for descending."""
+def _sort_species(data: list[dict], sort: str, model_name: str = "") -> list[dict]:
+    """Sort species list by field name.  Prefix with ``-`` for descending.
+
+    ``training_hours`` sorts by the hours in ``model_name``, by default the first model."""
     if not sort:
         return data
     desc = sort.startswith("-")
@@ -1081,8 +1090,7 @@ def _sort_species(data: list[dict], sort: str) -> list[dict]:
         return (0, str(v).lower())
 
     if key == "training_hours":
-        # Of the first configured model.
-        name = _model_name()
+        name = model_name or _model_name()
         present = [r for r in data if _training_hours(r, name) is not None]
         return (sorted(present, key=lambda r: _training_hours(r, name), reverse=desc)
                 + [r for r in data if _training_hours(r, name) is None])
@@ -1165,7 +1173,7 @@ async def api_stats():
                                            if (e := (r.get("models") or {}).get(m["name"])) and e["in_model"]]),
                 "training_hours": round(sum(e["training_hours"] for e in entries), 1),
             }
-            for m in get_models()
+            for m in _models
         },
     }
 
@@ -1230,7 +1238,7 @@ async def api_search(
         min_training_hours=min_training_hours, max_training_hours=max_training_hours,
         min_commonness=min_commonness, max_commonness=max_commonness,
     )
-    results = _sort_species(results, sort)
+    results = _sort_species(results, sort, _model_name(model))
 
     total = len(results)
     start = (page - 1) * per_page
@@ -1312,7 +1320,7 @@ async def api_species_list(
         min_training_hours=min_training_hours, max_training_hours=max_training_hours,
         min_commonness=min_commonness, max_commonness=max_commonness,
     )
-    data = _sort_species(data, sort)
+    data = _sort_species(data, sort, _model_name(model))
 
     total = len(data)
     start = (page - 1) * per_page

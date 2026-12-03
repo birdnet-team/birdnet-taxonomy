@@ -765,6 +765,9 @@ def assign_lineage(records: list[dict], cfg: dict, bird_splits: dict[str, str]) 
         if is_sound_class_record(rec):
             rec.update({rank: "" for rank in LINEAGE_RANKS})
             rec["audioset_path"] = audioset.get(name, [])
+            if rec.get("audioset_id") and not rec["audioset_path"]:
+                raise ValueError(f"No AudioSet path for '{name}' ({rec['audioset_id']}); "
+                                 f"run `python -m collectors.sound_classes` to fetch the ontology")
             continue
         if rec["taxon_group"] == "Aves":
             source = avilist.get(name) or avilist.get(bird_splits.get(name, "")) or {}
@@ -790,7 +793,8 @@ def assign_lineage(records: list[dict], cfg: dict, bird_splits: dict[str, str]) 
         raise ValueError(f"No class or family for {len(missing)} species; fetch it with "
                          f"`python -m collectors.inat --lineage-only` or add it to "
                          f"{LINEAGE_FILE}: {', '.join(missing[:20])}")
-    print(f"  Lineage: {len(records) - len(pending)} from the sources, "
+    species = sum(not is_sound_class_record(rec) for rec in records)
+    print(f"  Lineage: {species - len(pending) - len(overrides)} species from the sources, "
           f"{len(pending)} from a species of the same genus, {len(overrides)} reviewed; "
           f"{len(audioset)} sound classes with an AudioSet path")
 
@@ -809,9 +813,10 @@ def load_model_classes() -> dict[str, dict[str, dict]]:
                     hours = float(row.get("training_hours") or "")
                 except ValueError:
                     hours = -1.0
-                if in_model not in ("0", "1") or hours < 0:
-                    raise ValueError(f"{path}: line {line_no}: in_model must be 0 or 1 and "
-                                     f"training_hours a number")
+                if (not re.fullmatch(r"BN\d{5}", bn_id) or in_model not in ("0", "1")
+                        or not 0 <= hours < float("inf")):
+                    raise ValueError(f"{path}: line {line_no}: needs a BirdNET ID, in_model 0 or 1 "
+                                     f"and training_hours as a number")
                 if model["name"] in result.get(bn_id, {}):
                     raise ValueError(f"{path}: line {line_no}: duplicate BirdNET ID '{bn_id}'")
                 result.setdefault(bn_id, {})[model["name"]] = {
@@ -840,6 +845,10 @@ def load_sound_class_names(classes: set[str]) -> dict[str, dict[str, str]]:
                                  f"duplicate locale '{locale}' for '{name}'")
             if not is_clean_common_name(value):
                 raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: invalid name '{value}'")
+            # A broken translation: Latin letters inside a word of another script.
+            scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in value if ch.isalpha()}
+            if "LATIN" in scripts and len(scripts) > 1:
+                raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: '{value}' mixes scripts")
             if (row.get("source") or "").strip() not in ("reviewed", "llm"):
                 raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: source must be "
                                  f"'reviewed' or 'llm'")
@@ -2077,6 +2086,9 @@ def _assign_bn_ids(records: list[dict]) -> dict:
 
     The changes since the previous version are derived again on every build of
     the current version, so the log holds one net row per ID and version.
+    An ID added by an earlier build of the current version stays with its
+    record too: it follows a rename, and when the record leaves again the ID is
+    logged as withdrawn and never given to another record.
     Returns the registry and log to save once the build has passed its audit.
     """
     version = str(load_config().get("taxonomy", {}).get("version", "")).strip()
@@ -2088,19 +2100,29 @@ def _assign_bn_ids(records: list[dict]) -> dict:
 
     # State at the previous version: undo the rows of the current one.
     base = {num: name for name, num in registry.items()}
+    # Added and removed again within the current version: number → name.
+    withdrawn: dict[int, str] = {}
     for row in current:
         num = int(row["birdnet_id"][2:])
-        if row["change"] in ("added", "split_from", "restored"):
+        if row["change"] == "withdrawn":
+            withdrawn[num] = row["old_scientific_name"]
+        elif row["change"] in ("added", "split_from", "restored"):
             base.pop(num, None)
         else:  # renamed, lumped_into, retired
             base[num] = row["old_scientific_name"]
     retired: dict[int, str] = {}
+    reserved: set[int] = set()  # withdrawn in an earlier version
     for row in earlier:
         num = int(row["birdnet_id"][2:])
         if row["change"] in ("retired", "lumped_into"):
             retired[num] = row["old_scientific_name"]
         elif row["change"] == "restored":
             retired.pop(num, None)
+        elif row["change"] == "withdrawn":
+            reserved.add(num)
+    # Added by an earlier build of the current version: name → number.
+    provisional = {name: num for name, num in registry.items() if num not in base}
+    provisional.update({name: num for num, name in withdrawn.items()})
     base_by_name = {name: num for num, name in base.items()}
     retired_by_name = {name: num for num, name in retired.items()}
 
@@ -2117,21 +2139,31 @@ def _assign_bn_ids(records: list[dict]) -> dict:
         raise SystemExit(f"BirdNET IDs outside their range for {len(outside)} records "
                          f"(e.g. {outside[0]})")
     vanished = {name: num for name, num in base_by_name.items() if name not in by_name}
-    used = set(base) | set(retired)
+    released = set(base) | set(retired)
+    left = {name: num for name, num in provisional.items() if name not in by_name}
     pending: list[str] = []
     for name in sorted(n for n in by_name if n not in assigned):
-        former = sorted((vanished[a], a) for a in by_name[name].get("scientific_name_aliases", [])
+        aliases = by_name[name].get("scientific_name_aliases", [])
+        former = sorted((vanished[a], a) for a in aliases
                         if a in vanished and in_range(name, vanished[a]))
+        renamed = sorted((left[a], a) for a in aliases if a in left and in_range(name, left[a]))
         if former:  # renamed: the ID follows the name it is now an alias of
             assigned[name] = former[0][0]
             del vanished[former[0][1]]
         elif name in retired_by_name and in_range(name, retired_by_name[name]):
             assigned[name] = retired_by_name[name]
-        elif name in registry and registry[name] not in used and in_range(name, registry[name]):
-            assigned[name] = registry[name]  # added by an earlier build of this version
+        elif (name in provisional and provisional[name] not in released
+              and in_range(name, provisional[name])):
+            assigned[name] = provisional[name]  # added by an earlier build of this version
+        elif renamed:  # added and renamed within this version
+            assigned[name] = renamed[0][0]
+            del left[renamed[0][1]]
         else:
             pending.append(name)
-    used |= set(assigned.values())
+    # A number is never given twice, whether released, withdrawn, or added by
+    # an earlier build of this version.
+    still_withdrawn = {num: name for name, num in left.items() if num not in assigned.values()}
+    used = released | reserved | set(provisional.values()) | set(assigned.values())
     for kind, (lo, hi) in ranges.items():
         next_id = max((num for num in used if lo <= num <= hi), default=lo - 1) + 1
         for name in pending:
@@ -2201,6 +2233,9 @@ def _assign_bn_ids(records: list[dict]) -> dict:
         rows.append({"birdnet_id": _bn(num), "change": change,
                      "related_id": _bn(assigned[successor]) if successor else "",
                      "old_scientific_name": name, "new_scientific_name": successor})
+    for num, name in still_withdrawn.items():
+        rows.append({"birdnet_id": _bn(num), "change": "withdrawn", "related_id": "",
+                     "old_scientific_name": name, "new_scientific_name": ""})
     rows.sort(key=lambda row: row["birdnet_id"])
     if len(set(assigned.values())) != len(assigned):
         raise SystemExit("BirdNET ID assigned to two records")
@@ -3167,7 +3202,26 @@ def build_metadata(taxonomy: dict, wiki: dict,
 
     # Models that have the record as a class, with their training data
     model_classes = load_model_classes()
-    unknown_ids = sorted(set(model_classes) - {r["birdnet_id"] for r in records})
+    record_ids = {r["birdnet_id"] for r in records}
+    # A class whose ID was lumped or retired since counts for the record that replaced it.
+    successor = {row["birdnet_id"]: row["related_id"] for row in id_state["log"]
+                 if row["change"] in ("lumped_into", "retired") and row["related_id"]}
+    for bn_id in sorted(set(model_classes) - record_ids):
+        target = bn_id
+        while target in successor and target not in record_ids:
+            target = successor[target]
+        if target not in record_ids:
+            continue
+        for name, entry in model_classes.pop(bn_id).items():
+            held = model_classes.setdefault(target, {}).get(name)
+            if held is None:
+                model_classes[target][name] = entry
+            elif entry["in_model"] and not held["in_model"]:
+                model_classes[target][name] = entry  # the model's class counts, not a dropped one
+            elif entry["in_model"] == held["in_model"]:
+                held["training_hours"] = round(held["training_hours"] + entry["training_hours"], 3)
+        print(f"  Model classes of {bn_id} moved to {target}")
+    unknown_ids = sorted(set(model_classes) - record_ids)
     if unknown_ids:
         raise ValueError(f"Model class files reference BirdNET IDs without a record: "
                          f"{', '.join(unknown_ids[:10])}")
