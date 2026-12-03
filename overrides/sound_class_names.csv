@@ -1253,7 +1253,7 @@ Burping,pt,Arroto,llm
 Burping,pt_PT,Arroto,llm
 Burping,ru,Отрыжка,llm
 Burping,sk,Grganie,llm
-Burping,sr,Podrigivanje,llm
+Burping,sr,Подригивање,llm
 Burping,sv,Rapning,llm
 Burping,tr,Geğirme,llm
 Burping,uk,Відрижка,llm
@@ -1475,7 +1475,7 @@ Child speech,ca,Parla infantil,llm
 Child speech,cs,Dětská řeč,llm
 Child speech,cy,Lleferydd plentyn,llm
 Child speech,da,Børnetale,llm
-Child speech,de,Kindersprache,llm
+Child speech,de,Kinderstimme,llm
 Child speech,es,Habla infantil,llm
 Child speech,es_EC,Habla infantil,llm
 Child speech,es_ES,Habla infantil,llm
@@ -1498,7 +1498,7 @@ Child speech,pt,Fala de criança,llm
 Child speech,pt_PT,Fala de criança,llm
 Child speech,ru,Детская речь,llm
 Child speech,sk,Detská reč,llm
-Child speech,sr,Дечји govor,llm
+Child speech,sr,Дечји говор,llm
 Child speech,sv,Barnprat,llm
 Child speech,tr,Çocuk konuşması,llm
 Child speech,uk,Дитяче мовлення,llm
@@ -1579,7 +1579,7 @@ Clapping,bg,Пляскане,llm
 Clapping,ca,Picar de mans,llm
 Clapping,cs,Tleskání,llm
 Clapping,cy,Clapio,llm
-Clapping,da,Klapren,llm
+Clapping,da,Klappen,llm
 Clapping,de,Klatschen,llm
 Clapping,es,Palmadas,llm
 Clapping,es_EC,Palmadas,llm
@@ -1820,7 +1820,7 @@ Cowbell,uk,Коров'ячий дзвінок,llm
 Cowbell,zh,牛铃,llm
 Cowbell,zh_CN,牛铃,llm
 Crash cymbal,ar,صنج كراش,llm
-Crash cymbal,bg,Крash чинел,llm
+Crash cymbal,bg,Краш чинел,llm
 Crash cymbal,ca,Plat crash,llm
 Crash cymbal,cs,Crash činel,llm
 Crash cymbal,cy,Symbal crash,llm
@@ -1988,7 +1988,7 @@ Cutlery,pt,Talheres,llm
 Cutlery,pt_PT,Talheres,llm
 Cutlery,ru,Столовые приборы,llm
 Cutlery,sk,Príbor,llm
-Cutlery,sr,Escајг,llm
+Cutlery,sr,Прибор за јело,llm
 Cutlery,sv,Bestick,llm
 Cutlery,tr,Çatal bıçak takımı,llm
 Cutlery,uk,Столові прибори,llm
@@ -2295,7 +2295,7 @@ Fart,hu,Fing,llm
 Fart,it,Scoreggia,llm
 Fart,ja,おなら,llm
 Fart,ko,방귀,llm
-Fart,lt,Prisikvempimas,llm
+Fart,lt,Bezdalas,llm
 Fart,nl,Scheet,llm
 Fart,no,Fis,llm
 Fart,pl,Pierdnięcie,llm
@@ -2381,7 +2381,7 @@ Female speech,zh,女声说话,llm
 Female speech,zh_CN,女声说话,llm
 Finger snapping,ar,طقطقة الأصابع,llm
 Finger snapping,bg,Щракане с пръсти,llm
-Finger snapping,ca,Piulada de dits,llm
+Finger snapping,ca,Espetec de dits,llm
 Finger snapping,cs,Lusknutí prsty,llm
 Finger snapping,cy,Clecian bysedd,llm
 Finger snapping,da,Fingerknips,llm
@@ -2455,18 +2455,18 @@ Gasp,ca,Esbufec,llm
 Gasp,cs,Zalapání po dechu,llm
 Gasp,cy,Ebychiad,llm
 Gasp,da,Gisp,llm
-Gasp,de,Keuchen,llm
-Gasp,es,Jadeo,llm
-Gasp,es_EC,Jadeo,llm
-Gasp,es_ES,Jadeo,llm
-Gasp,es_MX,Jadeo,llm
+Gasp,de,Nach Luft schnappen,llm
+Gasp,es,Grito ahogado,llm
+Gasp,es_EC,Grito ahogado,llm
+Gasp,es_ES,Grito ahogado,llm
+Gasp,es_MX,Grito ahogado,llm
 Gasp,et,Ahmimine,llm
 Gasp,fa,نفس‌نفس,llm
 Gasp,fi,Haukkominen,llm
-Gasp,fr,Halètement,llm
+Gasp,fr,Hoquet de surprise,llm
 Gasp,he,התנשפות,llm
 Gasp,hr,Dahtanje,llm
-Gasp,hu,Zihálás,llm
+Gasp,hu,Levegő után kapkodás,llm
 Gasp,it,Sussulto,llm
 Gasp,ja,息をのむ音,llm
 Gasp,ko,헐떡임,llm
@@ -2484,7 +2484,7 @@ Gasp,tr,Soluk alma,llm
 Gasp,uk,Ахання,llm
 Gasp,zh,倒吸气,llm
 Gasp,zh_CN,倒吸气,llm
-Giggle,ar,قهقهة,llm
+Giggle,ar,كركرة,llm
 Giggle,bg,Кикот,llm
 Giggle,ca,Rialleta,llm
 Giggle,cs,Chichotání,llm
@@ -2845,7 +2845,7 @@ Livestock,es,Ganado,llm
 Livestock,es_EC,Ganado,llm
 Livestock,es_ES,Ganado,llm
 Livestock,es_MX,Ganado,llm
-Livestock,et,Kodulinnud ja farmiloomad,llm
+Livestock,et,Kariloomad,llm
 Livestock,fa,دام,llm
 Livestock,fi,Karja,llm
 Livestock,fr,Bétail,llm
@@ -2864,7 +2864,7 @@ Livestock,pt_PT,Gado,llm
 Livestock,ru,Сельскохозяйственные животные,llm
 Livestock,sk,Hospodárske zvieratá,llm
 Livestock,sr,Домаће животиње,llm
-Livestock,sv,Husdjur,llm
+Livestock,sv,Boskap,llm
 Livestock,tr,Çiftlik hayvanları,llm
 Livestock,uk,Сільськогосподарські тварини,llm
 Livestock,zh,牲畜,llm
@@ -2910,7 +2910,7 @@ Male speech,ca,Parla masculina,llm
 Male speech,cs,Mužská řeč,llm
 Male speech,cy,Lleferydd gwrywaidd,llm
 Male speech,da,Mandlig tale,llm
-Male speech,de,Männliche Sprache,llm
+Male speech,de,Männerstimme,llm
 Male speech,es,Habla masculina,llm
 Male speech,es_EC,Habla masculina,llm
 Male speech,es_ES,Habla masculina,llm
@@ -2922,11 +2922,11 @@ Male speech,fr,Voix masculine parlée,llm
 Male speech,he,דיבור של גבר,llm
 Male speech,hr,Muški govor,llm
 Male speech,hu,Férfi beszéd,llm
-Male speech,it,Voce maschile parlata,llm
+Male speech,it,Parlato maschile,llm
 Male speech,ja,男性の話し声,llm
 Male speech,ko,남성 말소리,llm
 Male speech,lt,Vyro kalba,llm
-Male speech,nl,Mannelijke spraak,llm
+Male speech,nl,Mannenspraak,llm
 Male speech,no,Mannlig tale,llm
 Male speech,pl,Mowa mężczyzny,llm
 Male speech,pt,Fala masculina,llm
@@ -3265,11 +3265,11 @@ Ratchet,es,Trinquete,llm
 Ratchet,es_EC,Trinquete,llm
 Ratchet,es_ES,Carraca,llm
 Ratchet,es_MX,Matraca,llm
-Ratchet,et,Terav,llm
+Ratchet,et,Põrkmehhanism,llm
 Ratchet,fa,جغجغه ضامن‌دار,llm
 Ratchet,fi,Räikkä,llm
 Ratchet,fr,Cliquet,llm
-Ratchet,he,מנגנון may,llm
+Ratchet,he,מחגר,llm
 Ratchet,hr,Zapinjač,llm
 Ratchet,hu,Racsni,llm
 Ratchet,it,Cricchetto,llm
@@ -3471,10 +3471,10 @@ Screaming,cs,Ječení,llm
 Screaming,cy,Sgrechian,llm
 Screaming,da,Skrigen,llm
 Screaming,de,Schreien,llm
-Screaming,es,Gritos,llm
-Screaming,es_EC,Gritos,llm
-Screaming,es_ES,Gritos,llm
-Screaming,es_MX,Gritos,llm
+Screaming,es,Chillido,llm
+Screaming,es_EC,Chillido,llm
+Screaming,es_ES,Chillido,llm
+Screaming,es_MX,Chillido,llm
 Screaming,et,Karjumine,llm
 Screaming,fa,جیغ زدن,llm
 Screaming,fi,Kiljuminen,llm
@@ -3482,7 +3482,7 @@ Screaming,fr,Cris perçants,llm
 Screaming,he,צרחות,llm
 Screaming,hr,Vrištanje,llm
 Screaming,hu,Sikoltozás,llm
-Screaming,it,Urla,llm
+Screaming,it,Strillo,llm
 Screaming,ja,悲鳴,llm
 Screaming,ko,비명,llm
 Screaming,lt,Spiegimas,llm
@@ -3720,7 +3720,7 @@ Snare drum,es,Caja,llm
 Snare drum,es_EC,Tambor snare,llm
 Snare drum,es_ES,Caja,llm
 Snare drum,es_MX,Tarola,llm
-Snare drum,et,Väike trummi,llm
+Snare drum,et,Väike trumm,llm
 Snare drum,fa,درام اسنیر,llm
 Snare drum,fi,Virveli,llm
 Snare drum,fr,Caisse claire,llm
@@ -3785,7 +3785,7 @@ Speech,ca,Parla,llm
 Speech,cs,Řeč,llm
 Speech,cy,Lleferydd,llm
 Speech,da,Tale,llm
-Speech,de,Sprache,llm
+Speech,de,Sprechen,llm
 Speech,es,Habla,llm
 Speech,es_EC,Habla,llm
 Speech,es_ES,Habla,llm
@@ -4110,7 +4110,7 @@ Trumpet,fa,ترومپت,llm
 Trumpet,fi,Trumpetti,llm
 Trumpet,fr,Trompette,llm
 Trumpet,he,חצוצרה,llm
-Trumpet,hr,Truba,llm
+Trumpet,hr,Trublja,llm
 Trumpet,hu,Trombita,llm
 Trumpet,it,Tromba,llm
 Trumpet,ja,トランペット,llm
@@ -4370,7 +4370,7 @@ Yell,ru,Крик,llm
 Yell,sk,Krik,llm
 Yell,sr,Вика,llm
 Yell,sv,Vrål,llm
-Yell,tr,Bağırma,llm
+Yell,tr,Haykırış,llm
 Yell,uk,Крик,llm
 Yell,zh,叫喊,llm
 Yell,zh_CN,叫喊,llm
@@ -4605,7 +4605,7 @@ Plucked string instrument,hu,Pengetős hangszer,llm
 Plucked string instrument,it,Strumento a corde pizzicate,llm
 Plucked string instrument,ja,撥弦楽器,llm
 Plucked string instrument,ko,발현악기,llm
-Plucked string instrument,lt,Styginis skudurinis instrumentas,llm
+Plucked string instrument,lt,Gnaibomasis styginis instrumentas,llm
 Plucked string instrument,nl,Tokkelinstrument,llm
 Plucked string instrument,no,Strengeinstrument som plukkes,llm
 Plucked string instrument,pl,Instrument szarpany,llm
@@ -4701,7 +4701,7 @@ Woodwind instrument,es_EC,Instrumento de viento madera,llm
 Woodwind instrument,es_ES,Instrumento de viento madera,llm
 Woodwind instrument,es_MX,Instrumento de viento madera,llm
 Woodwind instrument,et,Puupuhkpill,llm
-Woodwind instrument,fa,ساز bادی چوبی,llm
+Woodwind instrument,fa,ساز بادی چوبی,llm
 Woodwind instrument,fi,Puupuhallin,llm
 Woodwind instrument,fr,Instrument à vent en bois,llm
 Woodwind instrument,he,כלי נשיפה מעץ,llm

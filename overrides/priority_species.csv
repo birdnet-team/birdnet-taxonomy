@@ -1555,7 +1555,7 @@ Modestana ebneri,Insecta,https://github.com/birdnet-team/species-data/issues/15,
 Poecilimon antalyaensis,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,1426196,10235519,
 Poecilimon veluchianus,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,1491077,1688301,
 Baetica ustulata,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,95037,1692648,
-Isophya brevicauda,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,783227,1684382,
+Isophya brevicauda,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets; iNaturalist misspells the English name as Bush-cricked,783227,1684382,Short-tailed Plump Bush-cricket
 Isophya clara,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,433832,4403053,
 Platycleis iberica,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,879823,1685223,
 Tessellana lagrecai,Insecta,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,878343,1684423,
@@ -1707,6 +1707,6 @@ Choloepus hoffmanni,Mammalia,https://github.com/birdnet-team/species-data/issues
 Choloepus didactylus,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,47100,5219519,
 Capra falconeri,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,42356,2441050,
 Capra caucasica,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,42349,2441051,
-Axis porcinus,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,42165,5220128,
+Axis porcinus,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets; iNaturalist uses the name of the subspecies annamiticus (Indochinese Hog Deer) for the species,42165,5220128,Hog Deer
 Atelerix frontalis,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,43056,2437132,
 Zyzomys woodwardi,Mammalia,https://github.com/birdnet-team/species-data/issues/15,Named in annotated audio datasets,45375,2439327,
