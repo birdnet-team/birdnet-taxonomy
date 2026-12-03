@@ -729,13 +729,12 @@ async def home(request: FRequest, q: str = "", group: str = "",
     per_page = min(max(1, per_page), MAX_PER_PAGE)
     results = _search(q, group)
 
-    # `model` is a model key, or "-<key>" for records that are not in the model.
+    # `model` is a model key: only the classes of that model.
     models = get_models()
-    model_name = _model_name(model.lstrip("-"))
+    model_name = _model_name(model)
     if model and model_name:
-        want = not model.startswith("-")
         results = [r for r in results
-                   if bool((r.get("models") or {}).get(model_name, {}).get("in_model")) == want]
+                   if (r.get("models") or {}).get(model_name, {}).get("in_model")]
     low, high = HOURS_RANGES.get(hours, (None, None))
     if low is not None:
         results = [r for r in results

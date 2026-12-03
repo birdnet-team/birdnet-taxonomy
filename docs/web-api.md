@@ -91,7 +91,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 
 | Route | Description |
 |-------|-------------|
-| `/` | Home page — search, browse, filter by taxon group, by model (in or not in), and by hours of training audio; sort by training audio. Each card shows the hours, and the result line their total. Browsing shows the most common species first, a search its best matches first |
+| `/` | Home page — search, browse, filter by taxon group, to the classes of a model, and by hours of training audio; sort by training audio. Each card marks the classes of a model with a checkmark and the model's short name, and the result line gives the total hours of training audio; the species page shows a record's hours. Browsing shows the most common species first, a search its best matches first |
 | `/species/{name}` | Species detail page (HTML) |
 | `/about` | About the dataset (HTML) |
 | `/download` | Download page (HTML) |
