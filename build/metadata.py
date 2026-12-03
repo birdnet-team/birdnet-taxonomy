@@ -21,9 +21,9 @@ Input files (all in raw_data/):
   - AviList CSV            (from collectors/avilist.py)
 
 Output:
-  - dist/BirdNET_Taxonomy_<version>.json
-  - dist/BirdNET_Taxonomy_<version>.csv
-  - dist/BirdNET_Taxonomy_<version>.zip
+  - dist/BirdNET+_Taxonomy_<version>.json
+  - dist/BirdNET+_Taxonomy_<version>.csv
+  - dist/BirdNET+_Taxonomy_<version>.zip
 
 Usage:
     python -m build.metadata [--merge-only] [--dry-run] [--no-zip] [--dev]
@@ -3020,8 +3020,9 @@ def main():
         print(f"  ZIP:  {zip_path} ({zip_size / 1024 / 1024:.1f} MB)")
 
     # The name carries the version, so a bump would leave the old release behind.
-    for old in out_dir.glob(f"{RELEASE_PREFIX}*"):
-        if old.stem != json_path.stem:
+    # "BirdNET_Taxonomy_" is the prefix up to v0.5.
+    for old in [*out_dir.glob(f"{RELEASE_PREFIX}*"), *out_dir.glob("BirdNET_Taxonomy_*")]:
+        if not old.name.startswith(json_path.stem):
             old.unlink()
 
     print("\nDone!")

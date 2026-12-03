@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_FILE = ROOT / "config.yml"
-RELEASE_PREFIX = "BirdNET_Taxonomy_"
+RELEASE_PREFIX = "BirdNET+_Taxonomy_"
 
 
 def load_config() -> dict:
@@ -76,7 +76,7 @@ LOCALE_NAMES: dict[str, str] = {
     "sk": "Slovak", "sl": "Slovenian", "sq": "Albanian", "sr": "Serbian",
     "sv": "Swedish", "sw": "Swahili", "ta": "Tamil", "te": "Telugu",
     "th": "Thai", "tr": "Turkish", "uk": "Ukrainian", "vi": "Vietnamese",
-    "zh": "Chinese (Simplified)", "zh_TRA": "Chinese (Traditional)",
+    "zh": "Chinese (Simplified)", "zh_CN": "Chinese (China)", "zh_TRA": "Chinese (Traditional)",
     "zu": "Zulu",
 }
 

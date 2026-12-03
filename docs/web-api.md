@@ -7,8 +7,8 @@ A web UI and REST API for browsing and serving the dataset.
 Browse and search the dataset through a web UI and REST API:
 
 ```bash
-python -m web.server            # serves dist/BirdNET_Taxonomy_<version>.json
-python -m web.server --dev      # serves dev/BirdNET_Taxonomy_<version>.json
+python -m web.server            # serves dist/BirdNET+_Taxonomy_<version>.json
+python -m web.server --dev      # serves dev/BirdNET+_Taxonomy_<version>.json
 ```
 
 | Flag | Description |
@@ -102,7 +102,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 | `/api/search?q=` | Search species by name with full query options |
 | `/api/suggest?q=` | Autocomplete suggestions (`limit`, `lang`) |
 | `/api/locales` | List the locales in the dataset as `code` and `name` objects; `en` is not listed |
-| `/api/download/csv`, `/json`, `/zip` | Download the release files, named `BirdNET_Taxonomy_<version>.csv` and so on |
+| `/api/download/csv`, `/json`, `/zip` | Download the release files, named `BirdNET+_Taxonomy_<version>.csv` and so on |
 | `/api/fields` | List all available field names |
 | `/api/groups` | List taxon groups with counts |
 | `/api/stats` | Dataset statistics |
