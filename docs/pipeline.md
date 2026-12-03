@@ -17,7 +17,7 @@ Run collectors in order — later steps depend on earlier output. All scripts ar
 | 9. Avicommons | `python -m collectors.avicommons` | `raw_data/avicommons_data.json` |
 | 10. Sound Classes | `python -m collectors.sound_classes` | `raw_data/sound_classes.json` |
 | 11. LLM Translation (optional) | `python -m collectors.translate` | `raw_data/translate_data.json` |
-| 12. Build | `python -m build.metadata` | `dist/BirdNET+_Taxonomy_<version>.{json,csv,zip}`, `raw_data/taxonomy.json` |
+| 12. Build | `python -m build.metadata` | `dist/BirdNET+_Taxonomy_<version>.{json,csv,zip}`, `dist/BirdNET+_Taxonomy_<version>_id_changes.csv`, `raw_data/taxonomy.json` |
 | 13. Images (optional) | `python -m collectors.images` | `dist/images/` (`--dev` → `dev/images/`) |
 
 Steps 1–2 collect taxonomy. Steps 3–4 enrich species with common names, external identifiers, and Wikidata images. Step 5 fetches localized Wikipedia summaries. Steps 6–8 discover Macaulay Library taxon codes, Xeno-Canto name mappings, and observation.org species IDs for cross-referencing audio sources. Step 9 downloads the Avicommons bird photo index, referenced next to each bird's own image. Step 10 collects configured non-species sound classes and their Wikidata labels/Wikimedia images. Step 11 is optional LLM-based translation and description shortening (`llm.enabled` in `config.yml` decides whether the build uses its text). Step 12 merges everything into the final output — no API calls, purely offline — and also writes `raw_data/taxonomy.json`, which later collector runs use as their species list. Step 13 downloads and crops images for the built species list.
@@ -348,7 +348,6 @@ Output fields, quality filtering, and BirdNET IDs are covered in [metadata.md](m
 | `--dev` | Write to dev/ instead of dist/ |
 | `--merge-only` | Skip taxonomy rebuild, re-merge only |
 | `--no-zip` | Skip zip archive creation |
-| `--reassign-ids` | Regenerate all BirdNET IDs from scratch (pre-release only) |
 | `--strict-validation` | Fail if release-gate metadata audit findings remain |
 | `--dry-run` | Show stats without writing |
 
@@ -411,6 +410,7 @@ config.py                  # Configuration helpers for config.yml access
 config.yml                 # Project settings: taxonomy version, groups, filters, API params
 requirements.txt           # Python dependencies
 bn_ids.json                # Persistent BirdNET species ID registry (git-tracked)
+bn_id_changes.csv          # BirdNET ID changes per version since v0.5 (git-tracked)
 build/
     metadata.py            # Merge collected sources into final metadata outputs
 collectors/
@@ -436,6 +436,7 @@ overrides/
     description_overrides.csv  # Git-tracked rejected articles and text fixes
     label_aliases.csv      # Git-tracked reviewed name aliases
     priority_species.csv   # Git-tracked reviewed taxonomy additions
+    retired_ids.csv        # Git-tracked records retired without a successor alias
     sound_classes.csv      # Git-tracked reviewed non-species sound classes
     species_aliases.csv    # Git-tracked manual scientific-name aliases
     species_overrides.csv  # Git-tracked manual image and crop overrides

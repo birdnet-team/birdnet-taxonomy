@@ -52,6 +52,11 @@ def release_file(directory: Path, extension: str) -> Path:
     return directory / f"{RELEASE_PREFIX}{get_taxonomy_version()}.{extension}"
 
 
+def id_changes_file(directory: Path) -> Path:
+    """Path of the release's list of BirdNET ID changes since the previous version."""
+    return directory / f"{RELEASE_PREFIX}{get_taxonomy_version()}_id_changes.csv"
+
+
 # Map locale codes to human-readable language names.
 # Used by Claude translations, the web UI, and anywhere a display name is needed.
 LOCALE_NAMES: dict[str, str] = {

@@ -177,13 +177,14 @@
     formatted as a five-digit number with a "BN" prefix. Birds use BN00001 to
     BN19999 (for example BN00483, the Mallard), other animals BN20000 to
     BN89999, and non-species sound classes such as rain or engines BN90000 to
-    BN99999. Within each range, IDs were assigned in alphabetical order of
-    scientific names at the last reassignment; species added later receive the
-    next available number in their range. These identifiers let downstream
-    systems reference a species without worrying about taxonomic name changes,
-    and the mapping is stored persistently. Before the 1.0 release,
-    identifiers may be reassigned as a documented breaking change when taxonomy
-    cleanup requires it; after 1.0 they are meant to remain constant.
+    BN99999. From version v0.5-Nov2026 on, an identifier never moves to
+    another species: a renamed species keeps its identifier and its former
+    name as an alias, a new record receives the next free number in its range,
+    and the identifier of a record that leaves the taxonomy is retired and
+    never used again. These identifiers let downstream systems reference a
+    species without worrying about taxonomic name changes. Each version lists
+    its identifier changes in a file on the
+    <a href="{{ base }}/download">download page</a>.
 </p>
 
 <h2 id="license">Licensing and reuse</h2>

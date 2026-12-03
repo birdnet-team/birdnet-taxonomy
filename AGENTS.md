@@ -74,12 +74,14 @@ everything (and writes `raw_data/taxonomy.json`, which later collector runs use)
 - Each species has a **BirdNET ID** in the form `BN{5 digits}`, stored in the
   git-tracked `bn_ids.json` registry. IDs fall into ranges set in `config.yml`
   (`birdnet_ids`): birds `BN00001`–`BN19999`, other animals `BN20000`–`BN89999`,
-  sound classes `BN90000`–`BN99999`; each range is alphabetical by scientific
-  name as of the last reassignment. Before the 1.0 release, BirdNET IDs may be
-  reassigned as an intentional breaking change when taxonomy cleanup requires it.
-  Reassignment must be explicit (`--reassign-ids`), documented in the same
-  change, and never done accidentally. After 1.0, treat IDs as permanent unless
-  project maintainers explicitly change that policy.
+  sound classes `BN90000`–`BN99999`.
+- **An ID never moves to another taxon**, from v0.5-Nov2026 on: the IDs are published in
+  model files. New records are appended to their range, never sorted in. A renamed record
+  keeps its ID and holds the old name as an alias. A record that leaves is retired
+  (`overrides/retired_ids.csv`) or lumped into the record holding its name as an alias, and
+  its ID is never reused. The build derives these changes, fails on an unexplained one, and
+  logs them per version in the git-tracked `bn_id_changes.csv`. Do not edit `bn_ids.json`
+  or `bn_id_changes.csv` by hand.
 
 ## Manual overrides
 
@@ -140,11 +142,12 @@ only copy of a fix.
 
 ## Repository hygiene
 
-- `raw_data/`, `dev/`, and `dist/` are gitignored build/cache artifacts. `bn_ids.json`
-  and the files in `overrides/` (`species_overrides.csv`, `species_aliases.csv`,
-  `common_name_aliases.csv`, `bird_splits.csv`, `priority_species.csv`,
-  `sound_classes.csv`, `description_overrides.csv`, `label_aliases.csv`) are git-tracked and
-  meaningful.
+- `raw_data/`, `dev/`, and `dist/` are gitignored build/cache artifacts. `bn_ids.json`,
+  `bn_id_changes.csv`, and the files in `overrides/` (`species_overrides.csv`,
+  `species_aliases.csv`, `common_name_aliases.csv`, `bird_splits.csv`,
+  `priority_species.csv`, `sound_classes.csv`,
+  `description_overrides.csv`, `label_aliases.csv`, `retired_ids.csv`)
+  are git-tracked and meaningful.
 - Secrets (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XC_API_KEY`, etc.)
   live in `.env`, never in `config.yml` or source.
   `utils/llm.py` auto-detects which LLM key is present and uses it.
@@ -154,13 +157,14 @@ only copy of a fix.
 `taxonomy.version` in `config.yml` is the source of the version, and the website reads it
 from there. The release files carry it in their name (`BirdNET+_Taxonomy_<version>.csv`), so
 the server and collectors need a build after a bump. The Git tag is the version string,
-spelled the same (`v0.6-Dec2026`). A bump must update every hardcoded
-mention in the same change, then grep for the old version to confirm none is left:
+spelled the same (`v0.6-Dec2026`). Bump before the first build that changes a released
+data set: BirdNET ID changes are logged under the version in `config.yml`. A bump must
+update every hardcoded mention in the same change, then grep for the old version to
+confirm none is left, apart from `v0.5-Nov2026` as the version that froze the IDs:
 
 - `README.md`: the current version
 - `LICENSE-DATA.md`: the credit example
-- `docs/taxonomy.md`, `docs/pipeline.md`, `docs/metadata.md`: the current version, and the
-  last ID reassignment if IDs changed
+- `docs/taxonomy.md`, `docs/pipeline.md`, `docs/metadata.md`: the current version
 
 ## Licensing
 

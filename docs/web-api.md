@@ -103,6 +103,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 | `/api/suggest?q=` | Autocomplete suggestions (`limit`, `lang`) |
 | `/api/locales` | List the locales in the dataset as `code` and `name` objects; `en` is not listed |
 | `/api/download/csv`, `/json`, `/zip` | Download the release files, named `BirdNET+_Taxonomy_<version>.csv` and so on |
+| `/api/download/id-changes` | Download the BirdNET ID changes since the previous version (`BirdNET+_Taxonomy_<version>_id_changes.csv`) |
 | `/api/fields` | List all available field names |
 | `/api/groups` | List taxon groups with counts |
 | `/api/stats` | Dataset statistics |

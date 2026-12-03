@@ -4,7 +4,17 @@ What the build publishes and how to read it. The steps that produce it are in [p
 
 ## Output Files
 
-The JSON output contains full multilingual descriptions and every collected common-name locale. The CSV output is a lighter export and does not include description excerpts; scientific and common-name aliases and metadata quality flags are exported as pipe-separated fields. It has one `common_name_<locale>` column per locale listed under `csv_export.locales` in `config.yml`, so the column set stays stable between builds.
+A release has four files, all named after the taxonomy version (`v0.6-Dec2026`, which is
+also the Git tag):
+
+| File | Content |
+|------|---------|
+| `BirdNET+_Taxonomy_<version>.json` | Every record with all fields |
+| `BirdNET+_Taxonomy_<version>.csv` | A lighter table of the same records |
+| `BirdNET+_Taxonomy_<version>_id_changes.csv` | BirdNET ID changes since the previous version; see [ID Changes](#id-changes) |
+| `BirdNET+_Taxonomy_<version>.zip` | The three files above and `LICENSE-DATA.md` |
+
+The JSON output contains full multilingual descriptions and every collected common-name locale. The CSV output is a lighter export and does not include description excerpts; scientific and common-name aliases, eBird alias codes, and metadata quality flags are exported as pipe-separated fields. It has one `common_name_<locale>` column per locale listed under `csv_export.locales` in `config.yml`, so the column set stays stable between builds. Region variants are written with an underscore (`es_MX`, `pt_PT`, `zh_CN`).
 
 ## Fields
 
@@ -129,6 +139,45 @@ Each record receives a BirdNET ID in the format `BN{5 digits}`, stored in the gi
 | `BN20000`–`BN89999` | Other animals | `BN21007` (Coyote) |
 | `BN90000`–`BN99999` | Non-species sound classes | `BN90000` (Accordion) |
 
-`--reassign-ids` numbers each range alphabetically by scientific name from its start. Normal builds preserve existing IDs and give a new record the next number after the highest ID in its range (IDs of removed records stay reserved), so alphabetical order holds only as of the last reassignment. The build fails if a range is full or a kept ID lies outside its record's range. Before the 1.0 release, IDs may be intentionally reassigned with `--reassign-ids` as a documented breaking change.
+An ID never moves to another taxon. This holds for every ID of v0.5-Nov2026 and later,
+in all three ranges, so `birdnet_id` is a stable join key from v0.5 on:
 
-Downstream consumers should not use `birdnet_id` as a join key across pre-1.0 taxonomy versions; match on `scientific_name`, `scientific_name_aliases`, or an external identifier instead. IDs were last reassigned for v0.5-Nov2026, after a reviewed batch added 1,557 records (fish, sharks and rays, arachnids, crabs and relatives, more species in other groups, and new sound classes). Bird IDs did not change; 5,510 other IDs did. The ranges above date from v0.4-Oct2026.
+- **New records are appended.** A new record gets the next number after the highest ID
+  ever used in its range. The ranges were numbered alphabetically for v0.5; later IDs
+  are in order of addition.
+- **A renamed record keeps its ID.** When a scientific name changes, the record with the
+  new name holds the previous name in `scientific_name_aliases` and takes over its ID.
+- **A lump keeps the ID of the surviving record.** The record that now holds the lumped
+  name as an alias keeps its own ID; the other ID is retired.
+- **A split keeps the ID with the name.** The record that keeps the scientific name keeps
+  the ID, and the others get new IDs.
+- **A retired ID is never used again.** It stays in the change log with the ID that
+  replaces it, if there is one.
+
+The build fails when a record with an ID is gone and no record holds its name as an alias.
+Then add the alias in `overrides/species_aliases.csv` (a rename or lump), or retire the ID
+with a row in `overrides/retired_ids.csv` (`scientific_name`, `replaced_by`, `reason`;
+`replaced_by` is the scientific name of a current record or empty). It also fails if a
+range is full, an ID lies outside its record's range, or an ID would name a record that
+does not hold the ID's previous name as an alias. The registry and the log are saved only
+after the build has passed its audit.
+
+### ID Changes
+
+`bn_ids.json` maps the scientific name of every current record to its ID.
+`bn_id_changes.csv`, also tracked in Git, lists every change since v0.5-Nov2026 with
+the version that made it. Each release ships that version's rows as
+`BirdNET+_Taxonomy_<version>_id_changes.csv`:
+
+| Column | Meaning |
+|--------|---------|
+| `birdnet_id` | The ID the row is about |
+| `change` | `added`, `renamed`, `retired`, `lumped_into`, `split_from`, or `restored` |
+| `related_id` | `lumped_into` and `retired`: the ID that replaces it. `split_from`: the ID of the record that holds the former name |
+| `old_scientific_name` | The name before the change; for `split_from`, the name that covered the species before |
+| `new_scientific_name` | The name after the change; for `lumped_into` and `retired`, the name of the replacing record |
+
+`split_from` is an added record with a reviewed former name, and `restored` is a retired
+ID whose name is a record again. The rows of a version are worked out again on every build
+of that version, as the difference from the previous version, so set `taxonomy.version`
+to the new version before the first build that changes a released data set.

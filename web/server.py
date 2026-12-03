@@ -43,7 +43,7 @@ from fastapi.templating import Jinja2Templates
 
 from config import (
     ROOT, LOCALE_NAMES, get_taxonomy_version, load_config,
-    load_root_path, load_host_name, release_file,
+    load_root_path, load_host_name, release_file, id_changes_file,
 )
 
 _taxonomy_version = get_taxonomy_version()
@@ -1366,6 +1366,15 @@ async def download_zip():
     if not path.exists():
         raise HTTPException(404, "ZIP file not available. Run build with --no-zip disabled.")
     return FileResponse(path, media_type="application/zip",
+                        filename=path.name)
+
+@app.get("/api/download/id-changes", tags=["Download"],
+         summary="Download the BirdNET ID changes since the previous version as CSV")
+async def download_id_changes():
+    path = id_changes_file(_data_dir())
+    if not path.exists():
+        raise HTTPException(404, "ID changes file not available. Run build first.")
+    return FileResponse(path, media_type="text/csv",
                         filename=path.name)
 
 

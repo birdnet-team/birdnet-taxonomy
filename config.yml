@@ -6,9 +6,9 @@
 taxonomy:
   version: "v0.6-Dec2026"
 
-# BirdNET ID ranges (BN + 5 digits, inclusive). --reassign-ids numbers each
-# range alphabetically by scientific name; normal builds append new species
-# after the highest ID in their range.
+# BirdNET ID ranges (BN + 5 digits, inclusive). An ID never moves to another
+# record; a new record gets the next number after the highest ID ever used in
+# its range.
 birdnet_ids:
   birds: [1, 19999]
   non_birds: [20000, 89999]
@@ -134,8 +134,8 @@ translation:
     zh_TRA: "zh"
 
 # Offline build-time metadata quality pruning.
-# Scores are computed before BirdNET IDs are assigned; dropped species do not
-# receive IDs in the generated registry when --reassign-ids is used.
+# Scores are computed before BirdNET IDs are assigned, so a dropped species
+# never gets one.
 metadata_quality:
   enabled: true
   min_score: 20

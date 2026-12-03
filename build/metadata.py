@@ -23,6 +23,7 @@ Input files (all in raw_data/):
 Output:
   - dist/BirdNET+_Taxonomy_<version>.json
   - dist/BirdNET+_Taxonomy_<version>.csv
+  - dist/BirdNET+_Taxonomy_<version>_id_changes.csv
   - dist/BirdNET+_Taxonomy_<version>.zip
 
 Usage:
@@ -43,7 +44,9 @@ from collections import Counter
 from pathlib import Path
 
 from urllib.parse import quote, unquote
-from config import RELEASE_PREFIX, load_config, image_url_prefix, release_file, LOCALE_NAMES
+from config import (
+    RELEASE_PREFIX, load_config, image_url_prefix, release_file, id_changes_file, LOCALE_NAMES,
+)
 from collectors._common import (
     load_description_overrides, rejected_articles, strip_rejected_articles,
     ROOT, RAW_DIR, ACCEPTABLE_LICENSES, LOCALE_NORMALIZE, TRUSTED_XC_METHODS,
@@ -82,6 +85,10 @@ MANUAL_SPLITS_FILE = ROOT / "overrides" / "bird_splits.csv"
 PRIORITY_SPECIES_FILE = ROOT / "overrides" / "priority_species.csv"
 LABEL_ALIASES_FILE = ROOT / "overrides" / "label_aliases.csv"
 BN_IDS_FILE = ROOT / "bn_ids.json"
+BN_ID_CHANGES_FILE = ROOT / "bn_id_changes.csv"
+RETIRED_IDS_FILE = ROOT / "overrides" / "retired_ids.csv"
+ID_CHANGE_FIELDS = ("birdnet_id", "change", "related_id",
+                    "old_scientific_name", "new_scientific_name")
 
 
 ID_FIELDS = (
@@ -1804,43 +1811,205 @@ def _assign_commonness(records: list[dict]) -> None:
             rec["commonness"] = round(100 * below[rec.get("_observations") or 0] / span, 1)
 
 
-def _assign_bn_ids(records: list[dict], reassign: bool) -> None:
-    """Assign BirdNET IDs within the configured range of each record kind.
+def _load_id_changes() -> list[dict]:
+    """The tracked log of BirdNET ID changes, one row per ID and version."""
+    if not BN_ID_CHANGES_FILE.exists():
+        return []
+    with open(BN_ID_CHANGES_FILE, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
-    With reassign, every range is renumbered alphabetically by scientific
-    name from its start; otherwise existing IDs stay and new species get the
-    next number after the highest ID in their range. Fails if a range
-    overflows or a kept ID lies outside its record's range.
+
+def load_retired_ids() -> dict[str, dict]:
+    """Reviewed retirements in overrides/retired_ids.csv: records that left the
+    taxonomy without another record taking their name as an alias."""
+    if not RETIRED_IDS_FILE.exists():
+        return {}
+    retired: dict[str, dict] = {}
+    with open(RETIRED_IDS_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            sci = (row.get("scientific_name") or "").strip()
+            if not sci or sci in retired:
+                raise ValueError(f"{RETIRED_IDS_FILE}: line {line_no}: missing or duplicate "
+                                 f"scientific_name '{sci}'")
+            retired[sci] = {"replaced_by": (row.get("replaced_by") or "").strip()}
+    return retired
+
+
+def _bn(num: int) -> str:
+    return f"BN{num:05d}"
+
+
+def _assign_bn_ids(records: list[dict]) -> dict:
+    """Assign BirdNET IDs. An ID never moves to another record.
+
+    A record keeps the ID registered for its name. A record whose name is new
+    takes over the ID of a registered name it now holds as an alias (a rename),
+    gets back the ID it was retired with, or gets the next number after the
+    highest ID ever used in its range. A registered name that is no longer a
+    record is lumped into the record holding it as an alias or must be listed
+    in overrides/retired_ids.csv; its ID stays reserved.
+
+    The changes since the previous version are derived again on every build of
+    the current version, so the log holds one net row per ID and version.
+    Returns the registry and log to save once the build has passed its audit.
     """
+    version = str(load_config().get("taxonomy", {}).get("version", "")).strip()
     ranges = _bn_id_ranges()
-    bn_ids = {} if reassign else _load_bn_ids()
-    by_kind: dict[str, list[dict]] = {kind: [] for kind in ranges}
+    registry = _load_bn_ids()
+    log = _load_id_changes()
+    earlier = [row for row in log if row["version"] != version]
+    current = [row for row in log if row["version"] == version]
+
+    # State at the previous version: undo the rows of the current one.
+    base = {num: name for name, num in registry.items()}
+    for row in current:
+        num = int(row["birdnet_id"][2:])
+        if row["change"] in ("added", "split_from", "restored"):
+            base.pop(num, None)
+        else:  # renamed, lumped_into, retired
+            base[num] = row["old_scientific_name"]
+    retired: dict[int, str] = {}
+    for row in earlier:
+        num = int(row["birdnet_id"][2:])
+        if row["change"] in ("retired", "lumped_into"):
+            retired[num] = row["old_scientific_name"]
+        elif row["change"] == "restored":
+            retired.pop(num, None)
+    base_by_name = {name: num for num, name in base.items()}
+    retired_by_name = {name: num for num, name in retired.items()}
+
+    by_name = {rec["scientific_name"]: rec for rec in records}
+    kind_of = {name: _bn_id_kind(rec) for name, rec in by_name.items()}
+
+    def in_range(name: str, num: int) -> bool:
+        lo, hi = ranges[kind_of[name]]
+        return lo <= num <= hi
+
+    assigned = {name: base_by_name[name] for name in by_name if name in base_by_name}
+    outside = sorted(name for name, num in assigned.items() if not in_range(name, num))
+    if outside:
+        raise SystemExit(f"BirdNET IDs outside their range for {len(outside)} records "
+                         f"(e.g. {outside[0]})")
+    vanished = {name: num for name, num in base_by_name.items() if name not in by_name}
+    used = set(base) | set(retired)
+    pending: list[str] = []
+    for name in sorted(n for n in by_name if n not in assigned):
+        former = sorted((vanished[a], a) for a in by_name[name].get("scientific_name_aliases", [])
+                        if a in vanished and in_range(name, vanished[a]))
+        if former:  # renamed: the ID follows the name it is now an alias of
+            assigned[name] = former[0][0]
+            del vanished[former[0][1]]
+        elif name in retired_by_name and in_range(name, retired_by_name[name]):
+            assigned[name] = retired_by_name[name]
+        elif name in registry and registry[name] not in used and in_range(name, registry[name]):
+            assigned[name] = registry[name]  # added by an earlier build of this version
+        else:
+            pending.append(name)
+    used |= set(assigned.values())
+    for kind, (lo, hi) in ranges.items():
+        next_id = max((num for num in used if lo <= num <= hi), default=lo - 1) + 1
+        for name in pending:
+            if kind_of[name] != kind:
+                continue
+            if next_id > hi:
+                raise SystemExit(f"BirdNET ID range for {kind} ({lo}-{hi}) is full")
+            assigned[name] = next_id
+            next_id += 1
+
+    # Names that left the taxonomy: lumped into the record that holds the
+    # name as an alias, or retired by a reviewed row.
+    alias_holders: dict[str, list[str]] = {}
+    for name, rec in by_name.items():
+        for alias in rec.get("scientific_name_aliases", []):
+            alias_holders.setdefault(alias, []).append(name)
+    reviewed = load_retired_ids()
+    stale = sorted(set(reviewed) & set(by_name))
+    if stale:
+        raise SystemExit(f"{RETIRED_IDS_FILE}: still in the taxonomy: {', '.join(stale[:10])}")
+    gone: dict[int, tuple[str, str, str]] = {}  # num → (change, old name, successor)
+    unexplained: list[str] = []
+    for name, num in vanished.items():
+        holders = alias_holders.get(name, [])
+        if len(holders) == 1:
+            gone[num] = ("lumped_into", name, holders[0])
+        elif name in reviewed:
+            successor = reviewed[name]["replaced_by"]
+            if successor and successor not in by_name:
+                raise SystemExit(f"{RETIRED_IDS_FILE}: replaced_by '{successor}' is not a record")
+            gone[num] = ("retired", name, successor)
+        else:
+            unexplained.append(f"{_bn(num)} {name}")
+    if unexplained:
+        raise SystemExit(
+            f"{len(unexplained)} records with a BirdNET ID are no longer in the taxonomy and "
+            f"no record holds their name as an alias: {', '.join(sorted(unexplained)[:10])}. "
+            f"Add the alias (overrides/species_aliases.csv) for a rename or lump, "
+            f"or a row in {RETIRED_IDS_FILE.name} to retire the ID."
+        )
+
+    rows: list[dict] = []
+    for name, num in assigned.items():
+        rec = by_name[name]
+        if num in base:
+            if base[num] == name:
+                continue
+            # The guard of the registry: an existing ID must still name its taxon.
+            if base[num] not in rec.get("scientific_name_aliases", []):
+                raise SystemExit(f"{_bn(num)} moved from '{base[num]}' to '{name}', "
+                                 "which does not hold that name as an alias")
+            rows.append({"birdnet_id": _bn(num), "change": "renamed", "related_id": "",
+                         "old_scientific_name": base[num], "new_scientific_name": name})
+        elif num in retired:
+            rows.append({"birdnet_id": _bn(num), "change": "restored", "related_id": "",
+                         "old_scientific_name": "", "new_scientific_name": name})
+        else:
+            parent = rec.get("split_from") or ""
+            parent_rec = by_name.get(parent) or next(
+                (by_name[h] for h in alias_holders.get(parent, [])[:1]), None)
+            rows.append({
+                "birdnet_id": _bn(num), "change": "split_from" if parent else "added",
+                "related_id": _bn(assigned[parent_rec["scientific_name"]]) if parent_rec else "",
+                "old_scientific_name": parent, "new_scientific_name": name,
+            })
+    for num, (change, name, successor) in gone.items():
+        rows.append({"birdnet_id": _bn(num), "change": change,
+                     "related_id": _bn(assigned[successor]) if successor else "",
+                     "old_scientific_name": name, "new_scientific_name": successor})
+    rows.sort(key=lambda row: row["birdnet_id"])
+    if len(set(assigned.values())) != len(assigned):
+        raise SystemExit("BirdNET ID assigned to two records")
+
     for rec in records:
-        by_kind[_bn_id_kind(rec)].append(rec)
-    new_count = 0
-    for kind, recs in by_kind.items():
-        lo, hi = ranges[kind]
-        outside = [r["scientific_name"] for r in recs
-                   if r["scientific_name"] in bn_ids and not lo <= bn_ids[r["scientific_name"]] <= hi]
-        if outside:
-            raise SystemExit(f"BirdNET IDs outside the {kind} range {lo}-{hi} for "
-                             f"{len(outside)} records (e.g. {outside[0]}); rebuild with --reassign-ids")
-        # IDs of removed species stay reserved: count the whole registry.
-        next_id = max((v for v in bn_ids.values() if lo <= v <= hi), default=lo - 1) + 1
-        for rec in sorted(recs, key=lambda r: r["scientific_name"]):
-            if rec["scientific_name"] not in bn_ids:
-                if next_id > hi:
-                    raise SystemExit(f"BirdNET ID range for {kind} ({lo}-{hi}) is full")
-                bn_ids[rec["scientific_name"]] = next_id
-                next_id += 1
-                new_count += 1
-    for rec in records:
-        rec["birdnet_id"] = f"BN{bn_ids[rec['scientific_name']]:05d}"
-    if reassign or new_count:
-        _save_bn_ids(bn_ids)
-    counts = ", ".join(f"{kind}: {len(recs)}" for kind, recs in by_kind.items())
-    verb = "reassigned" if reassign else f"{new_count} new;"
-    print(f"  BirdNET IDs: {verb} {counts}")
+        rec["birdnet_id"] = _bn(assigned[rec["scientific_name"]])
+    counts = Counter(row["change"] for row in rows)
+    kinds = Counter(kind_of.values())
+    print(f"  BirdNET IDs: {', '.join(f'{kind}: {kinds[kind]}' for kind in ranges)}")
+    print(f"  ID changes in {version}: "
+          f"{', '.join(f'{c} {n}' for c, n in sorted(counts.items())) or 'none'}")
+    return {
+        "registry": assigned,
+        "log": [*earlier, *({"version": version, **row} for row in rows)],
+        "changes": rows,
+    }
+
+
+def _write_csv_rows(path: Path, fieldnames: tuple[str, ...] | list[str], rows: list[dict]) -> None:
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def save_bn_id_state(state: dict) -> None:
+    """Write the ID registry and the change log, if the build changed them."""
+    if state["registry"] != _load_bn_ids():
+        _save_bn_ids(dict(sorted(state["registry"].items(), key=lambda item: item[1])))
+    if state["log"] != _load_id_changes():
+        _write_csv_rows(BN_ID_CHANGES_FILE, ("version", *ID_CHANGE_FIELDS), state["log"])
 
 
 def _save_bn_ids(bn_ids: dict[str, int]) -> None:
@@ -1949,8 +2118,10 @@ def _apply_metadata_quality_filter(
 
         reasons: list[str] = []
         threshold = group_min_scores.get(str(record.get("taxon_group") or ""), min_score)
+        # A renamed record holds its registered name as an alias.
         always_keep = (record.get("taxon_group") in keep_groups
-                       or record.get("scientific_name") in keep_species)
+                       or record.get("scientific_name") in keep_species
+                       or not keep_species.isdisjoint(record.get("scientific_name_aliases", [])))
         if always_keep:
             threshold = 0
         elif threshold and score < threshold:
@@ -2406,12 +2577,13 @@ def build_metadata(taxonomy: dict, wiki: dict,
                    translate: dict = None,
                    manual_overrides: dict | None = None,
                    manual_aliases: dict[str, list[str]] | None = None,
-                   reassign_ids: bool = False,
                    quality_cfg: dict | None = None,
                    avicommons: dict[str, dict] | None = None,
                    manual_common_aliases: dict[str, list[str]] | None = None,
-                   description_overrides: list[dict] | None = None) -> list[dict]:
+                   description_overrides: list[dict] | None = None) -> tuple[list[dict], dict]:
     """Merge taxonomy + raw sources into final species records.
+
+    Returns the records and the BirdNET ID state for save_bn_id_state().
 
     Each record:
       scientific_name, common_name, taxon_group, common_names,
@@ -2734,7 +2906,7 @@ def build_metadata(taxonomy: dict, wiki: dict,
     print(f"  Description overrides: {_apply_description_replacements(records, description_overrides or [])}")
 
     # Assign BirdNET species IDs (persistent; ranges per record kind)
-    _assign_bn_ids(records, reassign_ids)
+    id_state = _assign_bn_ids(records)
 
     # Sort by BirdNET ID; drop build-internal fields
     records.sort(key=lambda r: r.get("birdnet_id") or "")
@@ -2782,7 +2954,7 @@ def build_metadata(taxonomy: dict, wiki: dict,
         for line in avicommons_rejected[:5]:
             print(f"      {line}")
 
-    return records
+    return records, id_state
 
 
 def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str:
@@ -2853,9 +3025,6 @@ def main():
                         help="Write to dev/ instead of dist/")
     parser.add_argument("--no-zip", action="store_true",
                         help="Skip zip archive creation")
-    parser.add_argument("--reassign-ids", action="store_true",
-                        help="Regenerate all BirdNET IDs from scratch "
-                             "(pre-release only, breaks existing IDs)")
     parser.add_argument("--strict-validation", action="store_true",
                         help="Fail if final metadata has release-gate audit findings")
     args = parser.parse_args()
@@ -2961,13 +3130,12 @@ def main():
           f"{sum(len(v) for v in label_common.values())} common-name aliases")
 
     print("\nMerging...")
-    records = build_metadata(
+    records, id_state = build_metadata(
         taxonomy,
         wiki,
         translate,
         manual_overrides,
         manual_aliases,
-        reassign_ids=args.reassign_ids,
         quality_cfg=cfg.get("metadata_quality", {}),
         avicommons=avicommons,
         manual_common_aliases=manual_common_aliases,
@@ -2985,6 +3153,7 @@ def main():
         raise SystemExit(1)
     if args.strict_validation and has_failures(audit):
         raise SystemExit(1)
+    save_bn_id_state(id_state)
 
     # Write JSON (atomic)
     json_path = release_file(out_dir, "json")
@@ -3009,12 +3178,18 @@ def main():
     csv_size = csv_path.stat().st_size
     print(f"  CSV:  {csv_path} ({csv_size / 1024 / 1024:.1f} MB)")
 
+    # BirdNET ID changes since the previous version
+    changes_path = id_changes_file(out_dir)
+    _write_csv_rows(changes_path, ID_CHANGE_FIELDS, id_state["changes"])
+    print(f"  ID changes: {changes_path} ({len(id_state['changes'])} rows)")
+
     # Zip
     if not args.no_zip:
         zip_path = release_file(out_dir, "zip")
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.write(json_path, json_path.name)
             zf.write(csv_path, csv_path.name)
+            zf.write(changes_path, changes_path.name)
             zf.write(ROOT / "LICENSE-DATA.md", "LICENSE-DATA.md")
         zip_size = zip_path.stat().st_size
         print(f"  ZIP:  {zip_path} ({zip_size / 1024 / 1024:.1f} MB)")

@@ -59,7 +59,9 @@ AviList is the bird authority: bird records use the AviList scientific name,
 and iNat taxa AviList lumps or treats as subspecies are folded into the AviList
 species as aliases. When a bird is renamed by an AviList release, update
 references to it in `overrides/*.csv` to the new name (the build fails on
-unknown names), keeping the old name as an alias where it helps lookups.
+unknown names). The old name must stay an alias: the record takes over its BirdNET ID
+through it, and the build fails when a record with an ID disappears and no record holds
+its name as an alias. See [BirdNET IDs](docs/metadata.md#birdnet-ids).
 
 After collector changes or new source releases, check the build output for:
 `Identifiers shared by several records` (must be 0; the build fails otherwise),
