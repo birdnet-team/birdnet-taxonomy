@@ -86,7 +86,8 @@ configured report CSV, defaulting to `dev/metadata_quality_report.csv`. Groups
 under `metadata_quality.keep_groups` (birds: AviList is the authority) are
 scored but never dropped, so a new AviList split stays even before other
 sources cover it. With `metadata_quality.keep_registered`, the same holds for any
-species with a BirdNET ID in `bn_ids.json`.
+species with a BirdNET ID in `bn_ids.json`. Species in `overrides/priority_species.csv`
+are never dropped either.
 
 `metadata_quality_flags` lists what a record lacks:
 

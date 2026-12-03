@@ -2154,6 +2154,9 @@ def _apply_metadata_quality_filter(
     keep_groups = {str(g) for g in quality_cfg.get("keep_groups", []) or []}
     # A species with a BirdNET ID stays, so the records of a release are stable.
     keep_species = set(_load_bn_ids()) if quality_cfg.get("keep_registered", False) else set()
+    # Reviewed additions stay too, as low-resource records where data is missing.
+    with open(PRIORITY_SPECIES_FILE, encoding="utf-8", newline="") as f:
+        keep_species |= {row["scientific_name"].strip() for row in csv.DictReader(f)}
     max_thin_external_ids = int(
         quality_cfg.get("max_external_ids_for_thin_records", 1) or 0
     )
