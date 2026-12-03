@@ -118,9 +118,9 @@ def _call_anthropic(
     )
     with urlopen(req, timeout=300) as resp:
         data = json.loads(resp.read())
-    content = data.get("content", [])
-    if content and content[0].get("type") == "text":
-        return content[0]["text"].strip()
+    for block in data.get("content", []):
+        if block.get("type") == "text":
+            return block["text"].strip()
     raise LLMError(f"Unexpected Anthropic response: {data}")
 
 
