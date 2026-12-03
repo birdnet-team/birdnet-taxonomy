@@ -280,7 +280,7 @@ LLM output is stored in `translate_data.json` and overlaid on Wikipedia extracts
 ```
 GEMINI_API_KEY=...        # gemini-3.1-flash-lite (default for Gemini)
 OPENAI_API_KEY=...        # gpt-4o-mini (default for OpenAI)
-ANTHROPIC_API_KEY=...     # claude-haiku-4-5-20251001 (default for Anthropic)
+ANTHROPIC_API_KEY=...     # claude-sonnet-5-5 (default for Anthropic)
 ```
 
 Override the provider or model per run:

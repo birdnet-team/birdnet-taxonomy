@@ -68,7 +68,7 @@ class LLMError(Exception):
 PROVIDERS: dict[str, tuple[str, str]] = {
     "gemini":    ("GEMINI_API_KEY",    "gemini-3.1-flash-lite"),
     "openai":    ("OPENAI_API_KEY",    "gpt-4o-mini"),
-    "anthropic": ("ANTHROPIC_API_KEY", "claude-haiku-4-5-20251001"),
+    "anthropic": ("ANTHROPIC_API_KEY", "claude-sonnet-5-5"),
 }
 
 # Auto-detect priority (cheapest/fastest first for bulk translation workloads)
