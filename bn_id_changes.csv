@@ -274,7 +274,9 @@ v0.6-Dec2026,BN27208,added,,,Zyzomys woodwardi
 v0.6-Dec2026,BN90002,renamed,,Airplane,Aircraft
 v0.6-Dec2026,BN90022,renamed,,Car horn,Vehicle horn
 v0.6-Dec2026,BN90091,renamed,,Power tools,Power tool
+v0.6-Dec2026,BN90119,renamed,,Traffic,Motor vehicle
 v0.6-Dec2026,BN90135,added,,,Boom
-v0.6-Dec2026,BN90136,added,,,Motor vehicle
+v0.6-Dec2026,BN90136,withdrawn,,Motor vehicle,
 v0.6-Dec2026,BN90137,added,,,Rail transport
 v0.6-Dec2026,BN90138,added,,,Helicopter
+v0.6-Dec2026,BN90139,split_from,BN90119,Motor vehicle,Traffic

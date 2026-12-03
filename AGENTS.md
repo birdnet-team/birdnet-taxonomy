@@ -80,7 +80,9 @@ everything (and writes `raw_data/taxonomy.json`, which later collector runs use)
   keeps its ID and holds the old name as an alias. A record that leaves is retired
   (`overrides/retired_ids.csv`) or lumped into the record holding its name as an alias, and
   its ID is never reused. An ID added in the version under work is fixed too: if its record
-  leaves before the release, the ID is logged as `withdrawn`. The build derives these changes, fails on an unexplained one, and
+  leaves before the release, the ID is logged as `withdrawn`. The one exception is a reviewed
+  row in `overrides/id_takeovers.csv`, for an ID a published model uses for another class
+  (Motor vehicle took `BN90119` from Traffic). The build derives these changes, fails on an unexplained one, and
   logs them per version in the git-tracked `bn_id_changes.csv`. Do not edit `bn_ids.json`
   or `bn_id_changes.csv` by hand.
 
@@ -155,7 +157,7 @@ only copy of a fix.
   `species_aliases.csv`, `common_name_aliases.csv`, `bird_splits.csv`,
   `priority_species.csv`, `sound_classes.csv`, `sound_class_names.csv`,
   `description_overrides.csv`, `label_aliases.csv`, `split_from.csv`, `retired_ids.csv`,
-  `lineage.csv`)
+  `id_takeovers.csv`, `lineage.csv`)
   are git-tracked and meaningful.
 - Secrets (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XC_API_KEY`, etc.)
   live in `.env`, never in `config.yml` or source.

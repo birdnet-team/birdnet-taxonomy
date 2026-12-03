@@ -441,6 +441,7 @@ overrides/
     bird_splits.csv        # Git-tracked birds kept separate from an AviList lump
     common_name_aliases.csv  # Git-tracked manual common-name search aliases
     description_overrides.csv  # Git-tracked rejected articles and text fixes
+    id_takeovers.csv       # Git-tracked reviewed exceptions: a record takes another's ID
     label_aliases.csv      # Git-tracked reviewed name aliases
     lineage.csv            # Git-tracked reviewed class, order and family
     model_classes/         # Git-tracked classes and training hours per model
