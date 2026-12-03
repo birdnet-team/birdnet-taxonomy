@@ -74,7 +74,11 @@ Stale shared IDs in cached raw data can be re-resolved with
 Non-species sound classes are the only exception. Add them to
 `overrides/sound_classes.csv`, not in biological taxonomy or priority-species
 overrides. These records use the English display name as `scientific_name` and
-must carry `record_type: sound_class` in built metadata.
+must carry `record_type: sound_class` in built metadata. To rename a class, change
+`name` and put the former name in `scientific_aliases`, so it keeps its BirdNET ID.
+Localized names go in `overrides/sound_class_names.csv` (`name`, `locale`,
+`common_name`, `source`). Set `source` to `reviewed` for a name you checked; rows marked
+`llm` are machine translations that still need a review.
 
 Scientific and common names must be canonical display names. Do not use
 parenthetical qualifiers, bracketed notes, slash alternatives, or informal

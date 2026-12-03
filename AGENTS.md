@@ -107,6 +107,7 @@ only copy of a fix.
   build fails if it stops matching. Articles that fail the identity check are removed
   automatically and need no row.
 - `overrides/species_overrides.csv`: images, crop anchors, and `gbif_id`.
+- `overrides/sound_class_names.csv`: localized names of sound classes (`source`: `reviewed` or `llm`).
 - `overrides/priority_species.csv`: a row's `inat_id` wins over any cached record.
 
 ## Images
@@ -145,7 +146,7 @@ only copy of a fix.
 - `raw_data/`, `dev/`, and `dist/` are gitignored build/cache artifacts. `bn_ids.json`,
   `bn_id_changes.csv`, and the files in `overrides/` (`species_overrides.csv`,
   `species_aliases.csv`, `common_name_aliases.csv`, `bird_splits.csv`,
-  `priority_species.csv`, `sound_classes.csv`,
+  `priority_species.csv`, `sound_classes.csv`, `sound_class_names.csv`,
   `description_overrides.csv`, `label_aliases.csv`, `retired_ids.csv`)
   are git-tracked and meaningful.
 - Secrets (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XC_API_KEY`, etc.)

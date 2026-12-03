@@ -43,7 +43,7 @@ except `inat_id` and `observationorg_id`, which are integers or `null`.
 | `commonness` | See [Commonness](#commonness); `null` for sound classes |
 | `metadata_quality_score`, `metadata_quality_flags` | See [Quality Filter](#quality-filter) |
 | `low_resource` | See [Low-Resource Records](#low-resource-records) |
-| `audioset_id`, `parent` | Sound classes only: the AudioSet ID and the parent class, which can be empty |
+| `audioset_id`, `parent` | Sound classes only: the AudioSet ID and the parent class, which can be empty. The CSV has `audioset_id` for every record, empty for species |
 
 Description sources are `wikipedia`, `llm` (LLM translation or shortening of Wikipedia
 text), `llm_fallback` (LLM text merged from Wikipedia articles in other languages), and
@@ -51,7 +51,7 @@ text), `llm_fallback` (LLM text merged from Wikipedia articles in other language
 such as `Source: Wikipedia, translated by MyMemory`.
 
 The CSV has no `common_names`, `descriptions`, `description_sources`, `translate_locales`,
-`wikipedia_urls`, `image_crop_anchor`, `audioset_id`, or `parent`, and flattens the image
+`wikipedia_urls`, `image_crop_anchor`, or `parent`, and flattens the image
 objects as described under [Image Fields](#image-fields).
 
 ## Aliases and Description Sources

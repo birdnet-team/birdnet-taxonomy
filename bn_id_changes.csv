@@ -1,1 +1,7 @@
 version,birdnet_id,change,related_id,old_scientific_name,new_scientific_name
+v0.6-Dec2026,BN90022,renamed,,Car horn,Vehicle horn
+v0.6-Dec2026,BN90091,renamed,,Power tools,Power tool
+v0.6-Dec2026,BN90134,added,,,Aircraft
+v0.6-Dec2026,BN90135,added,,,Boom
+v0.6-Dec2026,BN90136,added,,,Motor vehicle
+v0.6-Dec2026,BN90137,added,,,Rail transport

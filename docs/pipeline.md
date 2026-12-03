@@ -235,7 +235,9 @@ Collects the non-species sound classes in `overrides/sound_classes.csv`. Each ro
 (`name`, `group`, `wikidata_qid`, `audioset_id`, `parent`, `image_file`, `aliases`,
 `scientific_aliases`, `description`) uses its English common name as the final
 `scientific_name`. The collector fetches localized labels from Wikidata and uses a
-licensed Wikimedia Commons image when available. SVG files are skipped.
+licensed Wikimedia Commons image when available. SVG files are skipped. The
+localized names in `overrides/sound_class_names.csv` replace the Wikidata labels in the
+build; its `source` column tells reviewed names from LLM translations.
 Set `image_file` to a Commons filename to override the Wikidata P18 image for a
 specific class. Use `overrides/species_overrides.csv` for fixed crop anchors.
 Classes cover machines and tools, music, geophony, human sounds, and a few top-level
@@ -437,6 +439,7 @@ overrides/
     label_aliases.csv      # Git-tracked reviewed name aliases
     priority_species.csv   # Git-tracked reviewed taxonomy additions
     retired_ids.csv        # Git-tracked records retired without a successor alias
+    sound_class_names.csv  # Git-tracked localized sound class names
     sound_classes.csv      # Git-tracked reviewed non-species sound classes
     species_aliases.csv    # Git-tracked manual scientific-name aliases
     species_overrides.csv  # Git-tracked manual image and crop overrides

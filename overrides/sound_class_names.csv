@@ -1,0 +1,4831 @@
+name,locale,common_name,source
+Gun,ar,سلاح ناري,reviewed
+Gun,bg,Огнестрелно оръжие,reviewed
+Gun,ca,Arma de foc,reviewed
+Gun,cs,Palná zbraň,reviewed
+Gun,cy,Arf tân,reviewed
+Gun,da,Skydevåben,reviewed
+Gun,de,Feuerwaffe,reviewed
+Gun,es,Arma de fuego,reviewed
+Gun,es_EC,Arma de fuego,reviewed
+Gun,es_ES,Arma de fuego,reviewed
+Gun,es_MX,Arma de fuego,reviewed
+Gun,et,Tulirelv,reviewed
+Gun,fa,سلاح گرم,reviewed
+Gun,fi,Tuliase,reviewed
+Gun,fr,Arme à feu,reviewed
+Gun,he,כלי ירייה,reviewed
+Gun,hr,Vatreno oružje,reviewed
+Gun,hu,Tűzfegyver,reviewed
+Gun,it,Arma da fuoco,reviewed
+Gun,ja,銃,reviewed
+Gun,ko,총,reviewed
+Gun,lt,Šaunamasis ginklas,reviewed
+Gun,nl,Vuurwapen,reviewed
+Gun,no,Skytevåpen,reviewed
+Gun,pl,Broń palna,reviewed
+Gun,pt,Arma de fogo,reviewed
+Gun,pt_PT,Arma de fogo,reviewed
+Gun,ru,Огнестрельное оружие,reviewed
+Gun,sk,Palná zbraň,reviewed
+Gun,sr,Ватрено оружје,reviewed
+Gun,sv,Eldvapen,reviewed
+Gun,tr,Ateşli silah,reviewed
+Gun,uk,Вогнепальна зброя,reviewed
+Gun,zh,枪,reviewed
+Gun,zh_CN,枪,reviewed
+Chainsaw,ar,منشار جنزيري,reviewed
+Chainsaw,bg,Верижен трион,reviewed
+Chainsaw,ca,Motoserra,reviewed
+Chainsaw,cs,Řetězová pila,reviewed
+Chainsaw,cy,Llif gadwyn,reviewed
+Chainsaw,da,Kædesav,reviewed
+Chainsaw,de,Kettensäge,reviewed
+Chainsaw,es,Motosierra,reviewed
+Chainsaw,es_EC,Motosierra,reviewed
+Chainsaw,es_ES,Motosierra,reviewed
+Chainsaw,es_MX,Motosierra,reviewed
+Chainsaw,et,Mootorsaag,reviewed
+Chainsaw,fa,اره زنجیری,reviewed
+Chainsaw,fi,Moottorisaha,reviewed
+Chainsaw,fr,Tronçonneuse,reviewed
+Chainsaw,he,מסור שרשרת,reviewed
+Chainsaw,hr,Motorna pila,reviewed
+Chainsaw,hu,Láncfűrész,reviewed
+Chainsaw,it,Motosega,reviewed
+Chainsaw,ja,チェーンソー,reviewed
+Chainsaw,ko,체인톱,reviewed
+Chainsaw,lt,Grandininis pjūklas,reviewed
+Chainsaw,nl,Kettingzaag,reviewed
+Chainsaw,no,Motorsag,reviewed
+Chainsaw,pl,Pilarka łańcuchowa,reviewed
+Chainsaw,pt,Motosserra,reviewed
+Chainsaw,pt_PT,Motosserra,reviewed
+Chainsaw,ru,Бензопила,reviewed
+Chainsaw,sk,Motorová píla,reviewed
+Chainsaw,sr,Моторна тестера,reviewed
+Chainsaw,sv,Motorsåg,reviewed
+Chainsaw,tr,Motorlu testere,reviewed
+Chainsaw,uk,Бензопила,reviewed
+Chainsaw,zh,电锯,reviewed
+Chainsaw,zh_CN,电锯,reviewed
+Aircraft,ar,طائرة,reviewed
+Aircraft,bg,Самолет,reviewed
+Aircraft,ca,Aeronau,reviewed
+Aircraft,cs,Letadlo,reviewed
+Aircraft,cy,Awyren,reviewed
+Aircraft,da,Fly,reviewed
+Aircraft,de,Flugzeug,reviewed
+Aircraft,es,Aeronave,reviewed
+Aircraft,es_EC,Aeronave,reviewed
+Aircraft,es_ES,Aeronave,reviewed
+Aircraft,es_MX,Aeronave,reviewed
+Aircraft,et,Lennuk,reviewed
+Aircraft,fa,هواپیما,reviewed
+Aircraft,fi,Lentokone,reviewed
+Aircraft,fr,Avion,reviewed
+Aircraft,he,כלי טיס,reviewed
+Aircraft,hr,Zrakoplov,reviewed
+Aircraft,hu,Repülőgép,reviewed
+Aircraft,it,Aereo,reviewed
+Aircraft,ja,航空機,reviewed
+Aircraft,ko,항공기,reviewed
+Aircraft,lt,Orlaivis,reviewed
+Aircraft,nl,Vliegtuig,reviewed
+Aircraft,no,Fly,reviewed
+Aircraft,pl,Samolot,reviewed
+Aircraft,pt,Aeronave,reviewed
+Aircraft,pt_PT,Aeronave,reviewed
+Aircraft,ru,Самолёт,reviewed
+Aircraft,sk,Lietadlo,reviewed
+Aircraft,sr,Летелица,reviewed
+Aircraft,sv,Flygplan,reviewed
+Aircraft,tr,Uçak,reviewed
+Aircraft,uk,Літак,reviewed
+Aircraft,zh,飞机,reviewed
+Aircraft,zh_CN,飞机,reviewed
+Boat,ar,قارب,reviewed
+Boat,bg,Лодка,reviewed
+Boat,ca,Embarcació,reviewed
+Boat,cs,Loď,reviewed
+Boat,cy,Cwch,reviewed
+Boat,da,Båd,reviewed
+Boat,de,Boot,reviewed
+Boat,es,Barco,reviewed
+Boat,es_EC,Barco,reviewed
+Boat,es_ES,Barco,reviewed
+Boat,es_MX,Barco,reviewed
+Boat,et,Paat,reviewed
+Boat,fa,قایق,reviewed
+Boat,fi,Vene,reviewed
+Boat,fr,Bateau,reviewed
+Boat,he,סירה,reviewed
+Boat,hr,Brod,reviewed
+Boat,hu,Hajó,reviewed
+Boat,it,Imbarcazione,reviewed
+Boat,ja,船,reviewed
+Boat,ko,선박,reviewed
+Boat,lt,Laivas,reviewed
+Boat,nl,Boot,reviewed
+Boat,no,Båt,reviewed
+Boat,pl,Łódź,reviewed
+Boat,pt,Barco,reviewed
+Boat,pt_PT,Barco,reviewed
+Boat,ru,Лодка,reviewed
+Boat,sk,Loď,reviewed
+Boat,sr,Брод,reviewed
+Boat,sv,Båt,reviewed
+Boat,tr,Tekne,reviewed
+Boat,uk,Човен,reviewed
+Boat,zh,船,reviewed
+Boat,zh_CN,船,reviewed
+Explosion,ar,انفجار,reviewed
+Explosion,bg,Взрив,reviewed
+Explosion,ca,Explosió,reviewed
+Explosion,cs,Výbuch,reviewed
+Explosion,cy,Ffrwydrad,reviewed
+Explosion,da,Eksplosion,reviewed
+Explosion,de,Explosion,reviewed
+Explosion,es,Explosión,reviewed
+Explosion,es_EC,Explosión,reviewed
+Explosion,es_ES,Explosión,reviewed
+Explosion,es_MX,Explosión,reviewed
+Explosion,et,Plahvatus,reviewed
+Explosion,fa,انفجار,reviewed
+Explosion,fi,Räjähdys,reviewed
+Explosion,fr,Explosion,reviewed
+Explosion,he,פיצוץ,reviewed
+Explosion,hr,Eksplozija,reviewed
+Explosion,hu,Robbanás,reviewed
+Explosion,it,Esplosione,reviewed
+Explosion,ja,爆発,reviewed
+Explosion,ko,폭발,reviewed
+Explosion,lt,Sprogimas,reviewed
+Explosion,nl,Explosie,reviewed
+Explosion,no,Eksplosjon,reviewed
+Explosion,pl,Wybuch,reviewed
+Explosion,pt,Explosão,reviewed
+Explosion,pt_PT,Explosão,reviewed
+Explosion,ru,Взрыв,reviewed
+Explosion,sk,Výbuch,reviewed
+Explosion,sr,Експлозија,reviewed
+Explosion,sv,Explosion,reviewed
+Explosion,tr,Patlama,reviewed
+Explosion,uk,Вибух,reviewed
+Explosion,zh,爆炸,reviewed
+Explosion,zh_CN,爆炸,reviewed
+Engine,ar,محرك,reviewed
+Engine,bg,Двигател,reviewed
+Engine,ca,Motor,reviewed
+Engine,cs,Motor,reviewed
+Engine,cy,Injan,reviewed
+Engine,da,Motor,reviewed
+Engine,de,Motor,reviewed
+Engine,es,Motor,reviewed
+Engine,es_EC,Motor,reviewed
+Engine,es_ES,Motor,reviewed
+Engine,es_MX,Motor,reviewed
+Engine,et,Mootor,reviewed
+Engine,fa,موتور,reviewed
+Engine,fi,Moottori,reviewed
+Engine,fr,Moteur,reviewed
+Engine,he,מנוע,reviewed
+Engine,hr,Motor,reviewed
+Engine,hu,Motor,reviewed
+Engine,it,Motore,reviewed
+Engine,ja,エンジン,reviewed
+Engine,ko,엔진,reviewed
+Engine,lt,Variklis,reviewed
+Engine,nl,Motor,reviewed
+Engine,no,Motor,reviewed
+Engine,pl,Silnik,reviewed
+Engine,pt,Motor,reviewed
+Engine,pt_PT,Motor,reviewed
+Engine,ru,Двигатель,reviewed
+Engine,sk,Motor,reviewed
+Engine,sr,Мотор,reviewed
+Engine,sv,Motor,reviewed
+Engine,tr,Motor,reviewed
+Engine,uk,Двигун,reviewed
+Engine,zh,发动机,reviewed
+Engine,zh_CN,发动机,reviewed
+Fire,ar,نار,reviewed
+Fire,bg,Огън,reviewed
+Fire,ca,Foc,reviewed
+Fire,cs,Oheň,reviewed
+Fire,cy,Tân,reviewed
+Fire,da,Ild,reviewed
+Fire,de,Feuer,reviewed
+Fire,es,Fuego,reviewed
+Fire,es_EC,Fuego,reviewed
+Fire,es_ES,Fuego,reviewed
+Fire,es_MX,Fuego,reviewed
+Fire,et,Tuli,reviewed
+Fire,fa,آتش,reviewed
+Fire,fi,Tuli,reviewed
+Fire,fr,Feu,reviewed
+Fire,he,אש,reviewed
+Fire,hr,Vatra,reviewed
+Fire,hu,Tűz,reviewed
+Fire,it,Fuoco,reviewed
+Fire,ja,火,reviewed
+Fire,ko,불,reviewed
+Fire,lt,Ugnis,reviewed
+Fire,nl,Vuur,reviewed
+Fire,no,Ild,reviewed
+Fire,pl,Ogień,reviewed
+Fire,pt,Fogo,reviewed
+Fire,pt_PT,Fogo,reviewed
+Fire,ru,Огонь,reviewed
+Fire,sk,Oheň,reviewed
+Fire,sr,Ватра,reviewed
+Fire,sv,Eld,reviewed
+Fire,tr,Ateş,reviewed
+Fire,uk,Вогонь,reviewed
+Fire,zh,火,reviewed
+Fire,zh_CN,火,reviewed
+Fireworks,ar,ألعاب نارية,reviewed
+Fireworks,bg,Фойерверки,reviewed
+Fireworks,ca,Focs artificials,reviewed
+Fireworks,cs,Ohňostroj,reviewed
+Fireworks,cy,Tân gwyllt,reviewed
+Fireworks,da,Fyrværkeri,reviewed
+Fireworks,de,Feuerwerk,reviewed
+Fireworks,es,Fuegos artificiales,reviewed
+Fireworks,es_EC,Fuegos artificiales,reviewed
+Fireworks,es_ES,Fuegos artificiales,reviewed
+Fireworks,es_MX,Fuegos artificiales,reviewed
+Fireworks,et,Ilutulestik,reviewed
+Fireworks,fa,آتش‌بازی,reviewed
+Fireworks,fi,Ilotulitus,reviewed
+Fireworks,fr,Feu d'artifice,reviewed
+Fireworks,he,זיקוקין די-נור,reviewed
+Fireworks,hr,Vatromet,reviewed
+Fireworks,hu,Tűzijáték,reviewed
+Fireworks,it,Fuochi d'artificio,reviewed
+Fireworks,ja,花火,reviewed
+Fireworks,ko,불꽃놀이,reviewed
+Fireworks,lt,Fejerverkai,reviewed
+Fireworks,nl,Vuurwerk,reviewed
+Fireworks,no,Fyrverkeri,reviewed
+Fireworks,pl,Sztuczne ognie,reviewed
+Fireworks,pt,Fogos de artifício,reviewed
+Fireworks,pt_PT,Fogo de artifício,reviewed
+Fireworks,ru,Фейерверк,reviewed
+Fireworks,sk,Ohňostroj,reviewed
+Fireworks,sr,Ватромет,reviewed
+Fireworks,sv,Fyrverkeri,reviewed
+Fireworks,tr,Havai fişek,reviewed
+Fireworks,uk,Феєрверк,reviewed
+Fireworks,zh,烟花,reviewed
+Fireworks,zh_CN,烟花,reviewed
+Hammer,ar,مطرقة,reviewed
+Hammer,bg,Чук,reviewed
+Hammer,ca,Martell,reviewed
+Hammer,cs,Kladivo,reviewed
+Hammer,cy,Morthwyl,reviewed
+Hammer,da,Hammer,reviewed
+Hammer,de,Hammer,reviewed
+Hammer,es,Martillo,reviewed
+Hammer,es_EC,Martillo,reviewed
+Hammer,es_ES,Martillo,reviewed
+Hammer,es_MX,Martillo,reviewed
+Hammer,et,Vasar,reviewed
+Hammer,fa,چکش,reviewed
+Hammer,fi,Vasara,reviewed
+Hammer,fr,Marteau,reviewed
+Hammer,he,פטיש,reviewed
+Hammer,hr,Čekić,reviewed
+Hammer,hu,Kalapács,reviewed
+Hammer,it,Martello,reviewed
+Hammer,ja,ハンマー,reviewed
+Hammer,ko,망치,reviewed
+Hammer,lt,Plaktukas,reviewed
+Hammer,nl,Hamer,reviewed
+Hammer,no,Hammer,reviewed
+Hammer,pl,Młotek,reviewed
+Hammer,pt,Martelo,reviewed
+Hammer,pt_PT,Martelo,reviewed
+Hammer,ru,Молоток,reviewed
+Hammer,sk,Kladivo,reviewed
+Hammer,sr,Чекић,reviewed
+Hammer,sv,Hammare,reviewed
+Hammer,tr,Çekiç,reviewed
+Hammer,uk,Молоток,reviewed
+Hammer,zh,锤子,reviewed
+Hammer,zh_CN,锤子,reviewed
+Motor vehicle,ar,مركبة آلية,reviewed
+Motor vehicle,bg,Моторно превозно средство,reviewed
+Motor vehicle,ca,Vehicle de motor,reviewed
+Motor vehicle,cs,Motorové vozidlo,reviewed
+Motor vehicle,cy,Cerbyd modur,reviewed
+Motor vehicle,da,Motorkøretøj,reviewed
+Motor vehicle,de,Kraftfahrzeug,reviewed
+Motor vehicle,es,Vehículo de motor,reviewed
+Motor vehicle,es_EC,Vehículo de motor,reviewed
+Motor vehicle,es_ES,Vehículo de motor,reviewed
+Motor vehicle,es_MX,Vehículo de motor,reviewed
+Motor vehicle,et,Mootorsõiduk,reviewed
+Motor vehicle,fa,وسیله نقلیه موتوری,reviewed
+Motor vehicle,fi,Moottoriajoneuvo,reviewed
+Motor vehicle,fr,Véhicule à moteur,reviewed
+Motor vehicle,he,כלי רכב מנועי,reviewed
+Motor vehicle,hr,Motorno vozilo,reviewed
+Motor vehicle,hu,Gépjármű,reviewed
+Motor vehicle,it,Veicolo a motore,reviewed
+Motor vehicle,ja,自動車,reviewed
+Motor vehicle,ko,자동차,reviewed
+Motor vehicle,lt,Motorinė transporto priemonė,reviewed
+Motor vehicle,nl,Motorvoertuig,reviewed
+Motor vehicle,no,Motorkjøretøy,reviewed
+Motor vehicle,pl,Pojazd silnikowy,reviewed
+Motor vehicle,pt,Veículo motorizado,reviewed
+Motor vehicle,pt_PT,Veículo a motor,reviewed
+Motor vehicle,ru,Автотранспорт,reviewed
+Motor vehicle,sk,Motorové vozidlo,reviewed
+Motor vehicle,sr,Моторно возило,reviewed
+Motor vehicle,sv,Motorfordon,reviewed
+Motor vehicle,tr,Motorlu taşıt,reviewed
+Motor vehicle,uk,Автотранспорт,reviewed
+Motor vehicle,zh,机动车,reviewed
+Motor vehicle,zh_CN,机动车,reviewed
+Music,ar,موسيقى,reviewed
+Music,bg,Музика,reviewed
+Music,ca,Música,reviewed
+Music,cs,Hudba,reviewed
+Music,cy,Cerddoriaeth,reviewed
+Music,da,Musik,reviewed
+Music,de,Musik,reviewed
+Music,es,Música,reviewed
+Music,es_EC,Música,reviewed
+Music,es_ES,Música,reviewed
+Music,es_MX,Música,reviewed
+Music,et,Muusika,reviewed
+Music,fa,موسیقی,reviewed
+Music,fi,Musiikki,reviewed
+Music,fr,Musique,reviewed
+Music,he,מוזיקה,reviewed
+Music,hr,Glazba,reviewed
+Music,hu,Zene,reviewed
+Music,it,Musica,reviewed
+Music,ja,音楽,reviewed
+Music,ko,음악,reviewed
+Music,lt,Muzika,reviewed
+Music,nl,Muziek,reviewed
+Music,no,Musikk,reviewed
+Music,pl,Muzyka,reviewed
+Music,pt,Música,reviewed
+Music,pt_PT,Música,reviewed
+Music,ru,Музыка,reviewed
+Music,sk,Hudba,reviewed
+Music,sr,Музика,reviewed
+Music,sv,Musik,reviewed
+Music,tr,Müzik,reviewed
+Music,uk,Музика,reviewed
+Music,zh,音乐,reviewed
+Music,zh_CN,音乐,reviewed
+Power tool,ar,أداة كهربائية,reviewed
+Power tool,bg,Електроинструмент,reviewed
+Power tool,ca,Eina elèctrica,reviewed
+Power tool,cs,Elektrické nářadí,reviewed
+Power tool,cy,Offeryn pŵer,reviewed
+Power tool,da,Elværktøj,reviewed
+Power tool,de,Elektrowerkzeug,reviewed
+Power tool,es,Herramienta eléctrica,reviewed
+Power tool,es_EC,Herramienta eléctrica,reviewed
+Power tool,es_ES,Herramienta eléctrica,reviewed
+Power tool,es_MX,Herramienta eléctrica,reviewed
+Power tool,et,Elektritööriist,reviewed
+Power tool,fa,ابزار برقی,reviewed
+Power tool,fi,Sähkötyökalu,reviewed
+Power tool,fr,Outil électrique,reviewed
+Power tool,he,כלי עבודה חשמלי,reviewed
+Power tool,hr,Električni alat,reviewed
+Power tool,hu,Elektromos szerszám,reviewed
+Power tool,it,Utensile elettrico,reviewed
+Power tool,ja,電動工具,reviewed
+Power tool,ko,전동 공구,reviewed
+Power tool,lt,Elektrinis įrankis,reviewed
+Power tool,nl,Elektrisch gereedschap,reviewed
+Power tool,no,Elektroverktøy,reviewed
+Power tool,pl,Elektronarzędzie,reviewed
+Power tool,pt,Ferramenta elétrica,reviewed
+Power tool,pt_PT,Ferramenta elétrica,reviewed
+Power tool,ru,Электроинструмент,reviewed
+Power tool,sk,Elektrické náradie,reviewed
+Power tool,sr,Електрични алат,reviewed
+Power tool,sv,Elverktyg,reviewed
+Power tool,tr,Elektrikli alet,reviewed
+Power tool,uk,Електроінструмент,reviewed
+Power tool,zh,电动工具,reviewed
+Power tool,zh_CN,电动工具,reviewed
+Train,ar,قطار,reviewed
+Train,bg,Влак,reviewed
+Train,ca,Tren,reviewed
+Train,cs,Vlak,reviewed
+Train,cy,Trên,reviewed
+Train,da,Tog,reviewed
+Train,de,Zug,reviewed
+Train,es,Tren,reviewed
+Train,es_EC,Tren,reviewed
+Train,es_ES,Tren,reviewed
+Train,es_MX,Tren,reviewed
+Train,et,Rong,reviewed
+Train,fa,قطار,reviewed
+Train,fi,Juna,reviewed
+Train,fr,Train,reviewed
+Train,he,רכבת,reviewed
+Train,hr,Vlak,reviewed
+Train,hu,Vonat,reviewed
+Train,it,Treno,reviewed
+Train,ja,列車,reviewed
+Train,ko,기차,reviewed
+Train,lt,Traukinys,reviewed
+Train,nl,Trein,reviewed
+Train,no,Tog,reviewed
+Train,pl,Pociąg,reviewed
+Train,pt,Trem,reviewed
+Train,pt_PT,Comboio,reviewed
+Train,ru,Поезд,reviewed
+Train,sk,Vlak,reviewed
+Train,sr,Воз,reviewed
+Train,sv,Tåg,reviewed
+Train,tr,Tren,reviewed
+Train,uk,Поїзд,reviewed
+Train,zh,火车,reviewed
+Train,zh_CN,火车,reviewed
+Sawing,ar,منشار,reviewed
+Sawing,bg,Трион,reviewed
+Sawing,ca,Serra,reviewed
+Sawing,cs,Pila,reviewed
+Sawing,cy,Llif,reviewed
+Sawing,da,Sav,reviewed
+Sawing,de,Säge,reviewed
+Sawing,es,Sierra,reviewed
+Sawing,es_EC,Sierra,reviewed
+Sawing,es_ES,Sierra,reviewed
+Sawing,es_MX,Sierra,reviewed
+Sawing,et,Saag,reviewed
+Sawing,fa,اره,reviewed
+Sawing,fi,Saha,reviewed
+Sawing,fr,Scie,reviewed
+Sawing,he,מסור,reviewed
+Sawing,hr,Pila,reviewed
+Sawing,hu,Fűrész,reviewed
+Sawing,it,Sega,reviewed
+Sawing,ja,のこぎり,reviewed
+Sawing,ko,톱,reviewed
+Sawing,lt,Pjūklas,reviewed
+Sawing,nl,Zaag,reviewed
+Sawing,no,Sag,reviewed
+Sawing,pl,Piła,reviewed
+Sawing,pt,Serra,reviewed
+Sawing,pt_PT,Serra,reviewed
+Sawing,ru,Пила,reviewed
+Sawing,sk,Píla,reviewed
+Sawing,sr,Тестера,reviewed
+Sawing,sv,Såg,reviewed
+Sawing,tr,Testere,reviewed
+Sawing,uk,Пила,reviewed
+Sawing,zh,锯,reviewed
+Sawing,zh_CN,锯,reviewed
+Siren,ar,صفارة إنذار,reviewed
+Siren,bg,Сирена,reviewed
+Siren,ca,Sirena,reviewed
+Siren,cs,Siréna,reviewed
+Siren,cy,Seiren,reviewed
+Siren,da,Sirene,reviewed
+Siren,de,Sirene,reviewed
+Siren,es,Sirena,reviewed
+Siren,es_EC,Sirena,reviewed
+Siren,es_ES,Sirena,reviewed
+Siren,es_MX,Sirena,reviewed
+Siren,et,Sireen,reviewed
+Siren,fa,آژیر,reviewed
+Siren,fi,Sireeni,reviewed
+Siren,fr,Sirène,reviewed
+Siren,he,סירנה,reviewed
+Siren,hr,Sirena,reviewed
+Siren,hu,Sziréna,reviewed
+Siren,it,Sirena,reviewed
+Siren,ja,サイレン,reviewed
+Siren,ko,사이렌,reviewed
+Siren,lt,Sirena,reviewed
+Siren,nl,Sirene,reviewed
+Siren,no,Sirene,reviewed
+Siren,pl,Syrena,reviewed
+Siren,pt,Sirene,reviewed
+Siren,pt_PT,Sirene,reviewed
+Siren,ru,Сирена,reviewed
+Siren,sk,Siréna,reviewed
+Siren,sr,Сирена,reviewed
+Siren,sv,Siren,reviewed
+Siren,tr,Siren,reviewed
+Siren,uk,Сирена,reviewed
+Siren,zh,警笛,reviewed
+Siren,zh_CN,警笛,reviewed
+Vehicle horn,ar,بوق السيارة,reviewed
+Vehicle horn,bg,Клаксон,reviewed
+Vehicle horn,ca,Clàxon,reviewed
+Vehicle horn,cs,Klakson,reviewed
+Vehicle horn,cy,Corn car,reviewed
+Vehicle horn,da,Bilhorn,reviewed
+Vehicle horn,de,Hupe,reviewed
+Vehicle horn,es,Bocina,reviewed
+Vehicle horn,es_EC,Bocina,reviewed
+Vehicle horn,es_ES,Claxon,reviewed
+Vehicle horn,es_MX,Claxon,reviewed
+Vehicle horn,et,Autosignaal,reviewed
+Vehicle horn,fa,بوق,reviewed
+Vehicle horn,fi,Äänitorvi,reviewed
+Vehicle horn,fr,Klaxon,reviewed
+Vehicle horn,he,צופר,reviewed
+Vehicle horn,hr,Truba,reviewed
+Vehicle horn,hu,Duda,reviewed
+Vehicle horn,it,Clacson,reviewed
+Vehicle horn,ja,クラクション,reviewed
+Vehicle horn,ko,경적,reviewed
+Vehicle horn,lt,Garso signalas,reviewed
+Vehicle horn,nl,Claxon,reviewed
+Vehicle horn,no,Bilhorn,reviewed
+Vehicle horn,pl,Klakson,reviewed
+Vehicle horn,pt,Buzina,reviewed
+Vehicle horn,pt_PT,Buzina,reviewed
+Vehicle horn,ru,Клаксон,reviewed
+Vehicle horn,sk,Klaksón,reviewed
+Vehicle horn,sr,Труба,reviewed
+Vehicle horn,sv,Bilhorn,reviewed
+Vehicle horn,tr,Korna,reviewed
+Vehicle horn,uk,Клаксон,reviewed
+Vehicle horn,zh,车辆喇叭,reviewed
+Vehicle horn,zh_CN,车辆喇叭,reviewed
+Rain,ar,مطر,llm
+Rain,bg,Дъжд,llm
+Rain,ca,Pluja,llm
+Rain,cs,Déšť,llm
+Rain,cy,Glaw,llm
+Rain,da,Regn,llm
+Rain,de,Regen,llm
+Rain,es,Lluvia,llm
+Rain,es_EC,Lluvia,llm
+Rain,es_ES,Lluvia,llm
+Rain,es_MX,Lluvia,llm
+Rain,et,Vihm,llm
+Rain,fa,باران,llm
+Rain,fi,Sade,llm
+Rain,fr,Pluie,llm
+Rain,he,גשם,llm
+Rain,hr,Kiša,llm
+Rain,hu,Eső,llm
+Rain,it,Pioggia,llm
+Rain,ja,雨,llm
+Rain,ko,비,llm
+Rain,lt,Lietus,llm
+Rain,nl,Regen,llm
+Rain,no,Regn,llm
+Rain,pl,Deszcz,llm
+Rain,pt,Chuva,llm
+Rain,pt_PT,Chuva,llm
+Rain,ru,Дождь,llm
+Rain,sk,Dážď,llm
+Rain,sr,Киша,llm
+Rain,sv,Regn,llm
+Rain,tr,Yağmur,llm
+Rain,uk,Дощ,llm
+Rain,zh,雨,llm
+Rain,zh_CN,雨,llm
+Thunder,ar,رعد,llm
+Thunder,bg,Гръмотевица,llm
+Thunder,ca,Tro,llm
+Thunder,cs,Hrom,llm
+Thunder,cy,Taranau,llm
+Thunder,da,Torden,llm
+Thunder,de,Donner,llm
+Thunder,es,Trueno,llm
+Thunder,es_EC,Trueno,llm
+Thunder,es_ES,Trueno,llm
+Thunder,es_MX,Trueno,llm
+Thunder,et,Äike,llm
+Thunder,fa,رعد,llm
+Thunder,fi,Ukkonen,llm
+Thunder,fr,Tonnerre,llm
+Thunder,he,רעם,llm
+Thunder,hr,Grmljavina,llm
+Thunder,hu,Mennydörgés,llm
+Thunder,it,Tuono,llm
+Thunder,ja,雷,llm
+Thunder,ko,천둥,llm
+Thunder,lt,Perkūnija,llm
+Thunder,nl,Donder,llm
+Thunder,no,Torden,llm
+Thunder,pl,Grzmot,llm
+Thunder,pt,Trovão,llm
+Thunder,pt_PT,Trovão,llm
+Thunder,ru,Гром,llm
+Thunder,sk,Hrom,llm
+Thunder,sr,Грмљавина,llm
+Thunder,sv,Åska,llm
+Thunder,tr,Gök gürültüsü,llm
+Thunder,uk,Грім,llm
+Thunder,zh,雷声,llm
+Thunder,zh_CN,雷声,llm
+Wind,ar,رياح,llm
+Wind,bg,Вятър,llm
+Wind,ca,Vent,llm
+Wind,cs,Vítr,llm
+Wind,cy,Gwynt,llm
+Wind,da,Vind,llm
+Wind,de,Wind,llm
+Wind,es,Viento,llm
+Wind,es_EC,Viento,llm
+Wind,es_ES,Viento,llm
+Wind,es_MX,Viento,llm
+Wind,et,Tuul,llm
+Wind,fa,باد,llm
+Wind,fi,Tuuli,llm
+Wind,fr,Vent,llm
+Wind,he,רוח,llm
+Wind,hr,Vjetar,llm
+Wind,hu,Szél,llm
+Wind,it,Vento,llm
+Wind,ja,風,llm
+Wind,ko,바람,llm
+Wind,lt,Vėjas,llm
+Wind,nl,Wind,llm
+Wind,no,Vind,llm
+Wind,pl,Wiatr,llm
+Wind,pt,Vento,llm
+Wind,pt_PT,Vento,llm
+Wind,ru,Ветер,llm
+Wind,sk,Vietor,llm
+Wind,sr,Ветар,llm
+Wind,sv,Vind,llm
+Wind,tr,Rüzgar,llm
+Wind,uk,Вітер,llm
+Wind,zh,风,llm
+Wind,zh_CN,风,llm
+Noise,ar,ضوضاء,llm
+Noise,bg,Шум,llm
+Noise,ca,Soroll,llm
+Noise,cs,Hluk,llm
+Noise,cy,Sŵn,llm
+Noise,da,Støj,llm
+Noise,de,Rauschen,llm
+Noise,es,Ruido,llm
+Noise,es_EC,Ruido,llm
+Noise,es_ES,Ruido,llm
+Noise,es_MX,Ruido,llm
+Noise,et,Müra,llm
+Noise,fa,نویز,llm
+Noise,fi,Kohina,llm
+Noise,fr,Bruit,llm
+Noise,he,רעש,llm
+Noise,hr,Šum,llm
+Noise,hu,Zaj,llm
+Noise,it,Rumore,llm
+Noise,ja,ノイズ,llm
+Noise,ko,잡음,llm
+Noise,lt,Triukšmas,llm
+Noise,nl,Ruis,llm
+Noise,no,Støy,llm
+Noise,pl,Szum,llm
+Noise,pt,Ruído,llm
+Noise,pt_PT,Ruído,llm
+Noise,ru,Шум,llm
+Noise,sk,Hluk,llm
+Noise,sr,Шум,llm
+Noise,sv,Brus,llm
+Noise,tr,Gürültü,llm
+Noise,uk,Шум,llm
+Noise,zh,噪音,llm
+Noise,zh_CN,噪音,llm
+Biophony,ar,الأصوات الحيوية,llm
+Biophony,bg,Биофония,llm
+Biophony,ca,Biofonia,llm
+Biophony,cs,Biofonie,llm
+Biophony,cy,Bioffoni,llm
+Biophony,da,Biofoni,llm
+Biophony,de,Biophonie,llm
+Biophony,es,Biofonía,llm
+Biophony,es_EC,Biofonía,llm
+Biophony,es_ES,Biofonía,llm
+Biophony,es_MX,Biofonía,llm
+Biophony,et,Biofoonia,llm
+Biophony,fa,بیوفونی,llm
+Biophony,fi,Biofonia,llm
+Biophony,fr,Biophonie,llm
+Biophony,he,ביופוניה,llm
+Biophony,hr,Biofonija,llm
+Biophony,hu,Biofónia,llm
+Biophony,it,Biofonia,llm
+Biophony,ja,生物音,llm
+Biophony,ko,생물음,llm
+Biophony,lt,Biofonija,llm
+Biophony,nl,Biofonie,llm
+Biophony,no,Biofoni,llm
+Biophony,pl,Biofonia,llm
+Biophony,pt,Biofonia,llm
+Biophony,pt_PT,Biofonia,llm
+Biophony,ru,Биофония,llm
+Biophony,sk,Biofónia,llm
+Biophony,sr,Биофонија,llm
+Biophony,sv,Biofoni,llm
+Biophony,tr,Biyofoni,llm
+Biophony,uk,Біофонія,llm
+Biophony,zh,生物声,llm
+Biophony,zh_CN,生物声,llm
+Geophony,ar,الأصوات الجيوفيزيائية,llm
+Geophony,bg,Геофония,llm
+Geophony,ca,Geofonia,llm
+Geophony,cs,Geofonie,llm
+Geophony,cy,Geoffoni,llm
+Geophony,da,Geofoni,llm
+Geophony,de,Geophonie,llm
+Geophony,es,Geofonía,llm
+Geophony,es_EC,Geofonía,llm
+Geophony,es_ES,Geofonía,llm
+Geophony,es_MX,Geofonía,llm
+Geophony,et,Geofoonia,llm
+Geophony,fa,ژئوفونی,llm
+Geophony,fi,Geofonia,llm
+Geophony,fr,Géophonie,llm
+Geophony,he,גיאופוניה,llm
+Geophony,hr,Geofonija,llm
+Geophony,hu,Geofónia,llm
+Geophony,it,Geofonia,llm
+Geophony,ja,地球音,llm
+Geophony,ko,지구음,llm
+Geophony,lt,Geofonija,llm
+Geophony,nl,Geofonie,llm
+Geophony,no,Geofoni,llm
+Geophony,pl,Geofonia,llm
+Geophony,pt,Geofonia,llm
+Geophony,pt_PT,Geofonia,llm
+Geophony,ru,Геофония,llm
+Geophony,sk,Geofónia,llm
+Geophony,sr,Геофонија,llm
+Geophony,sv,Geofoni,llm
+Geophony,tr,Jeofoni,llm
+Geophony,uk,Геофонія,llm
+Geophony,zh,地球声,llm
+Geophony,zh_CN,地球声,llm
+Anthropophony,ar,أصوات بشرية المنشأ,llm
+Anthropophony,bg,Антропофония,llm
+Anthropophony,ca,Antropofonia,llm
+Anthropophony,cs,Antropofonie,llm
+Anthropophony,cy,Antroffoni,llm
+Anthropophony,da,Antropofoni,llm
+Anthropophony,de,Anthropophonie,llm
+Anthropophony,es,Antropofonía,llm
+Anthropophony,es_EC,Antropofonía,llm
+Anthropophony,es_ES,Antropofonía,llm
+Anthropophony,es_MX,Antropofonía,llm
+Anthropophony,et,Antropofoonia,llm
+Anthropophony,fa,آنتروپوفونی,llm
+Anthropophony,fi,Antropofonia,llm
+Anthropophony,fr,Anthropophonie,llm
+Anthropophony,he,אנתרופופוניה,llm
+Anthropophony,hr,Antropofonija,llm
+Anthropophony,hu,Antropofónia,llm
+Anthropophony,it,Antropofonia,llm
+Anthropophony,ja,人為起源の音,llm
+Anthropophony,ko,인위적 소리,llm
+Anthropophony,lt,Antropofonija,llm
+Anthropophony,nl,Antropofonie,llm
+Anthropophony,no,Antropofoni,llm
+Anthropophony,pl,Antropofonia,llm
+Anthropophony,pt,Antropofonia,llm
+Anthropophony,pt_PT,Antropofonia,llm
+Anthropophony,ru,Антропофония,llm
+Anthropophony,sk,Antropofónia,llm
+Anthropophony,sr,Антропофонија,llm
+Anthropophony,sv,Antropofoni,llm
+Anthropophony,tr,Antropofoni,llm
+Anthropophony,uk,Антропофонія,llm
+Anthropophony,zh,人为声音,llm
+Anthropophony,zh_CN,人为声音,llm
+Accordion,ar,أكورديون,llm
+Accordion,bg,Акордеон,llm
+Accordion,ca,Acordió,llm
+Accordion,cs,Akordeon,llm
+Accordion,cy,Acordion,llm
+Accordion,da,Harmonika,llm
+Accordion,de,Akkordeon,llm
+Accordion,es,Acordeón,llm
+Accordion,es_EC,Acordeón,llm
+Accordion,es_ES,Acordeón,llm
+Accordion,es_MX,Acordeón,llm
+Accordion,et,Akordion,llm
+Accordion,fa,آکاردئون,llm
+Accordion,fi,Haitari,llm
+Accordion,fr,Accordéon,llm
+Accordion,he,אקורדיון,llm
+Accordion,hr,Harmonika,llm
+Accordion,hu,Harmonika,llm
+Accordion,it,Fisarmonica,llm
+Accordion,ja,アコーディオン,llm
+Accordion,ko,아코디언,llm
+Accordion,lt,Akordeonas,llm
+Accordion,nl,Accordeon,llm
+Accordion,no,Trekkspill,llm
+Accordion,pl,Akordeon,llm
+Accordion,pt,Acordeão,llm
+Accordion,pt_PT,Acordeão,llm
+Accordion,ru,Аккордеон,llm
+Accordion,sk,Akordeón,llm
+Accordion,sr,Хармоника,llm
+Accordion,sv,Dragspel,llm
+Accordion,tr,Akordeon,llm
+Accordion,uk,Акордеон,llm
+Accordion,zh,手风琴,llm
+Accordion,zh_CN,手风琴,llm
+Acoustic guitar,ar,غيتار أكوستيك,llm
+Acoustic guitar,bg,Акустична китара,llm
+Acoustic guitar,ca,Guitarra acústica,llm
+Acoustic guitar,cs,Akustická kytara,llm
+Acoustic guitar,cy,Gitâr acwstig,llm
+Acoustic guitar,da,Akustisk guitar,llm
+Acoustic guitar,de,Akustikgitarre,llm
+Acoustic guitar,es,Guitarra acústica,llm
+Acoustic guitar,es_EC,Guitarra acústica,llm
+Acoustic guitar,es_ES,Guitarra acústica,llm
+Acoustic guitar,es_MX,Guitarra acústica,llm
+Acoustic guitar,et,Akustiline kitarr,llm
+Acoustic guitar,fa,گیتار آکوستیک,llm
+Acoustic guitar,fi,Akustinen kitara,llm
+Acoustic guitar,fr,Guitare acoustique,llm
+Acoustic guitar,he,גיטרה אקוסטית,llm
+Acoustic guitar,hr,Akustična gitara,llm
+Acoustic guitar,hu,Akusztikus gitár,llm
+Acoustic guitar,it,Chitarra acustica,llm
+Acoustic guitar,ja,アコースティックギター,llm
+Acoustic guitar,ko,어쿠스틱 기타,llm
+Acoustic guitar,lt,Akustinė gitara,llm
+Acoustic guitar,nl,Akoestische gitaar,llm
+Acoustic guitar,no,Akustisk gitar,llm
+Acoustic guitar,pl,Gitara akustyczna,llm
+Acoustic guitar,pt,Violão,llm
+Acoustic guitar,pt_PT,Guitarra acústica,llm
+Acoustic guitar,ru,Акустическая гитара,llm
+Acoustic guitar,sk,Akustická gitara,llm
+Acoustic guitar,sr,Акустична гитара,llm
+Acoustic guitar,sv,Akustisk gitarr,llm
+Acoustic guitar,tr,Akustik gitar,llm
+Acoustic guitar,uk,Акустична гітара,llm
+Acoustic guitar,zh,原声吉他,llm
+Acoustic guitar,zh_CN,原声吉他,llm
+Alarm,ar,إنذار,llm
+Alarm,bg,Аларма,llm
+Alarm,ca,Alarma,llm
+Alarm,cs,Alarm,llm
+Alarm,cy,Larwm,llm
+Alarm,da,Alarm,llm
+Alarm,de,Alarm,llm
+Alarm,es,Alarma,llm
+Alarm,es_EC,Alarma,llm
+Alarm,es_ES,Alarma,llm
+Alarm,es_MX,Alarma,llm
+Alarm,et,Alarm,llm
+Alarm,fa,هشدار,llm
+Alarm,fi,Hälytys,llm
+Alarm,fr,Alarme,llm
+Alarm,he,אזעקה,llm
+Alarm,hr,Alarm,llm
+Alarm,hu,Riasztó,llm
+Alarm,it,Allarme,llm
+Alarm,ja,警報,llm
+Alarm,ko,경보,llm
+Alarm,lt,Signalizacija,llm
+Alarm,nl,Alarm,llm
+Alarm,no,Alarm,llm
+Alarm,pl,Alarm,llm
+Alarm,pt,Alarme,llm
+Alarm,pt_PT,Alarme,llm
+Alarm,ru,Сигнализация,llm
+Alarm,sk,Alarm,llm
+Alarm,sr,Аларм,llm
+Alarm,sv,Larm,llm
+Alarm,tr,Alarm,llm
+Alarm,uk,Сигналізація,llm
+Alarm,zh,警报,llm
+Alarm,zh_CN,警报,llm
+Applause,ar,تصفيق الجمهور,llm
+Applause,bg,Аплодисменти,llm
+Applause,ca,Aplaudiments,llm
+Applause,cs,Potlesk,llm
+Applause,cy,Cymeradwyaeth,llm
+Applause,da,Klapsalver,llm
+Applause,de,Applaus,llm
+Applause,es,Aplausos,llm
+Applause,es_EC,Aplausos,llm
+Applause,es_ES,Aplausos,llm
+Applause,es_MX,Aplausos,llm
+Applause,et,Aplaus,llm
+Applause,fa,تشویق,llm
+Applause,fi,Aplodit,llm
+Applause,fr,Applaudissements,llm
+Applause,he,מחיאות כפיים,llm
+Applause,hr,Pljesak,llm
+Applause,hu,Taps,llm
+Applause,it,Applauso,llm
+Applause,ja,拍手喝采,llm
+Applause,ko,박수,llm
+Applause,lt,Plojimai,llm
+Applause,nl,Applaus,llm
+Applause,no,Applaus,llm
+Applause,pl,Oklaski,llm
+Applause,pt,Aplausos,llm
+Applause,pt_PT,Aplausos,llm
+Applause,ru,Аплодисменты,llm
+Applause,sk,Potlesk,llm
+Applause,sr,Аплауз,llm
+Applause,sv,Applåder,llm
+Applause,tr,Alkış,llm
+Applause,uk,Оплески,llm
+Applause,zh,掌声,llm
+Applause,zh_CN,掌声,llm
+Bass drum,ar,طبل باس,llm
+Bass drum,bg,Голям барабан,llm
+Bass drum,ca,Bombo,llm
+Bass drum,cs,Basový buben,llm
+Bass drum,cy,Drwm bas,llm
+Bass drum,da,Stortromme,llm
+Bass drum,de,Basstrommel,llm
+Bass drum,es,Bombo,llm
+Bass drum,es_EC,Bombo,llm
+Bass drum,es_ES,Bombo,llm
+Bass drum,es_MX,Bombo,llm
+Bass drum,et,Bassitrumm,llm
+Bass drum,fa,طبل باس,llm
+Bass drum,fi,Bassorumpu,llm
+Bass drum,fr,Grosse caisse,llm
+Bass drum,he,תוף בס,llm
+Bass drum,hr,Bas bubanj,llm
+Bass drum,hu,Nagydob,llm
+Bass drum,it,Grancassa,llm
+Bass drum,ja,バスドラム,llm
+Bass drum,ko,베이스 드럼,llm
+Bass drum,lt,Bosinis būgnas,llm
+Bass drum,nl,Grote trom,llm
+Bass drum,no,Stortromme,llm
+Bass drum,pl,Bęben basowy,llm
+Bass drum,pt,Bumbo,llm
+Bass drum,pt_PT,Bombo,llm
+Bass drum,ru,Большой барабан,llm
+Bass drum,sk,Basový bubon,llm
+Bass drum,sr,Бас бубањ,llm
+Bass drum,sv,Stortrumma,llm
+Bass drum,tr,Bas davul,llm
+Bass drum,uk,Великий барабан,llm
+Bass drum,zh,低音鼓,llm
+Bass drum,zh_CN,低音鼓,llm
+Bass guitar,ar,غيتار باس,llm
+Bass guitar,bg,Бас китара,llm
+Bass guitar,ca,Baix elèctric,llm
+Bass guitar,cs,Basová kytara,llm
+Bass guitar,cy,Gitâr fas,llm
+Bass guitar,da,Basguitar,llm
+Bass guitar,de,Bassgitarre,llm
+Bass guitar,es,Bajo eléctrico,llm
+Bass guitar,es_EC,Bajo eléctrico,llm
+Bass guitar,es_ES,Bajo eléctrico,llm
+Bass guitar,es_MX,Bajo eléctrico,llm
+Bass guitar,et,Bassikitarr,llm
+Bass guitar,fa,گیتار باس,llm
+Bass guitar,fi,Bassokitara,llm
+Bass guitar,fr,Guitare basse,llm
+Bass guitar,he,גיטרה בס,llm
+Bass guitar,hr,Bas-gitara,llm
+Bass guitar,hu,Basszusgitár,llm
+Bass guitar,it,Basso elettrico,llm
+Bass guitar,ja,ベースギター,llm
+Bass guitar,ko,베이스 기타,llm
+Bass guitar,lt,Bosinė gitara,llm
+Bass guitar,nl,Basgitaar,llm
+Bass guitar,no,Bassgitar,llm
+Bass guitar,pl,Gitara basowa,llm
+Bass guitar,pt,Baixo elétrico,llm
+Bass guitar,pt_PT,Baixo elétrico,llm
+Bass guitar,ru,Бас-гитара,llm
+Bass guitar,sk,Basová gitara,llm
+Bass guitar,sr,Бас гитара,llm
+Bass guitar,sv,Basgitarr,llm
+Bass guitar,tr,Bas gitar,llm
+Bass guitar,uk,Бас-гітара,llm
+Bass guitar,zh,贝斯,llm
+Bass guitar,zh_CN,贝斯,llm
+Bathtub,ar,حوض الاستحمام,llm
+Bathtub,bg,Вана,llm
+Bathtub,ca,Banyera,llm
+Bathtub,cs,Vana,llm
+Bathtub,cy,Bath ymolchi,llm
+Bathtub,da,Badekar,llm
+Bathtub,de,Badewanne,llm
+Bathtub,es,Bañera,llm
+Bathtub,es_EC,Tina de baño,llm
+Bathtub,es_ES,Bañera,llm
+Bathtub,es_MX,Tina de baño,llm
+Bathtub,et,Vann,llm
+Bathtub,fa,وان حمام,llm
+Bathtub,fi,Kylpyamme,llm
+Bathtub,fr,Baignoire,llm
+Bathtub,he,אמבטיה,llm
+Bathtub,hr,Kada,llm
+Bathtub,hu,Fürdőkád,llm
+Bathtub,it,Vasca da bagno,llm
+Bathtub,ja,浴槽,llm
+Bathtub,ko,욕조,llm
+Bathtub,lt,Vonia,llm
+Bathtub,nl,Badkuip,llm
+Bathtub,no,Badekar,llm
+Bathtub,pl,Wanna,llm
+Bathtub,pt,Banheira,llm
+Bathtub,pt_PT,Banheira,llm
+Bathtub,ru,Ванна,llm
+Bathtub,sk,Vaňa,llm
+Bathtub,sr,Када,llm
+Bathtub,sv,Badkar,llm
+Bathtub,tr,Banyo küveti,llm
+Bathtub,uk,Ванна,llm
+Bathtub,zh,浴缸,llm
+Bathtub,zh_CN,浴缸,llm
+Bell,ar,جرس,llm
+Bell,bg,Камбана,llm
+Bell,ca,Campana,llm
+Bell,cs,Zvon,llm
+Bell,cy,Cloch,llm
+Bell,da,Klokke,llm
+Bell,de,Glocke,llm
+Bell,es,Campana,llm
+Bell,es_EC,Campana,llm
+Bell,es_ES,Campana,llm
+Bell,es_MX,Campana,llm
+Bell,et,Kell,llm
+Bell,fa,زنگ,llm
+Bell,fi,Soittokello,llm
+Bell,fr,Cloche,llm
+Bell,he,פעמון,llm
+Bell,hr,Zvono,llm
+Bell,hu,Harang,llm
+Bell,it,Campana,llm
+Bell,ja,鐘,llm
+Bell,ko,종,llm
+Bell,lt,Varpas,llm
+Bell,nl,Bel,llm
+Bell,no,Bjelle,llm
+Bell,pl,Dzwon,llm
+Bell,pt,Sino,llm
+Bell,pt_PT,Sino,llm
+Bell,ru,Колокол,llm
+Bell,sk,Zvon,llm
+Bell,sr,Звоно,llm
+Bell,sv,Klocka,llm
+Bell,tr,Çan,llm
+Bell,uk,Дзвін,llm
+Bell,zh,钟,llm
+Bell,zh_CN,钟,llm
+Bicycle,ar,دراجة,llm
+Bicycle,bg,Велосипед,llm
+Bicycle,ca,Bicicleta,llm
+Bicycle,cs,Jízdní kolo,llm
+Bicycle,cy,Beic,llm
+Bicycle,da,Cykel,llm
+Bicycle,de,Fahrrad,llm
+Bicycle,es,Bicicleta,llm
+Bicycle,es_EC,Bicicleta,llm
+Bicycle,es_ES,Bicicleta,llm
+Bicycle,es_MX,Bicicleta,llm
+Bicycle,et,Jalgratas,llm
+Bicycle,fa,دوچرخه,llm
+Bicycle,fi,Polkupyörä,llm
+Bicycle,fr,Vélo,llm
+Bicycle,he,אופניים,llm
+Bicycle,hr,Bicikl,llm
+Bicycle,hu,Kerékpár,llm
+Bicycle,it,Bicicletta,llm
+Bicycle,ja,自転車,llm
+Bicycle,ko,자전거,llm
+Bicycle,lt,Dviratis,llm
+Bicycle,nl,Fiets,llm
+Bicycle,no,Sykkel,llm
+Bicycle,pl,Rower,llm
+Bicycle,pt,Bicicleta,llm
+Bicycle,pt_PT,Bicicleta,llm
+Bicycle,ru,Велосипед,llm
+Bicycle,sk,Bicykel,llm
+Bicycle,sr,Бицикл,llm
+Bicycle,sv,Cykel,llm
+Bicycle,tr,Bisiklet,llm
+Bicycle,uk,Велосипед,llm
+Bicycle,zh,自行车,llm
+Bicycle,zh_CN,自行车,llm
+Bicycle bell,ar,جرس دراجة,llm
+Bicycle bell,bg,Велосипеден звънец,llm
+Bicycle bell,ca,Timbre de bicicleta,llm
+Bicycle bell,cs,Zvonek na kole,llm
+Bicycle bell,cy,Cloch beic,llm
+Bicycle bell,da,Cykelklokke,llm
+Bicycle bell,de,Fahrradklingel,llm
+Bicycle bell,es,Timbre de bicicleta,llm
+Bicycle bell,es_EC,Timbre de bicicleta,llm
+Bicycle bell,es_ES,Timbre de bicicleta,llm
+Bicycle bell,es_MX,Timbre de bicicleta,llm
+Bicycle bell,et,Jalgratta kell,llm
+Bicycle bell,fa,زنگ دوچرخه,llm
+Bicycle bell,fi,Polkupyörän kello,llm
+Bicycle bell,fr,Sonnette de vélo,llm
+Bicycle bell,he,פעמון אופניים,llm
+Bicycle bell,hr,Zvonce na biciklu,llm
+Bicycle bell,hu,Biciklicsengő,llm
+Bicycle bell,it,Campanello della bicicletta,llm
+Bicycle bell,ja,自転車のベル,llm
+Bicycle bell,ko,자전거 벨,llm
+Bicycle bell,lt,Dviračio skambutis,llm
+Bicycle bell,nl,Fietsbel,llm
+Bicycle bell,no,Sykkelbjelle,llm
+Bicycle bell,pl,Dzwonek rowerowy,llm
+Bicycle bell,pt,Campainha de bicicleta,llm
+Bicycle bell,pt_PT,Campainha de bicicleta,llm
+Bicycle bell,ru,Велосипедный звонок,llm
+Bicycle bell,sk,Zvonček na bicykli,llm
+Bicycle bell,sr,Звонце на бициклу,llm
+Bicycle bell,sv,Cykelklocka,llm
+Bicycle bell,tr,Bisiklet zili,llm
+Bicycle bell,uk,Велосипедний дзвінок,llm
+Bicycle bell,zh,自行车铃,llm
+Bicycle bell,zh_CN,自行车铃,llm
+Boiling,ar,غليان,llm
+Boiling,bg,Кипене,llm
+Boiling,ca,Ebullició,llm
+Boiling,cs,Vaření,llm
+Boiling,cy,Berwi,llm
+Boiling,da,Kogning,llm
+Boiling,de,Kochen,llm
+Boiling,es,Ebullición,llm
+Boiling,es_EC,Ebullición,llm
+Boiling,es_ES,Ebullición,llm
+Boiling,es_MX,Ebullición,llm
+Boiling,et,Keemine,llm
+Boiling,fa,جوشیدن,llm
+Boiling,fi,Kiehuminen,llm
+Boiling,fr,Ébullition,llm
+Boiling,he,רתיחה,llm
+Boiling,hr,Vrenje,llm
+Boiling,hu,Forrás,llm
+Boiling,it,Ebollizione,llm
+Boiling,ja,沸騰,llm
+Boiling,ko,끓는 소리,llm
+Boiling,lt,Virimas,llm
+Boiling,nl,Koken,llm
+Boiling,no,Koking,llm
+Boiling,pl,Wrzenie,llm
+Boiling,pt,Fervura,llm
+Boiling,pt_PT,Fervura,llm
+Boiling,ru,Кипение,llm
+Boiling,sk,Varenie,llm
+Boiling,sr,Кључање,llm
+Boiling,sv,Kokning,llm
+Boiling,tr,Kaynama,llm
+Boiling,uk,Кипіння,llm
+Boiling,zh,沸腾,llm
+Boiling,zh_CN,沸腾,llm
+Breathing,ar,تنفس,llm
+Breathing,bg,Дишане,llm
+Breathing,ca,Respiració,llm
+Breathing,cs,Dýchání,llm
+Breathing,cy,Anadlu,llm
+Breathing,da,Vejrtrækning,llm
+Breathing,de,Atmung,llm
+Breathing,es,Respiración,llm
+Breathing,es_EC,Respiración,llm
+Breathing,es_ES,Respiración,llm
+Breathing,es_MX,Respiración,llm
+Breathing,et,Hingamine,llm
+Breathing,fa,نفس کشیدن,llm
+Breathing,fi,Hengitys,llm
+Breathing,fr,Respiration,llm
+Breathing,he,נשימה,llm
+Breathing,hr,Disanje,llm
+Breathing,hu,Légzés,llm
+Breathing,it,Respiro,llm
+Breathing,ja,呼吸,llm
+Breathing,ko,호흡,llm
+Breathing,lt,Kvėpavimas,llm
+Breathing,nl,Ademhaling,llm
+Breathing,no,Pust,llm
+Breathing,pl,Oddychanie,llm
+Breathing,pt,Respiração,llm
+Breathing,pt_PT,Respiração,llm
+Breathing,ru,Дыхание,llm
+Breathing,sk,Dýchanie,llm
+Breathing,sr,Дисање,llm
+Breathing,sv,Andning,llm
+Breathing,tr,Nefes alma,llm
+Breathing,uk,Дихання,llm
+Breathing,zh,呼吸,llm
+Breathing,zh_CN,呼吸,llm
+Burping,ar,تجشؤ,llm
+Burping,bg,Оригване,llm
+Burping,ca,Rot,llm
+Burping,cs,Krkání,llm
+Burping,cy,Torri gwynt,llm
+Burping,da,Bøvsen,llm
+Burping,de,Rülpsen,llm
+Burping,es,Eructo,llm
+Burping,es_EC,Eructo,llm
+Burping,es_ES,Eructo,llm
+Burping,es_MX,Eructo,llm
+Burping,et,Röhitsemine,llm
+Burping,fa,آروغ زدن,llm
+Burping,fi,Röyhtäily,llm
+Burping,fr,Rot,llm
+Burping,he,גיהוק,llm
+Burping,hr,Podrigivanje,llm
+Burping,hu,Büfögés,llm
+Burping,it,Rutto,llm
+Burping,ja,げっぷ,llm
+Burping,ko,트림,llm
+Burping,lt,Raugėjimas,llm
+Burping,nl,Boeren,llm
+Burping,no,Rap,llm
+Burping,pl,Beknięcie,llm
+Burping,pt,Arroto,llm
+Burping,pt_PT,Arroto,llm
+Burping,ru,Отрыжка,llm
+Burping,sk,Grganie,llm
+Burping,sr,Podrigivanje,llm
+Burping,sv,Rapning,llm
+Burping,tr,Geğirme,llm
+Burping,uk,Відрижка,llm
+Burping,zh,打嗝,llm
+Burping,zh_CN,打嗝,llm
+Bus,ar,حافلة,llm
+Bus,bg,Автобус,llm
+Bus,ca,Autobús,llm
+Bus,cs,Autobus,llm
+Bus,cy,Bws,llm
+Bus,da,Bus,llm
+Bus,de,Bus,llm
+Bus,es,Autobús,llm
+Bus,es_EC,Bus,llm
+Bus,es_ES,Autobús,llm
+Bus,es_MX,Autobús,llm
+Bus,et,Buss,llm
+Bus,fa,اتوبوس,llm
+Bus,fi,Bussi,llm
+Bus,fr,Bus,llm
+Bus,he,אוטובוס,llm
+Bus,hr,Autobus,llm
+Bus,hu,Busz,llm
+Bus,it,Autobus,llm
+Bus,ja,バス,llm
+Bus,ko,버스,llm
+Bus,lt,Autobusas,llm
+Bus,nl,Bus,llm
+Bus,no,Buss,llm
+Bus,pl,Autobus,llm
+Bus,pt,Ônibus,llm
+Bus,pt_PT,Autocarro,llm
+Bus,ru,Автобус,llm
+Bus,sk,Autobus,llm
+Bus,sr,Аутобус,llm
+Bus,sv,Buss,llm
+Bus,tr,Otobüs,llm
+Bus,uk,Автобус,llm
+Bus,zh,公交车,llm
+Bus,zh_CN,公交车,llm
+Camera,ar,كاميرا,llm
+Camera,bg,Фотоапарат,llm
+Camera,ca,Càmera,llm
+Camera,cs,Fotoaparát,llm
+Camera,cy,Camera,llm
+Camera,da,Kamera,llm
+Camera,de,Kamera,llm
+Camera,es,Cámara,llm
+Camera,es_EC,Cámara,llm
+Camera,es_ES,Cámara,llm
+Camera,es_MX,Cámara,llm
+Camera,et,Kaamera,llm
+Camera,fa,دوربین,llm
+Camera,fi,Kamera,llm
+Camera,fr,Appareil photo,llm
+Camera,he,מצלמה,llm
+Camera,hr,Kamera,llm
+Camera,hu,Fényképezőgép,llm
+Camera,it,Fotocamera,llm
+Camera,ja,カメラ,llm
+Camera,ko,카메라,llm
+Camera,lt,Fotoaparatas,llm
+Camera,nl,Camera,llm
+Camera,no,Kamera,llm
+Camera,pl,Aparat fotograficzny,llm
+Camera,pt,Câmera,llm
+Camera,pt_PT,Câmara,llm
+Camera,ru,Фотоаппарат,llm
+Camera,sk,Fotoaparát,llm
+Camera,sr,Камера,llm
+Camera,sv,Kamera,llm
+Camera,tr,Kamera,llm
+Camera,uk,Фотоапарат,llm
+Camera,zh,相机,llm
+Camera,zh_CN,相机,llm
+Car,ar,سيارة,llm
+Car,bg,Автомобил,llm
+Car,ca,Cotxe,llm
+Car,cs,Auto,llm
+Car,cy,Car,llm
+Car,da,Bil,llm
+Car,de,Auto,llm
+Car,es,Coche,llm
+Car,es_EC,Carro,llm
+Car,es_ES,Coche,llm
+Car,es_MX,Coche,llm
+Car,et,Auto,llm
+Car,fa,ماشین,llm
+Car,fi,Auto,llm
+Car,fr,Voiture,llm
+Car,he,מכונית,llm
+Car,hr,Automobil,llm
+Car,hu,Autó,llm
+Car,it,Automobile,llm
+Car,ja,乗用車,llm
+Car,ko,승용차,llm
+Car,lt,Automobilis,llm
+Car,nl,Auto,llm
+Car,no,Bil,llm
+Car,pl,Samochód,llm
+Car,pt,Carro,llm
+Car,pt_PT,Carro,llm
+Car,ru,Автомобиль,llm
+Car,sk,Auto,llm
+Car,sr,Аутомобил,llm
+Car,sv,Bil,llm
+Car,tr,Araba,llm
+Car,uk,Автомобіль,llm
+Car,zh,汽车,llm
+Car,zh_CN,汽车,llm
+Chatter,ar,ثرثرة,llm
+Chatter,bg,Глъчка,llm
+Chatter,ca,Xerrameca,llm
+Chatter,cs,Šum hovoru,llm
+Chatter,cy,Clebran,llm
+Chatter,da,Mumlen,llm
+Chatter,de,Stimmengewirr,llm
+Chatter,es,Murmullo,llm
+Chatter,es_EC,Murmullo,llm
+Chatter,es_ES,Murmullo,llm
+Chatter,es_MX,Murmullo,llm
+Chatter,et,Jutuvada,llm
+Chatter,fa,همهمه,llm
+Chatter,fi,Puheensorina,llm
+Chatter,fr,Bavardage,llm
+Chatter,he,פטפוט,llm
+Chatter,hr,Žamor,llm
+Chatter,hu,Duruzsolás,llm
+Chatter,it,Brusio,llm
+Chatter,ja,雑談,llm
+Chatter,ko,수다,llm
+Chatter,lt,Šnekučiavimas,llm
+Chatter,nl,Gebabbel,llm
+Chatter,no,Skravling,llm
+Chatter,pl,Gwar,llm
+Chatter,pt,Falatório,llm
+Chatter,pt_PT,Falatório,llm
+Chatter,ru,Гомон,llm
+Chatter,sk,Šum rozhovorov,llm
+Chatter,sr,Жамор,llm
+Chatter,sv,Sorl,llm
+Chatter,tr,Uğultu,llm
+Chatter,uk,Гомін,llm
+Chatter,zh,喧哗声,llm
+Chatter,zh_CN,喧哗声,llm
+Cheering,ar,هتاف,llm
+Cheering,bg,Възгласи на одобрение,llm
+Cheering,ca,Aclamació,llm
+Cheering,cs,Jásot,llm
+Cheering,cy,Bloeddio,llm
+Cheering,da,Jubel,llm
+Cheering,de,Jubeln,llm
+Cheering,es,Vítores,llm
+Cheering,es_EC,Vítores,llm
+Cheering,es_ES,Vítores,llm
+Cheering,es_MX,Porras,llm
+Cheering,et,Hõiskamine,llm
+Cheering,fa,تشویق فریادی,llm
+Cheering,fi,Hurrausta,llm
+Cheering,fr,Acclamations,llm
+Cheering,he,קריאות עידוד,llm
+Cheering,hr,Klicanje,llm
+Cheering,hu,Éljenzés,llm
+Cheering,it,Acclamazione,llm
+Cheering,ja,歓声,llm
+Cheering,ko,환호,llm
+Cheering,lt,Džiaugsmingi šūksniai,llm
+Cheering,nl,Juichen,llm
+Cheering,no,Heiarop,llm
+Cheering,pl,Wiwatowanie,llm
+Cheering,pt,Aclamação,llm
+Cheering,pt_PT,Aclamação,llm
+Cheering,ru,Приветственные возгласы,llm
+Cheering,sk,Jasot,llm
+Cheering,sr,Навијање,llm
+Cheering,sv,Hejarop,llm
+Cheering,tr,Tezahürat,llm
+Cheering,uk,Вигуки схвалення,llm
+Cheering,zh,欢呼,llm
+Cheering,zh_CN,欢呼,llm
+Chewing,ar,مضغ,llm
+Chewing,bg,Дъвчене,llm
+Chewing,ca,Mastegar,llm
+Chewing,cs,Žvýkání,llm
+Chewing,cy,Cnoi,llm
+Chewing,da,Tygning,llm
+Chewing,de,Kauen,llm
+Chewing,es,Masticación,llm
+Chewing,es_EC,Masticación,llm
+Chewing,es_ES,Masticación,llm
+Chewing,es_MX,Masticación,llm
+Chewing,et,Närimine,llm
+Chewing,fa,جویدن,llm
+Chewing,fi,Pureskelu,llm
+Chewing,fr,Mastication,llm
+Chewing,he,לעיסה,llm
+Chewing,hr,Žvakanje,llm
+Chewing,hu,Rágás,llm
+Chewing,it,Masticazione,llm
+Chewing,ja,咀嚼,llm
+Chewing,ko,씹는 소리,llm
+Chewing,lt,Kramtymas,llm
+Chewing,nl,Kauwen,llm
+Chewing,no,Tygging,llm
+Chewing,pl,Żucie,llm
+Chewing,pt,Mastigação,llm
+Chewing,pt_PT,Mastigação,llm
+Chewing,ru,Жевание,llm
+Chewing,sk,Žuvanie,llm
+Chewing,sr,Жвакање,llm
+Chewing,sv,Tuggande,llm
+Chewing,tr,Çiğneme,llm
+Chewing,uk,Жування,llm
+Chewing,zh,咀嚼,llm
+Chewing,zh_CN,咀嚼,llm
+Child speech,ar,كلام طفل,llm
+Child speech,bg,Детска реч,llm
+Child speech,ca,Parla infantil,llm
+Child speech,cs,Dětská řeč,llm
+Child speech,cy,Lleferydd plentyn,llm
+Child speech,da,Børnetale,llm
+Child speech,de,Kindersprache,llm
+Child speech,es,Habla infantil,llm
+Child speech,es_EC,Habla infantil,llm
+Child speech,es_ES,Habla infantil,llm
+Child speech,es_MX,Habla infantil,llm
+Child speech,et,Lapse jutt,llm
+Child speech,fa,صحبت کودک,llm
+Child speech,fi,Lapsen puhe,llm
+Child speech,fr,Parole d'enfant,llm
+Child speech,he,דיבור של ילד,llm
+Child speech,hr,Dječji govor,llm
+Child speech,hu,Gyermekbeszéd,llm
+Child speech,it,Voce di bambino,llm
+Child speech,ja,子供の話し声,llm
+Child speech,ko,아이 말소리,llm
+Child speech,lt,Vaiko kalba,llm
+Child speech,nl,Kinderstem,llm
+Child speech,no,Barnetale,llm
+Child speech,pl,Mowa dziecka,llm
+Child speech,pt,Fala de criança,llm
+Child speech,pt_PT,Fala de criança,llm
+Child speech,ru,Детская речь,llm
+Child speech,sk,Detská reč,llm
+Child speech,sr,Дечји govor,llm
+Child speech,sv,Barnprat,llm
+Child speech,tr,Çocuk konuşması,llm
+Child speech,uk,Дитяче мовлення,llm
+Child speech,zh,儿童说话声,llm
+Child speech,zh_CN,儿童说话声,llm
+Chuckle,ar,ضحكة خافتة,llm
+Chuckle,bg,Тих смях,llm
+Chuckle,ca,Riure per sota el nas,llm
+Chuckle,cs,Uchechtnutí,llm
+Chuckle,cy,Chwerthin tawel,llm
+Chuckle,da,Klukken,llm
+Chuckle,de,Glucksen,llm
+Chuckle,es,Risa contenida,llm
+Chuckle,es_EC,Risa contenida,llm
+Chuckle,es_ES,Risa contenida,llm
+Chuckle,es_MX,Risa contenida,llm
+Chuckle,et,Muhelemine,llm
+Chuckle,fa,خنده آرام,llm
+Chuckle,fi,Naurahdus,llm
+Chuckle,fr,Petit rire,llm
+Chuckle,he,צחוק חרישי,llm
+Chuckle,hr,Smijuljenje,llm
+Chuckle,hu,Halk nevetés,llm
+Chuckle,it,Risata sommessa,llm
+Chuckle,ja,含み笑い,llm
+Chuckle,ko,피식 웃음,llm
+Chuckle,lt,Juoktelėjimas,llm
+Chuckle,nl,Grinniken,llm
+Chuckle,no,Klukkende latter,llm
+Chuckle,pl,Chichot,llm
+Chuckle,pt,Riso contido,llm
+Chuckle,pt_PT,Risinho,llm
+Chuckle,ru,Тихий смех,llm
+Chuckle,sk,Tichý smiech,llm
+Chuckle,sr,Кикот,llm
+Chuckle,sv,Fniss,llm
+Chuckle,tr,Hafifçe gülme,llm
+Chuckle,uk,Хихотіння,llm
+Chuckle,zh,轻笑,llm
+Chuckle,zh_CN,轻笑,llm
+Church bell,ar,جرس الكنيسة,llm
+Church bell,bg,Църковна камбана,llm
+Church bell,ca,Campana d'església,llm
+Church bell,cs,Kostelní zvon,llm
+Church bell,cy,Cloch eglwys,llm
+Church bell,da,Kirkeklokke,llm
+Church bell,de,Kirchenglocke,llm
+Church bell,es,Campana de iglesia,llm
+Church bell,es_EC,Campana de iglesia,llm
+Church bell,es_ES,Campana de iglesia,llm
+Church bell,es_MX,Campana de iglesia,llm
+Church bell,et,Kirikukell,llm
+Church bell,fa,ناقوس کلیسا,llm
+Church bell,fi,Kirkonkello,llm
+Church bell,fr,Cloche d'église,llm
+Church bell,he,פעמון כנסייה,llm
+Church bell,hr,Crkveno zvono,llm
+Church bell,hu,Templomharang,llm
+Church bell,it,Campana di chiesa,llm
+Church bell,ja,教会の鐘,llm
+Church bell,ko,교회 종,llm
+Church bell,lt,Bažnyčios varpas,llm
+Church bell,nl,Kerkklok,llm
+Church bell,no,Kirkeklokke,llm
+Church bell,pl,Dzwon kościelny,llm
+Church bell,pt,Sino de igreja,llm
+Church bell,pt_PT,Sino de igreja,llm
+Church bell,ru,Церковный колокол,llm
+Church bell,sk,Kostolný zvon,llm
+Church bell,sr,Црквено звоно,llm
+Church bell,sv,Kyrklocka,llm
+Church bell,tr,Kilise çanı,llm
+Church bell,uk,Церковний дзвін,llm
+Church bell,zh,教堂钟声,llm
+Church bell,zh_CN,教堂钟声,llm
+Clapping,ar,تصفيق باليدين,llm
+Clapping,bg,Пляскане,llm
+Clapping,ca,Picar de mans,llm
+Clapping,cs,Tleskání,llm
+Clapping,cy,Clapio,llm
+Clapping,da,Klapren,llm
+Clapping,de,Klatschen,llm
+Clapping,es,Palmadas,llm
+Clapping,es_EC,Palmadas,llm
+Clapping,es_ES,Palmadas,llm
+Clapping,es_MX,Palmadas,llm
+Clapping,et,Plaksutamine,llm
+Clapping,fa,دست زدن,llm
+Clapping,fi,Taputus,llm
+Clapping,fr,Claquement de mains,llm
+Clapping,he,מחיאת כף,llm
+Clapping,hr,Pljeskanje,llm
+Clapping,hu,Tapsolás,llm
+Clapping,it,Battito di mani,llm
+Clapping,ja,拍手,llm
+Clapping,ko,손뼉 치기,llm
+Clapping,lt,Plojimas,llm
+Clapping,nl,Klappen,llm
+Clapping,no,Klapping,llm
+Clapping,pl,Klaskanie,llm
+Clapping,pt,Palmas,llm
+Clapping,pt_PT,Palmas,llm
+Clapping,ru,Хлопки,llm
+Clapping,sk,Tlieskanie,llm
+Clapping,sr,Пљескање,llm
+Clapping,sv,Klappande,llm
+Clapping,tr,El çırpma,llm
+Clapping,uk,Плескання,llm
+Clapping,zh,拍手,llm
+Clapping,zh_CN,拍手,llm
+Clock,ar,ساعة,llm
+Clock,bg,Часовник,llm
+Clock,ca,Rellotge,llm
+Clock,cs,Hodiny,llm
+Clock,cy,Cloc,llm
+Clock,da,Ur,llm
+Clock,de,Uhr,llm
+Clock,es,Reloj,llm
+Clock,es_EC,Reloj,llm
+Clock,es_ES,Reloj,llm
+Clock,es_MX,Reloj,llm
+Clock,et,Kell,llm
+Clock,fa,ساعت,llm
+Clock,fi,Kello,llm
+Clock,fr,Horloge,llm
+Clock,he,שעון,llm
+Clock,hr,Sat,llm
+Clock,hu,Óra,llm
+Clock,it,Orologio,llm
+Clock,ja,時計,llm
+Clock,ko,시계,llm
+Clock,lt,Laikrodis,llm
+Clock,nl,Klok,llm
+Clock,no,Klokke,llm
+Clock,pl,Zegar,llm
+Clock,pt,Relógio,llm
+Clock,pt_PT,Relógio,llm
+Clock,ru,Часы,llm
+Clock,sk,Hodiny,llm
+Clock,sr,Сат,llm
+Clock,sv,Ur,llm
+Clock,tr,Saat,llm
+Clock,uk,Годинник,llm
+Clock,zh,时钟,llm
+Clock,zh_CN,时钟,llm
+Coin,ar,عملة معدنية,llm
+Coin,bg,Монета,llm
+Coin,ca,Moneda,llm
+Coin,cs,Mince,llm
+Coin,cy,Darn arian,llm
+Coin,da,Mønt,llm
+Coin,de,Münze,llm
+Coin,es,Moneda,llm
+Coin,es_EC,Moneda,llm
+Coin,es_ES,Moneda,llm
+Coin,es_MX,Moneda,llm
+Coin,et,Münt,llm
+Coin,fa,سکه,llm
+Coin,fi,Kolikko,llm
+Coin,fr,Pièce de monnaie,llm
+Coin,he,מטבע,llm
+Coin,hr,Novčić,llm
+Coin,hu,Érme,llm
+Coin,it,Moneta,llm
+Coin,ja,コイン,llm
+Coin,ko,동전,llm
+Coin,lt,Moneta,llm
+Coin,nl,Munt,llm
+Coin,no,Mynt,llm
+Coin,pl,Moneta,llm
+Coin,pt,Moeda,llm
+Coin,pt_PT,Moeda,llm
+Coin,ru,Монета,llm
+Coin,sk,Minca,llm
+Coin,sr,Новчић,llm
+Coin,sv,Mynt,llm
+Coin,tr,Bozuk para,llm
+Coin,uk,Монета,llm
+Coin,zh,硬币,llm
+Coin,zh_CN,硬币,llm
+Computer keyboard,ar,لوحة مفاتيح الكمبيوتر,llm
+Computer keyboard,bg,Компютърна клавиатура,llm
+Computer keyboard,ca,Teclat d'ordinador,llm
+Computer keyboard,cs,Počítačová klávesnice,llm
+Computer keyboard,cy,Bysellfwrdd cyfrifiadur,llm
+Computer keyboard,da,Computertastatur,llm
+Computer keyboard,de,Computertastatur,llm
+Computer keyboard,es,Teclado de computadora,llm
+Computer keyboard,es_EC,Teclado de computadora,llm
+Computer keyboard,es_ES,Teclado de ordenador,llm
+Computer keyboard,es_MX,Teclado de computadora,llm
+Computer keyboard,et,Arvutiklaviatuur,llm
+Computer keyboard,fa,صفحه‌کلید رایانه,llm
+Computer keyboard,fi,Tietokoneen näppäimistö,llm
+Computer keyboard,fr,Clavier d'ordinateur,llm
+Computer keyboard,he,מקלדת מחשב,llm
+Computer keyboard,hr,Računalna tipkovnica,llm
+Computer keyboard,hu,Számítógép-billentyűzet,llm
+Computer keyboard,it,Tastiera del computer,llm
+Computer keyboard,ja,パソコンのキーボード,llm
+Computer keyboard,ko,컴퓨터 키보드,llm
+Computer keyboard,lt,Kompiuterio klaviatūra,llm
+Computer keyboard,nl,Computertoetsenbord,llm
+Computer keyboard,no,Datatastatur,llm
+Computer keyboard,pl,Klawiatura komputerowa,llm
+Computer keyboard,pt,Teclado de computador,llm
+Computer keyboard,pt_PT,Teclado de computador,llm
+Computer keyboard,ru,Компьютерная клавиатура,llm
+Computer keyboard,sk,Počítačová klávesnica,llm
+Computer keyboard,sr,Рачунарска тастатура,llm
+Computer keyboard,sv,Datortangentbord,llm
+Computer keyboard,tr,Bilgisayar klavyesi,llm
+Computer keyboard,uk,Комп'ютерна клавіатура,llm
+Computer keyboard,zh,电脑键盘,llm
+Computer keyboard,zh_CN,电脑键盘,llm
+Conversation,ar,محادثة,llm
+Conversation,bg,Разговор,llm
+Conversation,ca,Conversa,llm
+Conversation,cs,Rozhovor,llm
+Conversation,cy,Sgwrs,llm
+Conversation,da,Samtale,llm
+Conversation,de,Unterhaltung,llm
+Conversation,es,Conversación,llm
+Conversation,es_EC,Conversación,llm
+Conversation,es_ES,Conversación,llm
+Conversation,es_MX,Conversación,llm
+Conversation,et,Vestlus,llm
+Conversation,fa,گفتگو,llm
+Conversation,fi,Keskustelu,llm
+Conversation,fr,Conversation,llm
+Conversation,he,שיחה,llm
+Conversation,hr,Razgovor,llm
+Conversation,hu,Beszélgetés,llm
+Conversation,it,Conversazione,llm
+Conversation,ja,会話,llm
+Conversation,ko,대화,llm
+Conversation,lt,Pokalbis,llm
+Conversation,nl,Gesprek,llm
+Conversation,no,Samtale,llm
+Conversation,pl,Rozmowa,llm
+Conversation,pt,Conversa,llm
+Conversation,pt_PT,Conversa,llm
+Conversation,ru,Разговор,llm
+Conversation,sk,Rozhovor,llm
+Conversation,sr,Разговор,llm
+Conversation,sv,Samtal,llm
+Conversation,tr,Sohbet,llm
+Conversation,uk,Розмова,llm
+Conversation,zh,交谈,llm
+Conversation,zh_CN,交谈,llm
+Cough,ar,سعال,llm
+Cough,bg,Кашлица,llm
+Cough,ca,Tos,llm
+Cough,cs,Kašel,llm
+Cough,cy,Pesychiad,llm
+Cough,da,Hoste,llm
+Cough,de,Husten,llm
+Cough,es,Tos,llm
+Cough,es_EC,Tos,llm
+Cough,es_ES,Tos,llm
+Cough,es_MX,Tos,llm
+Cough,et,Köha,llm
+Cough,fa,سرفه,llm
+Cough,fi,Yskä,llm
+Cough,fr,Toux,llm
+Cough,he,שיעול,llm
+Cough,hr,Kašalj,llm
+Cough,hu,Köhögés,llm
+Cough,it,Tosse,llm
+Cough,ja,咳,llm
+Cough,ko,기침,llm
+Cough,lt,Kosulys,llm
+Cough,nl,Hoest,llm
+Cough,no,Hoste,llm
+Cough,pl,Kaszel,llm
+Cough,pt,Tosse,llm
+Cough,pt_PT,Tosse,llm
+Cough,ru,Кашель,llm
+Cough,sk,Kašeľ,llm
+Cough,sr,Кашаљ,llm
+Cough,sv,Hosta,llm
+Cough,tr,Öksürük,llm
+Cough,uk,Кашель,llm
+Cough,zh,咳嗽,llm
+Cough,zh_CN,咳嗽,llm
+Cowbell,ar,جرس البقر,llm
+Cowbell,bg,Хлопка,llm
+Cowbell,ca,Esquella,llm
+Cowbell,cs,Kravský zvonec,llm
+Cowbell,cy,Cloch buwch,llm
+Cowbell,da,Koklokke,llm
+Cowbell,de,Kuhglocke,llm
+Cowbell,es,Cencerro,llm
+Cowbell,es_EC,Cencerro,llm
+Cowbell,es_ES,Cencerro,llm
+Cowbell,es_MX,Cencerro,llm
+Cowbell,et,Lehmakell,llm
+Cowbell,fa,زنگ گاو,llm
+Cowbell,fi,Lehmänkello,llm
+Cowbell,fr,Cloche à vache,llm
+Cowbell,he,פעמון פרה,llm
+Cowbell,hr,Kravlje zvono,llm
+Cowbell,hu,Tehéncsengő,llm
+Cowbell,it,Campanaccio,llm
+Cowbell,ja,カウベル,llm
+Cowbell,ko,카우벨,llm
+Cowbell,lt,Karvės varpelis,llm
+Cowbell,nl,Koebel,llm
+Cowbell,no,Kubjelle,llm
+Cowbell,pl,Dzwonek krowi,llm
+Cowbell,pt,Chocalho de vaca,llm
+Cowbell,pt_PT,Chocalho de vaca,llm
+Cowbell,ru,Коровий колокольчик,llm
+Cowbell,sk,Kravský zvonec,llm
+Cowbell,sr,Кравље звоно,llm
+Cowbell,sv,Koskälla,llm
+Cowbell,tr,İnek çanı,llm
+Cowbell,uk,Коров'ячий дзвінок,llm
+Cowbell,zh,牛铃,llm
+Cowbell,zh_CN,牛铃,llm
+Crash cymbal,ar,صنج كراش,llm
+Crash cymbal,bg,Крash чинел,llm
+Crash cymbal,ca,Plat crash,llm
+Crash cymbal,cs,Crash činel,llm
+Crash cymbal,cy,Symbal crash,llm
+Crash cymbal,da,Crash-bækken,llm
+Crash cymbal,de,Crash-Becken,llm
+Crash cymbal,es,Platillo crash,llm
+Crash cymbal,es_EC,Platillo crash,llm
+Crash cymbal,es_ES,Platillo crash,llm
+Crash cymbal,es_MX,Platillo crash,llm
+Crash cymbal,et,Crash-taldrik,llm
+Crash cymbal,fa,سنج کراش,llm
+Crash cymbal,fi,Crash-symbaali,llm
+Crash cymbal,fr,Cymbale crash,llm
+Crash cymbal,he,צימבל קראש,llm
+Crash cymbal,hr,Crash činela,llm
+Crash cymbal,hu,Crash cintányér,llm
+Crash cymbal,it,Piatto crash,llm
+Crash cymbal,ja,クラッシュシンバル,llm
+Crash cymbal,ko,크래시 심벌즈,llm
+Crash cymbal,lt,Crash lėkštė,llm
+Crash cymbal,nl,Crashbekken,llm
+Crash cymbal,no,Crashcymbal,llm
+Crash cymbal,pl,Talerz crash,llm
+Crash cymbal,pt,Prato de ataque,llm
+Crash cymbal,pt_PT,Prato crash,llm
+Crash cymbal,ru,Крэш-тарелка,llm
+Crash cymbal,sk,Crash činel,llm
+Crash cymbal,sr,Краш чинела,llm
+Crash cymbal,sv,Crashcymbal,llm
+Crash cymbal,tr,Crash zil,llm
+Crash cymbal,uk,Креш-тарілка,llm
+Crash cymbal,zh,强音镲,llm
+Crash cymbal,zh_CN,强音镲,llm
+Crowd,ar,حشد,llm
+Crowd,bg,Тълпа,llm
+Crowd,ca,Multitud,llm
+Crowd,cs,Dav,llm
+Crowd,cy,Torf,llm
+Crowd,da,Menneskemængde,llm
+Crowd,de,Menschenmenge,llm
+Crowd,es,Multitud,llm
+Crowd,es_EC,Multitud,llm
+Crowd,es_ES,Multitud,llm
+Crowd,es_MX,Multitud,llm
+Crowd,et,Rahvahulk,llm
+Crowd,fa,جمعیت,llm
+Crowd,fi,Väkijoukko,llm
+Crowd,fr,Foule,llm
+Crowd,he,קהל,llm
+Crowd,hr,Gomila,llm
+Crowd,hu,Tömeg,llm
+Crowd,it,Folla,llm
+Crowd,ja,群衆,llm
+Crowd,ko,군중,llm
+Crowd,lt,Minia,llm
+Crowd,nl,Menigte,llm
+Crowd,no,Folkemengde,llm
+Crowd,pl,Tłum,llm
+Crowd,pt,Multidão,llm
+Crowd,pt_PT,Multidão,llm
+Crowd,ru,Толпа,llm
+Crowd,sk,Dav,llm
+Crowd,sr,Гомила,llm
+Crowd,sv,Folkmassa,llm
+Crowd,tr,Kalabalık,llm
+Crowd,uk,Натовп,llm
+Crowd,zh,人群,llm
+Crowd,zh_CN,人群,llm
+Crying,ar,بكاء,llm
+Crying,bg,Плач,llm
+Crying,ca,Plor,llm
+Crying,cs,Pláč,llm
+Crying,cy,Crio,llm
+Crying,da,Gråd,llm
+Crying,de,Weinen,llm
+Crying,es,Llanto,llm
+Crying,es_EC,Llanto,llm
+Crying,es_ES,Llanto,llm
+Crying,es_MX,Llanto,llm
+Crying,et,Nutmine,llm
+Crying,fa,گریه,llm
+Crying,fi,Itku,llm
+Crying,fr,Pleurs,llm
+Crying,he,בכי,llm
+Crying,hr,Plač,llm
+Crying,hu,Sírás,llm
+Crying,it,Pianto,llm
+Crying,ja,泣き声,llm
+Crying,ko,울음,llm
+Crying,lt,Verksmas,llm
+Crying,nl,Huilen,llm
+Crying,no,Gråt,llm
+Crying,pl,Płacz,llm
+Crying,pt,Choro,llm
+Crying,pt_PT,Choro,llm
+Crying,ru,Плач,llm
+Crying,sk,Plač,llm
+Crying,sr,Плач,llm
+Crying,sv,Gråt,llm
+Crying,tr,Ağlama,llm
+Crying,uk,Плач,llm
+Crying,zh,哭泣,llm
+Crying,zh_CN,哭泣,llm
+Cupboard,ar,خزانة,llm
+Cupboard,bg,Шкаф,llm
+Cupboard,ca,Armari,llm
+Cupboard,cs,Skříňka,llm
+Cupboard,cy,Cwpwrdd,llm
+Cupboard,da,Skab,llm
+Cupboard,de,Schrank,llm
+Cupboard,es,Armario,llm
+Cupboard,es_EC,Armario,llm
+Cupboard,es_ES,Armario,llm
+Cupboard,es_MX,Alacena,llm
+Cupboard,et,Kapp,llm
+Cupboard,fa,کابینت,llm
+Cupboard,fi,Kaappi,llm
+Cupboard,fr,Placard,llm
+Cupboard,he,ארון,llm
+Cupboard,hr,Ormar,llm
+Cupboard,hu,Szekrény,llm
+Cupboard,it,Armadio,llm
+Cupboard,ja,戸棚,llm
+Cupboard,ko,찬장,llm
+Cupboard,lt,Spintelė,llm
+Cupboard,nl,Kast,llm
+Cupboard,no,Skap,llm
+Cupboard,pl,Szafka,llm
+Cupboard,pt,Armário,llm
+Cupboard,pt_PT,Armário,llm
+Cupboard,ru,Шкаф,llm
+Cupboard,sk,Skrinka,llm
+Cupboard,sr,Орман,llm
+Cupboard,sv,Skåp,llm
+Cupboard,tr,Dolap,llm
+Cupboard,uk,Шафа,llm
+Cupboard,zh,橱柜,llm
+Cupboard,zh_CN,橱柜,llm
+Cutlery,ar,أدوات المائدة,llm
+Cutlery,bg,Прибори за хранене,llm
+Cutlery,ca,Coberts,llm
+Cutlery,cs,Příbor,llm
+Cutlery,cy,Cyllyll a ffyrc,llm
+Cutlery,da,Bestik,llm
+Cutlery,de,Besteck,llm
+Cutlery,es,Cubiertos,llm
+Cutlery,es_EC,Cubiertos,llm
+Cutlery,es_ES,Cubiertos,llm
+Cutlery,es_MX,Cubiertos,llm
+Cutlery,et,Söögiriistad,llm
+Cutlery,fa,قاشق و چنگال,llm
+Cutlery,fi,Ruokailuvälineet,llm
+Cutlery,fr,Couverts,llm
+Cutlery,he,"סכו""ם",llm
+Cutlery,hr,Escajg,llm
+Cutlery,hu,Evőeszköz,llm
+Cutlery,it,Posate,llm
+Cutlery,ja,カトラリー,llm
+Cutlery,ko,수저,llm
+Cutlery,lt,Stalo įrankiai,llm
+Cutlery,nl,Bestek,llm
+Cutlery,no,Bestikk,llm
+Cutlery,pl,Sztućce,llm
+Cutlery,pt,Talheres,llm
+Cutlery,pt_PT,Talheres,llm
+Cutlery,ru,Столовые приборы,llm
+Cutlery,sk,Príbor,llm
+Cutlery,sr,Escајг,llm
+Cutlery,sv,Bestick,llm
+Cutlery,tr,Çatal bıçak takımı,llm
+Cutlery,uk,Столові прибори,llm
+Cutlery,zh,刀叉,llm
+Cutlery,zh_CN,刀叉,llm
+Cymbal,ar,صنج,llm
+Cymbal,bg,Чинел,llm
+Cymbal,ca,Plat,llm
+Cymbal,cs,Činel,llm
+Cymbal,cy,Symbal,llm
+Cymbal,da,Bækken,llm
+Cymbal,de,Becken,llm
+Cymbal,es,Platillo,llm
+Cymbal,es_EC,Platillo,llm
+Cymbal,es_ES,Platillo,llm
+Cymbal,es_MX,Platillo,llm
+Cymbal,et,Taldrik,llm
+Cymbal,fa,سنج,llm
+Cymbal,fi,Symbaali,llm
+Cymbal,fr,Cymbale,llm
+Cymbal,he,צלצל,llm
+Cymbal,hr,Činela,llm
+Cymbal,hu,Cintányér,llm
+Cymbal,it,Piatto,llm
+Cymbal,ja,シンバル,llm
+Cymbal,ko,심벌즈,llm
+Cymbal,lt,Lėkštės,llm
+Cymbal,nl,Bekken,llm
+Cymbal,no,Cymbal,llm
+Cymbal,pl,Talerz perkusyjny,llm
+Cymbal,pt,Prato,llm
+Cymbal,pt_PT,Prato,llm
+Cymbal,ru,Тарелка,llm
+Cymbal,sk,Činel,llm
+Cymbal,sr,Чинела,llm
+Cymbal,sv,Cymbal,llm
+Cymbal,tr,Zil,llm
+Cymbal,uk,Тарілка,llm
+Cymbal,zh,镲,llm
+Cymbal,zh_CN,镲,llm
+Dishes,ar,أطباق وأواني,llm
+Dishes,bg,Съдове,llm
+Dishes,ca,Vaixella,llm
+Dishes,cs,Nádobí,llm
+Dishes,cy,Llestri,llm
+Dishes,da,Service,llm
+Dishes,de,Geschirr,llm
+Dishes,es,Vajilla,llm
+Dishes,es_EC,Vajilla,llm
+Dishes,es_ES,Vajilla,llm
+Dishes,es_MX,Vajilla,llm
+Dishes,et,Nõud,llm
+Dishes,fa,ظروف,llm
+Dishes,fi,Astiat,llm
+Dishes,fr,Vaisselle,llm
+Dishes,he,כלים,llm
+Dishes,hr,Posuđe,llm
+Dishes,hu,Edények,llm
+Dishes,it,Stoviglie,llm
+Dishes,ja,食器,llm
+Dishes,ko,식기,llm
+Dishes,lt,Indai,llm
+Dishes,nl,Serviesgoed,llm
+Dishes,no,Servise,llm
+Dishes,pl,Naczynia,llm
+Dishes,pt,Louça,llm
+Dishes,pt_PT,Loiça,llm
+Dishes,ru,Посуда,llm
+Dishes,sk,Riad,llm
+Dishes,sr,Посуђе,llm
+Dishes,sv,Disk,llm
+Dishes,tr,Bulaşık,llm
+Dishes,uk,Посуд,llm
+Dishes,zh,碗碟,llm
+Dishes,zh_CN,碗碟,llm
+Doorbell,ar,جرس الباب,llm
+Doorbell,bg,Звънец на врата,llm
+Doorbell,ca,Timbre,llm
+Doorbell,cs,Zvonek,llm
+Doorbell,cy,Cloch drws,llm
+Doorbell,da,Dørklokke,llm
+Doorbell,de,Türklingel,llm
+Doorbell,es,Timbre,llm
+Doorbell,es_EC,Timbre,llm
+Doorbell,es_ES,Timbre,llm
+Doorbell,es_MX,Timbre,llm
+Doorbell,et,Uksekell,llm
+Doorbell,fa,زنگ در,llm
+Doorbell,fi,Ovikello,llm
+Doorbell,fr,Sonnette,llm
+Doorbell,he,פעמון דלת,llm
+Doorbell,hr,Zvono na vratima,llm
+Doorbell,hu,Ajtócsengő,llm
+Doorbell,it,Campanello,llm
+Doorbell,ja,ドアベル,llm
+Doorbell,ko,초인종,llm
+Doorbell,lt,Durų skambutis,llm
+Doorbell,nl,Deurbel,llm
+Doorbell,no,Dørklokke,llm
+Doorbell,pl,Dzwonek do drzwi,llm
+Doorbell,pt,Campainha,llm
+Doorbell,pt_PT,Campainha,llm
+Doorbell,ru,Дверной звонок,llm
+Doorbell,sk,Zvonček,llm
+Doorbell,sr,Звоно на вратима,llm
+Doorbell,sv,Dörrklocka,llm
+Doorbell,tr,Kapı zili,llm
+Doorbell,uk,Дверний дзвінок,llm
+Doorbell,zh,门铃,llm
+Doorbell,zh_CN,门铃,llm
+Drawer,ar,درج,llm
+Drawer,bg,Чекмедже,llm
+Drawer,ca,Calaix,llm
+Drawer,cs,Zásuvka,llm
+Drawer,cy,Drôr,llm
+Drawer,da,Skuffe,llm
+Drawer,de,Schublade,llm
+Drawer,es,Cajón,llm
+Drawer,es_EC,Cajón,llm
+Drawer,es_ES,Cajón,llm
+Drawer,es_MX,Cajón,llm
+Drawer,et,Sahtel,llm
+Drawer,fa,کشو,llm
+Drawer,fi,Laatikko,llm
+Drawer,fr,Tiroir,llm
+Drawer,he,מגירה,llm
+Drawer,hr,Ladica,llm
+Drawer,hu,Fiók,llm
+Drawer,it,Cassetto,llm
+Drawer,ja,引き出し,llm
+Drawer,ko,서랍,llm
+Drawer,lt,Stalčius,llm
+Drawer,nl,Lade,llm
+Drawer,no,Skuff,llm
+Drawer,pl,Szuflada,llm
+Drawer,pt,Gaveta,llm
+Drawer,pt_PT,Gaveta,llm
+Drawer,ru,Ящик,llm
+Drawer,sk,Zásuvka,llm
+Drawer,sr,Фиока,llm
+Drawer,sv,Låda,llm
+Drawer,tr,Çekmece,llm
+Drawer,uk,Шухляда,llm
+Drawer,zh,抽屉,llm
+Drawer,zh_CN,抽屉,llm
+Power drill,ar,مثقاب كهربائي,llm
+Power drill,bg,Електрическа бормашина,llm
+Power drill,ca,Trepant elèctric,llm
+Power drill,cs,Elektrická vrtačka,llm
+Power drill,cy,Dril pŵer,llm
+Power drill,da,Boremaskine,llm
+Power drill,de,Bohrmaschine,llm
+Power drill,es,Taladro eléctrico,llm
+Power drill,es_EC,Taladro eléctrico,llm
+Power drill,es_ES,Taladro eléctrico,llm
+Power drill,es_MX,Taladro eléctrico,llm
+Power drill,et,Elektritrell,llm
+Power drill,fa,دریل برقی,llm
+Power drill,fi,Porakone,llm
+Power drill,fr,Perceuse électrique,llm
+Power drill,he,מקדחה חשמלית,llm
+Power drill,hr,Električna bušilica,llm
+Power drill,hu,Fúrógép,llm
+Power drill,it,Trapano elettrico,llm
+Power drill,ja,電動ドリル,llm
+Power drill,ko,전동 드릴,llm
+Power drill,lt,Elektrinis grąžtas,llm
+Power drill,nl,Boormachine,llm
+Power drill,no,Drill,llm
+Power drill,pl,Wiertarka elektryczna,llm
+Power drill,pt,Furadeira elétrica,llm
+Power drill,pt_PT,Berbequim,llm
+Power drill,ru,Электродрель,llm
+Power drill,sk,Elektrická vŕtačka,llm
+Power drill,sr,Електрична бушилица,llm
+Power drill,sv,Borrmaskin,llm
+Power drill,tr,Matkap,llm
+Power drill,uk,Електродриль,llm
+Power drill,zh,电钻,llm
+Power drill,zh_CN,电钻,llm
+Drum,ar,طبل,llm
+Drum,bg,Барабан,llm
+Drum,ca,Tambor,llm
+Drum,cs,Buben,llm
+Drum,cy,Drwm,llm
+Drum,da,Tromme,llm
+Drum,de,Trommel,llm
+Drum,es,Tambor,llm
+Drum,es_EC,Tambor,llm
+Drum,es_ES,Tambor,llm
+Drum,es_MX,Tambor,llm
+Drum,et,Trumm,llm
+Drum,fa,طبل,llm
+Drum,fi,Rumpu,llm
+Drum,fr,Tambour,llm
+Drum,he,תוף,llm
+Drum,hr,Bubanj,llm
+Drum,hu,Dob,llm
+Drum,it,Tamburo,llm
+Drum,ja,太鼓,llm
+Drum,ko,북,llm
+Drum,lt,Būgnas,llm
+Drum,nl,Trom,llm
+Drum,no,Tromme,llm
+Drum,pl,Bęben,llm
+Drum,pt,Tambor,llm
+Drum,pt_PT,Tambor,llm
+Drum,ru,Барабан,llm
+Drum,sk,Bubon,llm
+Drum,sr,Бубањ,llm
+Drum,sv,Trumma,llm
+Drum,tr,Davul,llm
+Drum,uk,Барабан,llm
+Drum,zh,鼓,llm
+Drum,zh_CN,鼓,llm
+Drum kit,ar,طقم طبول,llm
+Drum kit,bg,Комплект барабани,llm
+Drum kit,ca,Bateria,llm
+Drum kit,cs,Bicí souprava,llm
+Drum kit,cy,Set drymiau,llm
+Drum kit,da,Trommesæt,llm
+Drum kit,de,Schlagzeug,llm
+Drum kit,es,Batería,llm
+Drum kit,es_EC,Batería,llm
+Drum kit,es_ES,Batería,llm
+Drum kit,es_MX,Batería,llm
+Drum kit,et,Trummikomplekt,llm
+Drum kit,fa,درام کیت,llm
+Drum kit,fi,Rumpusetti,llm
+Drum kit,fr,Batterie,llm
+Drum kit,he,תופים,llm
+Drum kit,hr,Bubnjevi,llm
+Drum kit,hu,Dobfelszerelés,llm
+Drum kit,it,Batteria,llm
+Drum kit,ja,ドラムセット,llm
+Drum kit,ko,드럼 세트,llm
+Drum kit,lt,Būgnų komplektas,llm
+Drum kit,nl,Drumstel,llm
+Drum kit,no,Trommesett,llm
+Drum kit,pl,Zestaw perkusyjny,llm
+Drum kit,pt,Bateria,llm
+Drum kit,pt_PT,Bateria,llm
+Drum kit,ru,Ударная установка,llm
+Drum kit,sk,Bicia súprava,llm
+Drum kit,sr,Бубњеви,llm
+Drum kit,sv,Trumset,llm
+Drum kit,tr,Bateri,llm
+Drum kit,uk,Ударна установка,llm
+Drum kit,zh,架子鼓,llm
+Drum kit,zh_CN,架子鼓,llm
+Electric guitar,ar,غيتار كهربائي,llm
+Electric guitar,bg,Електрическа китара,llm
+Electric guitar,ca,Guitarra elèctrica,llm
+Electric guitar,cs,Elektrická kytara,llm
+Electric guitar,cy,Gitâr drydan,llm
+Electric guitar,da,Elguitar,llm
+Electric guitar,de,E-Gitarre,llm
+Electric guitar,es,Guitarra eléctrica,llm
+Electric guitar,es_EC,Guitarra eléctrica,llm
+Electric guitar,es_ES,Guitarra eléctrica,llm
+Electric guitar,es_MX,Guitarra eléctrica,llm
+Electric guitar,et,Elektrikitarr,llm
+Electric guitar,fa,گیتار الکتریک,llm
+Electric guitar,fi,Sähkökitara,llm
+Electric guitar,fr,Guitare électrique,llm
+Electric guitar,he,גיטרה חשמלית,llm
+Electric guitar,hr,Električna gitara,llm
+Electric guitar,hu,Elektromos gitár,llm
+Electric guitar,it,Chitarra elettrica,llm
+Electric guitar,ja,エレキギター,llm
+Electric guitar,ko,일렉트릭 기타,llm
+Electric guitar,lt,Elektrinė gitara,llm
+Electric guitar,nl,Elektrische gitaar,llm
+Electric guitar,no,Elektrisk gitar,llm
+Electric guitar,pl,Gitara elektryczna,llm
+Electric guitar,pt,Guitarra elétrica,llm
+Electric guitar,pt_PT,Guitarra elétrica,llm
+Electric guitar,ru,Электрогитара,llm
+Electric guitar,sk,Elektrická gitara,llm
+Electric guitar,sr,Електрична гитара,llm
+Electric guitar,sv,Elgitarr,llm
+Electric guitar,tr,Elektro gitar,llm
+Electric guitar,uk,Електрогітара,llm
+Electric guitar,zh,电吉他,llm
+Electric guitar,zh_CN,电吉他,llm
+Fart,ar,ضراط,llm
+Fart,bg,Пръдня,llm
+Fart,ca,Pet,llm
+Fart,cs,Prd,llm
+Fart,cy,Rhech,llm
+Fart,da,Prut,llm
+Fart,de,Furz,llm
+Fart,es,Pedo,llm
+Fart,es_EC,Pedo,llm
+Fart,es_ES,Pedo,llm
+Fart,es_MX,Pedo,llm
+Fart,et,Peeretus,llm
+Fart,fa,گوز,llm
+Fart,fi,Piereskely,llm
+Fart,fr,Pet,llm
+Fart,he,פליטה,llm
+Fart,hr,Prdac,llm
+Fart,hu,Fing,llm
+Fart,it,Scoreggia,llm
+Fart,ja,おなら,llm
+Fart,ko,방귀,llm
+Fart,lt,Prisikvempimas,llm
+Fart,nl,Scheet,llm
+Fart,no,Fis,llm
+Fart,pl,Pierdnięcie,llm
+Fart,pt,Peido,llm
+Fart,pt_PT,Peido,llm
+Fart,ru,Пуканье,llm
+Fart,sk,Prd,llm
+Fart,sr,Прдеж,llm
+Fart,sv,Fis,llm
+Fart,tr,Osuruk,llm
+Fart,uk,Пердіння,llm
+Fart,zh,放屁,llm
+Fart,zh_CN,放屁,llm
+Female singing,ar,غناء أنثوي,llm
+Female singing,bg,Женско пеене,llm
+Female singing,ca,Cant femení,llm
+Female singing,cs,Ženský zpěv,llm
+Female singing,cy,Canu benywaidd,llm
+Female singing,da,Kvindesang,llm
+Female singing,de,Frauengesang,llm
+Female singing,es,Canto femenino,llm
+Female singing,es_EC,Canto femenino,llm
+Female singing,es_ES,Canto femenino,llm
+Female singing,es_MX,Canto femenino,llm
+Female singing,et,Naislaul,llm
+Female singing,fa,آواز خواندن زن,llm
+Female singing,fi,Naislaulu,llm
+Female singing,fr,Chant féminin,llm
+Female singing,he,שירת אישה,llm
+Female singing,hr,Ženski pjev,llm
+Female singing,hu,Női ének,llm
+Female singing,it,Canto femminile,llm
+Female singing,ja,女性の歌声,llm
+Female singing,ko,여성 노래,llm
+Female singing,lt,Moters dainavimas,llm
+Female singing,nl,Vrouwenzang,llm
+Female singing,no,Kvinnesang,llm
+Female singing,pl,Śpiew kobiecy,llm
+Female singing,pt,Canto feminino,llm
+Female singing,pt_PT,Canto feminino,llm
+Female singing,ru,Женское пение,llm
+Female singing,sk,Ženský spev,llm
+Female singing,sr,Женско певање,llm
+Female singing,sv,Kvinnosång,llm
+Female singing,tr,Kadın şarkı söylemesi,llm
+Female singing,uk,Жіночий спів,llm
+Female singing,zh,女声歌唱,llm
+Female singing,zh_CN,女声歌唱,llm
+Female speech,ar,كلام امرأة,llm
+Female speech,bg,Женска реч,llm
+Female speech,ca,Parla femenina,llm
+Female speech,cs,Ženská řeč,llm
+Female speech,cy,Lleferydd benywaidd,llm
+Female speech,da,Kvindetale,llm
+Female speech,de,Frauenstimme,llm
+Female speech,es,Habla femenina,llm
+Female speech,es_EC,Habla femenina,llm
+Female speech,es_ES,Habla femenina,llm
+Female speech,es_MX,Habla femenina,llm
+Female speech,et,Naiskõne,llm
+Female speech,fa,گفتار زن,llm
+Female speech,fi,Naispuhe,llm
+Female speech,fr,Voix féminine parlée,llm
+Female speech,he,דיבור של אישה,llm
+Female speech,hr,Ženski govor,llm
+Female speech,hu,Női beszéd,llm
+Female speech,it,Parlato femminile,llm
+Female speech,ja,女性の話し声,llm
+Female speech,ko,여성 말소리,llm
+Female speech,lt,Moters kalba,llm
+Female speech,nl,Vrouwenspraak,llm
+Female speech,no,Kvinnetale,llm
+Female speech,pl,Mowa kobieca,llm
+Female speech,pt,Fala feminina,llm
+Female speech,pt_PT,Fala feminina,llm
+Female speech,ru,Женская речь,llm
+Female speech,sk,Ženská reč,llm
+Female speech,sr,Женски говор,llm
+Female speech,sv,Kvinnotal,llm
+Female speech,tr,Kadın konuşması,llm
+Female speech,uk,Жіноче мовлення,llm
+Female speech,zh,女声说话,llm
+Female speech,zh_CN,女声说话,llm
+Finger snapping,ar,طقطقة الأصابع,llm
+Finger snapping,bg,Щракане с пръсти,llm
+Finger snapping,ca,Piulada de dits,llm
+Finger snapping,cs,Lusknutí prsty,llm
+Finger snapping,cy,Clecian bysedd,llm
+Finger snapping,da,Fingerknips,llm
+Finger snapping,de,Fingerschnippen,llm
+Finger snapping,es,Chasquido de dedos,llm
+Finger snapping,es_EC,Chasquido de dedos,llm
+Finger snapping,es_ES,Chasquido de dedos,llm
+Finger snapping,es_MX,Chasquido de dedos,llm
+Finger snapping,et,Sõrmenipsutus,llm
+Finger snapping,fa,بشکن زدن,llm
+Finger snapping,fi,Sormien napsautus,llm
+Finger snapping,fr,Claquement de doigts,llm
+Finger snapping,he,הצמדת אצבעות,llm
+Finger snapping,hr,Pucketanje prstima,llm
+Finger snapping,hu,Csettintés,llm
+Finger snapping,it,Schiocco di dita,llm
+Finger snapping,ja,指パッチン,llm
+Finger snapping,ko,손가락 튕기기,llm
+Finger snapping,lt,Pirštų spragtelėjimas,llm
+Finger snapping,nl,Vingerknippen,llm
+Finger snapping,no,Fingersnipp,llm
+Finger snapping,pl,Pstrykanie palcami,llm
+Finger snapping,pt,Estalar de dedos,llm
+Finger snapping,pt_PT,Estalar de dedos,llm
+Finger snapping,ru,Щелчок пальцами,llm
+Finger snapping,sk,Lusknutie prstami,llm
+Finger snapping,sr,Пуцкетање прстима,llm
+Finger snapping,sv,Fingerknäppning,llm
+Finger snapping,tr,Parmak şıklatma,llm
+Finger snapping,uk,Клацання пальцями,llm
+Finger snapping,zh,打响指,llm
+Finger snapping,zh_CN,打响指,llm
+Airplane,ar,طائرة,llm
+Airplane,bg,Самолет,llm
+Airplane,ca,Avió,llm
+Airplane,cs,Letadlo,llm
+Airplane,cy,Awyren,llm
+Airplane,da,Flyvemaskine,llm
+Airplane,de,Flugzeug,llm
+Airplane,es,Avión,llm
+Airplane,es_EC,Avión,llm
+Airplane,es_ES,Avión,llm
+Airplane,es_MX,Avión,llm
+Airplane,et,Lennuk,llm
+Airplane,fa,هواپیما,llm
+Airplane,fi,Lentokone,llm
+Airplane,fr,Avion,llm
+Airplane,he,מטוס,llm
+Airplane,hr,Avion,llm
+Airplane,hu,Repülőgép,llm
+Airplane,it,Aeroplano,llm
+Airplane,ja,飛行機,llm
+Airplane,ko,비행기,llm
+Airplane,lt,Lėktuvas,llm
+Airplane,nl,Vliegtuig,llm
+Airplane,no,Fly,llm
+Airplane,pl,Samolot,llm
+Airplane,pt,Avião,llm
+Airplane,pt_PT,Avião,llm
+Airplane,ru,Самолёт,llm
+Airplane,sk,Lietadlo,llm
+Airplane,sr,Авион,llm
+Airplane,sv,Flygplan,llm
+Airplane,tr,Uçak,llm
+Airplane,uk,Літак,llm
+Airplane,zh,飞机,llm
+Airplane,zh_CN,飞机,llm
+Frying,ar,قلي,llm
+Frying,bg,Пържене,llm
+Frying,ca,Fregit,llm
+Frying,cs,Smažení,llm
+Frying,cy,Ffrio,llm
+Frying,da,Stegning,llm
+Frying,de,Braten,llm
+Frying,es,Fritura,llm
+Frying,es_EC,Fritura,llm
+Frying,es_ES,Fritura,llm
+Frying,es_MX,Fritura,llm
+Frying,et,Praadimine,llm
+Frying,fa,سرخ کردن,llm
+Frying,fi,Paistaminen,llm
+Frying,fr,Friture,llm
+Frying,he,טיגון,llm
+Frying,hr,Prženje,llm
+Frying,hu,Sütés olajban,llm
+Frying,it,Frittura,llm
+Frying,ja,揚げ物,llm
+Frying,ko,튀김,llm
+Frying,lt,Kepimas,llm
+Frying,nl,Bakken,llm
+Frying,no,Steking,llm
+Frying,pl,Smażenie,llm
+Frying,pt,Fritura,llm
+Frying,pt_PT,Fritura,llm
+Frying,ru,Жарка,llm
+Frying,sk,Vyprážanie,llm
+Frying,sr,Пржење,llm
+Frying,sv,Stekning,llm
+Frying,tr,Kızartma,llm
+Frying,uk,Смаження,llm
+Frying,zh,煎炸,llm
+Frying,zh_CN,煎炸,llm
+Gasp,ar,شهقة,llm
+Gasp,bg,Ахване,llm
+Gasp,ca,Esbufec,llm
+Gasp,cs,Zalapání po dechu,llm
+Gasp,cy,Ebychiad,llm
+Gasp,da,Gisp,llm
+Gasp,de,Keuchen,llm
+Gasp,es,Jadeo,llm
+Gasp,es_EC,Jadeo,llm
+Gasp,es_ES,Jadeo,llm
+Gasp,es_MX,Jadeo,llm
+Gasp,et,Ahmimine,llm
+Gasp,fa,نفس‌نفس,llm
+Gasp,fi,Haukkominen,llm
+Gasp,fr,Halètement,llm
+Gasp,he,התנשפות,llm
+Gasp,hr,Dahtanje,llm
+Gasp,hu,Zihálás,llm
+Gasp,it,Sussulto,llm
+Gasp,ja,息をのむ音,llm
+Gasp,ko,헐떡임,llm
+Gasp,lt,Aiktelėjimas,llm
+Gasp,nl,Snakken naar adem,llm
+Gasp,no,Gisp,llm
+Gasp,pl,Gwałtowny wdech,llm
+Gasp,pt,Suspiro de espanto,llm
+Gasp,pt_PT,Arfar,llm
+Gasp,ru,Резкий вдох,llm
+Gasp,sk,Lapanie po dychu,llm
+Gasp,sr,Дахтање,llm
+Gasp,sv,Flämtning,llm
+Gasp,tr,Soluk alma,llm
+Gasp,uk,Ахання,llm
+Gasp,zh,倒吸气,llm
+Gasp,zh_CN,倒吸气,llm
+Giggle,ar,قهقهة,llm
+Giggle,bg,Кикот,llm
+Giggle,ca,Rialleta,llm
+Giggle,cs,Chichotání,llm
+Giggle,cy,Giglan,llm
+Giggle,da,Fnis,llm
+Giggle,de,Kichern,llm
+Giggle,es,Risita,llm
+Giggle,es_EC,Risita nerviosa,llm
+Giggle,es_ES,Risita,llm
+Giggle,es_MX,Risita nerviosa,llm
+Giggle,et,Itsitamine,llm
+Giggle,fa,خنده ریز,llm
+Giggle,fi,Hihitys,llm
+Giggle,fr,Gloussement,llm
+Giggle,he,צחקוק,llm
+Giggle,hr,Hihotanje,llm
+Giggle,hu,Vihogás,llm
+Giggle,it,Risatina,llm
+Giggle,ja,くすくす笑い,llm
+Giggle,ko,킥킥 웃음,llm
+Giggle,lt,Kikenimas,llm
+Giggle,nl,Gegiechel,llm
+Giggle,no,Fnising,llm
+Giggle,pl,Chichotanie,llm
+Giggle,pt,Risadinha,llm
+Giggle,pt_PT,Riso nervoso,llm
+Giggle,ru,Хихиканье,llm
+Giggle,sk,Chichotanie,llm
+Giggle,sr,Кикотање,llm
+Giggle,sv,Fnissning,llm
+Giggle,tr,Kıkırdama,llm
+Giggle,uk,Хихикання,llm
+Giggle,zh,咯咯笑,llm
+Giggle,zh_CN,咯咯笑,llm
+Glockenspiel,ar,غلوكنشبيل,llm
+Glockenspiel,bg,Глокеншпил,llm
+Glockenspiel,ca,Carilló,llm
+Glockenspiel,cs,Zvonkohra,llm
+Glockenspiel,cy,Glockenspiel,llm
+Glockenspiel,da,Klokkespil,llm
+Glockenspiel,de,Glockenspiel,llm
+Glockenspiel,es,Glockenspiel,llm
+Glockenspiel,es_EC,Glockenspiel,llm
+Glockenspiel,es_ES,Glockenspiel,llm
+Glockenspiel,es_MX,Glockenspiel,llm
+Glockenspiel,et,Glockenspiel,llm
+Glockenspiel,fa,گلوکن اشپیل,llm
+Glockenspiel,fi,Kellopeli,llm
+Glockenspiel,fr,Glockenspiel,llm
+Glockenspiel,he,גלוקנשפיל,llm
+Glockenspiel,hr,Glockenspiel,llm
+Glockenspiel,hu,Csengettyű,llm
+Glockenspiel,it,Glockenspiel,llm
+Glockenspiel,ja,グロッケンシュピール,llm
+Glockenspiel,ko,글로켄슈필,llm
+Glockenspiel,lt,Gloknšpylis,llm
+Glockenspiel,nl,Klokkenspel,llm
+Glockenspiel,no,Klokkespill,llm
+Glockenspiel,pl,Dzwonki,llm
+Glockenspiel,pt,Glockenspiel,llm
+Glockenspiel,pt_PT,Glockenspiel,llm
+Glockenspiel,ru,Глокеншпиль,llm
+Glockenspiel,sk,Zvonkohra,llm
+Glockenspiel,sr,Глокеншпил,llm
+Glockenspiel,sv,Klockspel,llm
+Glockenspiel,tr,Glockenspiel,llm
+Glockenspiel,uk,Глокеншпіль,llm
+Glockenspiel,zh,钟琴,llm
+Glockenspiel,zh_CN,钟琴,llm
+Gong,ar,غونغ,llm
+Gong,bg,Гонг,llm
+Gong,ca,Gong,llm
+Gong,cs,Gong,llm
+Gong,cy,Gong,llm
+Gong,da,Gong,llm
+Gong,de,Gong,llm
+Gong,es,Gong,llm
+Gong,es_EC,Gong,llm
+Gong,es_ES,Gong,llm
+Gong,es_MX,Gong,llm
+Gong,et,Gong,llm
+Gong,fa,گونگ,llm
+Gong,fi,Gongi,llm
+Gong,fr,Gong,llm
+Gong,he,גונג,llm
+Gong,hr,Gong,llm
+Gong,hu,Gong,llm
+Gong,it,Gong,llm
+Gong,ja,ゴング,llm
+Gong,ko,징,llm
+Gong,lt,Gongas,llm
+Gong,nl,Gong,llm
+Gong,no,Gong,llm
+Gong,pl,Gong,llm
+Gong,pt,Gongo,llm
+Gong,pt_PT,Gongo,llm
+Gong,ru,Гонг,llm
+Gong,sk,Gong,llm
+Gong,sr,Гонг,llm
+Gong,sv,Gong,llm
+Gong,tr,Gong,llm
+Gong,uk,Гонг,llm
+Gong,zh,锣,llm
+Gong,zh_CN,锣,llm
+Guitar,ar,غيتار,llm
+Guitar,bg,Китара,llm
+Guitar,ca,Guitarra,llm
+Guitar,cs,Kytara,llm
+Guitar,cy,Gitâr,llm
+Guitar,da,Guitar,llm
+Guitar,de,Gitarre,llm
+Guitar,es,Guitarra,llm
+Guitar,es_EC,Guitarra,llm
+Guitar,es_ES,Guitarra,llm
+Guitar,es_MX,Guitarra,llm
+Guitar,et,Kitarr,llm
+Guitar,fa,گیتار,llm
+Guitar,fi,Kitara,llm
+Guitar,fr,Guitare,llm
+Guitar,he,גיטרה,llm
+Guitar,hr,Gitara,llm
+Guitar,hu,Gitár,llm
+Guitar,it,Chitarra,llm
+Guitar,ja,ギター,llm
+Guitar,ko,기타,llm
+Guitar,lt,Gitara,llm
+Guitar,nl,Gitaar,llm
+Guitar,no,Gitar,llm
+Guitar,pl,Gitara,llm
+Guitar,pt,Guitarra,llm
+Guitar,pt_PT,Guitarra,llm
+Guitar,ru,Гитара,llm
+Guitar,sk,Gitara,llm
+Guitar,sr,Гитара,llm
+Guitar,sv,Gitarr,llm
+Guitar,tr,Gitar,llm
+Guitar,uk,Гітара,llm
+Guitar,zh,吉他,llm
+Guitar,zh_CN,吉他,llm
+Harmonica,ar,هارمونيكا,llm
+Harmonica,bg,Хармоника,llm
+Harmonica,ca,Harmònica,llm
+Harmonica,cs,Foukací harmonika,llm
+Harmonica,cy,Harmonica,llm
+Harmonica,da,Mundharmonika,llm
+Harmonica,de,Mundharmonika,llm
+Harmonica,es,Armónica,llm
+Harmonica,es_EC,Armónica,llm
+Harmonica,es_ES,Armónica,llm
+Harmonica,es_MX,Armónica,llm
+Harmonica,et,Suupill,llm
+Harmonica,fa,هارمونیکا,llm
+Harmonica,fi,Huuliharppu,llm
+Harmonica,fr,Harmonica,llm
+Harmonica,he,הרמוניקה,llm
+Harmonica,hr,Usna harmonika,llm
+Harmonica,hu,Szájharmonika,llm
+Harmonica,it,Armonica a bocca,llm
+Harmonica,ja,ハーモニカ,llm
+Harmonica,ko,하모니카,llm
+Harmonica,lt,Lūpinė armonikėlė,llm
+Harmonica,nl,Mondharmonica,llm
+Harmonica,no,Munnspill,llm
+Harmonica,pl,Harmonijka ustna,llm
+Harmonica,pt,Gaita de boca,llm
+Harmonica,pt_PT,Gaita de beiços,llm
+Harmonica,ru,Губная гармоника,llm
+Harmonica,sk,Ústna harmonika,llm
+Harmonica,sr,Усна хармоника,llm
+Harmonica,sv,Munspel,llm
+Harmonica,tr,Mızıka,llm
+Harmonica,uk,Губна гармоніка,llm
+Harmonica,zh,口琴,llm
+Harmonica,zh_CN,口琴,llm
+Harp,ar,قيثارة,llm
+Harp,bg,Арфа,llm
+Harp,ca,Arpa,llm
+Harp,cs,Harfa,llm
+Harp,cy,Telyn,llm
+Harp,da,Harpe,llm
+Harp,de,Harfe,llm
+Harp,es,Arpa,llm
+Harp,es_EC,Arpa,llm
+Harp,es_ES,Arpa,llm
+Harp,es_MX,Arpa,llm
+Harp,et,Harf,llm
+Harp,fa,چنگ,llm
+Harp,fi,Harppu,llm
+Harp,fr,Harpe,llm
+Harp,he,נבל,llm
+Harp,hr,Harfa,llm
+Harp,hu,Hárfa,llm
+Harp,it,Arpa,llm
+Harp,ja,ハープ,llm
+Harp,ko,하프,llm
+Harp,lt,Arfa,llm
+Harp,nl,Harp,llm
+Harp,no,Harpe,llm
+Harp,pl,Harfa,llm
+Harp,pt,Harpa,llm
+Harp,pt_PT,Harpa,llm
+Harp,ru,Арфа,llm
+Harp,sk,Harfa,llm
+Harp,sr,Харфа,llm
+Harp,sv,Harpa,llm
+Harp,tr,Arp,llm
+Harp,uk,Арфа,llm
+Harp,zh,竖琴,llm
+Harp,zh_CN,竖琴,llm
+Hi-hat,ar,هاي هات,llm
+Hi-hat,bg,Хай-хет,llm
+Hi-hat,ca,Hi-hat,llm
+Hi-hat,cs,Hi-hat,llm
+Hi-hat,cy,Hi-hat,llm
+Hi-hat,da,Hi-hat,llm
+Hi-hat,de,Hi-Hat,llm
+Hi-hat,es,Hi-hat,llm
+Hi-hat,es_EC,Hi-hat,llm
+Hi-hat,es_ES,Hi-hat,llm
+Hi-hat,es_MX,Hi-hat,llm
+Hi-hat,et,Hi-hat,llm
+Hi-hat,fa,های‌هت,llm
+Hi-hat,fi,Hi-hat,llm
+Hi-hat,fr,Charleston,llm
+Hi-hat,he,הי-האט,llm
+Hi-hat,hr,Hi-hat,llm
+Hi-hat,hu,Hi-hat,llm
+Hi-hat,it,Charleston,llm
+Hi-hat,ja,ハイハット,llm
+Hi-hat,ko,하이햇,llm
+Hi-hat,lt,Hi-hat,llm
+Hi-hat,nl,Hi-hat,llm
+Hi-hat,no,Hi-hat,llm
+Hi-hat,pl,Hi-hat,llm
+Hi-hat,pt,Chimbal,llm
+Hi-hat,pt_PT,Choque,llm
+Hi-hat,ru,Хай-хэт,llm
+Hi-hat,sk,Hi-hat,llm
+Hi-hat,sr,Хај-хет,llm
+Hi-hat,sv,Hi-hat,llm
+Hi-hat,tr,Hi-hat,llm
+Hi-hat,uk,Хай-хет,llm
+Hi-hat,zh,踩镲,llm
+Hi-hat,zh_CN,踩镲,llm
+Musical keyboard,ar,لوحة مفاتيح موسيقية,llm
+Musical keyboard,bg,Клавишен инструмент,llm
+Musical keyboard,ca,Teclat musical,llm
+Musical keyboard,cs,Klávesy,llm
+Musical keyboard,cy,Bysellfwrdd cerddorol,llm
+Musical keyboard,da,Keyboard,llm
+Musical keyboard,de,Tasteninstrument,llm
+Musical keyboard,es,Teclado musical,llm
+Musical keyboard,es_EC,Teclado musical,llm
+Musical keyboard,es_ES,Teclado musical,llm
+Musical keyboard,es_MX,Teclado musical,llm
+Musical keyboard,et,Klahvpill,llm
+Musical keyboard,fa,کیبورد موسیقی,llm
+Musical keyboard,fi,Kosketinsoitin,llm
+Musical keyboard,fr,Clavier,llm
+Musical keyboard,he,כלי מקלדת,llm
+Musical keyboard,hr,Klavijature,llm
+Musical keyboard,hu,Billentyűs hangszer,llm
+Musical keyboard,it,Tastiera musicale,llm
+Musical keyboard,ja,鍵盤楽器,llm
+Musical keyboard,ko,건반 악기,llm
+Musical keyboard,lt,Klavišinis instrumentas,llm
+Musical keyboard,nl,Toetsinstrument,llm
+Musical keyboard,no,Tangentinstrument,llm
+Musical keyboard,pl,Instrument klawiszowy,llm
+Musical keyboard,pt,Teclado musical,llm
+Musical keyboard,pt_PT,Teclado musical,llm
+Musical keyboard,ru,Клавишный инструмент,llm
+Musical keyboard,sk,Klávesový nástroj,llm
+Musical keyboard,sr,Клавијатуре,llm
+Musical keyboard,sv,Tangentinstrument,llm
+Musical keyboard,tr,Klavyeli çalgı,llm
+Musical keyboard,uk,Клавішний інструмент,llm
+Musical keyboard,zh,键盘乐器,llm
+Musical keyboard,zh_CN,键盘乐器,llm
+Keys,ar,مفاتيح,llm
+Keys,bg,Ключове,llm
+Keys,ca,Claus,llm
+Keys,cs,Klíče,llm
+Keys,cy,Allweddi,llm
+Keys,da,Nøgler,llm
+Keys,de,Schlüssel,llm
+Keys,es,Llaves,llm
+Keys,es_EC,Llaves,llm
+Keys,es_ES,Llaves,llm
+Keys,es_MX,Llaves,llm
+Keys,et,Võtmed,llm
+Keys,fa,کلیدها,llm
+Keys,fi,Avaimet,llm
+Keys,fr,Clés,llm
+Keys,he,מפתחות,llm
+Keys,hr,Ključevi,llm
+Keys,hu,Kulcsok,llm
+Keys,it,Chiavi,llm
+Keys,ja,鍵,llm
+Keys,ko,열쇠,llm
+Keys,lt,Raktai,llm
+Keys,nl,Sleutels,llm
+Keys,no,Nøkler,llm
+Keys,pl,Klucze,llm
+Keys,pt,Chaves,llm
+Keys,pt_PT,Chaves,llm
+Keys,ru,Ключи,llm
+Keys,sk,Kľúče,llm
+Keys,sr,Кључеви,llm
+Keys,sv,Nycklar,llm
+Keys,tr,Anahtarlar,llm
+Keys,uk,Ключі,llm
+Keys,zh,钥匙,llm
+Keys,zh_CN,钥匙,llm
+Laughter,ar,ضحك,llm
+Laughter,bg,Смях,llm
+Laughter,ca,Riure,llm
+Laughter,cs,Smích,llm
+Laughter,cy,Chwerthin,llm
+Laughter,da,Latter,llm
+Laughter,de,Lachen,llm
+Laughter,es,Risa,llm
+Laughter,es_EC,Risa,llm
+Laughter,es_ES,Risa,llm
+Laughter,es_MX,Risa,llm
+Laughter,et,Naer,llm
+Laughter,fa,خنده,llm
+Laughter,fi,Nauru,llm
+Laughter,fr,Rire,llm
+Laughter,he,צחוק,llm
+Laughter,hr,Smijeh,llm
+Laughter,hu,Nevetés,llm
+Laughter,it,Risata,llm
+Laughter,ja,笑い声,llm
+Laughter,ko,웃음소리,llm
+Laughter,lt,Juokas,llm
+Laughter,nl,Gelach,llm
+Laughter,no,Latter,llm
+Laughter,pl,Śmiech,llm
+Laughter,pt,Riso,llm
+Laughter,pt_PT,Riso,llm
+Laughter,ru,Смех,llm
+Laughter,sk,Smiech,llm
+Laughter,sr,Смех,llm
+Laughter,sv,Skratt,llm
+Laughter,tr,Kahkaha,llm
+Laughter,uk,Сміх,llm
+Laughter,zh,笑声,llm
+Laughter,zh_CN,笑声,llm
+Livestock,ar,الماشية,llm
+Livestock,bg,Селскостопански животни,llm
+Livestock,ca,Bestiar,llm
+Livestock,cs,Hospodářská zvířata,llm
+Livestock,cy,Da byw,llm
+Livestock,da,Husdyr,llm
+Livestock,de,Nutztiere,llm
+Livestock,es,Ganado,llm
+Livestock,es_EC,Ganado,llm
+Livestock,es_ES,Ganado,llm
+Livestock,es_MX,Ganado,llm
+Livestock,et,Kodulinnud ja farmiloomad,llm
+Livestock,fa,دام,llm
+Livestock,fi,Karja,llm
+Livestock,fr,Bétail,llm
+Livestock,he,בעלי חיים בחווה,llm
+Livestock,hr,Domaće životinje,llm
+Livestock,hu,Haszonállatok,llm
+Livestock,it,Bestiame,llm
+Livestock,ja,家畜,llm
+Livestock,ko,가축,llm
+Livestock,lt,Ūkio gyvuliai,llm
+Livestock,nl,Vee,llm
+Livestock,no,Husdyr,llm
+Livestock,pl,Zwierzęta gospodarskie,llm
+Livestock,pt,Gado,llm
+Livestock,pt_PT,Gado,llm
+Livestock,ru,Сельскохозяйственные животные,llm
+Livestock,sk,Hospodárske zvieratá,llm
+Livestock,sr,Домаће животиње,llm
+Livestock,sv,Husdjur,llm
+Livestock,tr,Çiftlik hayvanları,llm
+Livestock,uk,Сільськогосподарські тварини,llm
+Livestock,zh,牲畜,llm
+Livestock,zh_CN,牲畜,llm
+Male singing,ar,غناء رجل,llm
+Male singing,bg,Мъжко пеене,llm
+Male singing,ca,Cant masculí,llm
+Male singing,cs,Mužský zpěv,llm
+Male singing,cy,Canu gwrywaidd,llm
+Male singing,da,Mandlig sang,llm
+Male singing,de,Männlicher Gesang,llm
+Male singing,es,Canto masculino,llm
+Male singing,es_EC,Canto masculino,llm
+Male singing,es_ES,Canto masculino,llm
+Male singing,es_MX,Canto masculino,llm
+Male singing,et,Mehe laul,llm
+Male singing,fa,آواز خواندن مرد,llm
+Male singing,fi,Miehen laulu,llm
+Male singing,fr,Chant masculin,llm
+Male singing,he,שירת גבר,llm
+Male singing,hr,Muško pjevanje,llm
+Male singing,hu,Férfi éneklés,llm
+Male singing,it,Canto maschile,llm
+Male singing,ja,男性の歌声,llm
+Male singing,ko,남성 노래,llm
+Male singing,lt,Vyro dainavimas,llm
+Male singing,nl,Mannelijke zang,llm
+Male singing,no,Mannlig sang,llm
+Male singing,pl,Śpiew mężczyzny,llm
+Male singing,pt,Canto masculino,llm
+Male singing,pt_PT,Canto masculino,llm
+Male singing,ru,Мужское пение,llm
+Male singing,sk,Mužský spev,llm
+Male singing,sr,Мушко певање,llm
+Male singing,sv,Manlig sång,llm
+Male singing,tr,Erkek şarkı söylemesi,llm
+Male singing,uk,Чоловічий спів,llm
+Male singing,zh,男声歌唱,llm
+Male singing,zh_CN,男声歌唱,llm
+Male speech,ar,كلام رجل,llm
+Male speech,bg,Мъжка реч,llm
+Male speech,ca,Parla masculina,llm
+Male speech,cs,Mužská řeč,llm
+Male speech,cy,Lleferydd gwrywaidd,llm
+Male speech,da,Mandlig tale,llm
+Male speech,de,Männliche Sprache,llm
+Male speech,es,Habla masculina,llm
+Male speech,es_EC,Habla masculina,llm
+Male speech,es_ES,Habla masculina,llm
+Male speech,es_MX,Habla masculina,llm
+Male speech,et,Mehe kõne,llm
+Male speech,fa,صحبت کردن مرد,llm
+Male speech,fi,Miehen puhe,llm
+Male speech,fr,Voix masculine parlée,llm
+Male speech,he,דיבור של גבר,llm
+Male speech,hr,Muški govor,llm
+Male speech,hu,Férfi beszéd,llm
+Male speech,it,Voce maschile parlata,llm
+Male speech,ja,男性の話し声,llm
+Male speech,ko,남성 말소리,llm
+Male speech,lt,Vyro kalba,llm
+Male speech,nl,Mannelijke spraak,llm
+Male speech,no,Mannlig tale,llm
+Male speech,pl,Mowa mężczyzny,llm
+Male speech,pt,Fala masculina,llm
+Male speech,pt_PT,Fala masculina,llm
+Male speech,ru,Мужская речь,llm
+Male speech,sk,Mužská reč,llm
+Male speech,sr,Мушки говор,llm
+Male speech,sv,Manligt tal,llm
+Male speech,tr,Erkek konuşması,llm
+Male speech,uk,Чоловіче мовлення,llm
+Male speech,zh,男声说话,llm
+Male speech,zh_CN,男声说话,llm
+Xylophone,ar,إكسيليفون,llm
+Xylophone,bg,Ксилофон,llm
+Xylophone,ca,Xilòfon,llm
+Xylophone,cs,Xylofon,llm
+Xylophone,cy,Seiloffon,llm
+Xylophone,da,Xylofon,llm
+Xylophone,de,Xylophon,llm
+Xylophone,es,Xilófono,llm
+Xylophone,es_EC,Xilófono,llm
+Xylophone,es_ES,Xilófono,llm
+Xylophone,es_MX,Xilófono,llm
+Xylophone,et,Ksülofon,llm
+Xylophone,fa,زایلوفون,llm
+Xylophone,fi,Ksylofoni,llm
+Xylophone,fr,Xylophone,llm
+Xylophone,he,קסילופון,llm
+Xylophone,hr,Ksilofon,llm
+Xylophone,hu,Xilofon,llm
+Xylophone,it,Xilofono,llm
+Xylophone,ja,木琴,llm
+Xylophone,ko,실로폰,llm
+Xylophone,lt,Ksilofonas,llm
+Xylophone,nl,Xylofoon,llm
+Xylophone,no,Xylofon,llm
+Xylophone,pl,Ksylofon,llm
+Xylophone,pt,Xilofone,llm
+Xylophone,pt_PT,Xilofone,llm
+Xylophone,ru,Ксилофон,llm
+Xylophone,sk,Xylofón,llm
+Xylophone,sr,Ксилофон,llm
+Xylophone,sv,Xylofon,llm
+Xylophone,tr,Ksilofon,llm
+Xylophone,uk,Ксилофон,llm
+Xylophone,zh,木琴,llm
+Xylophone,zh_CN,木琴,llm
+Mechanical fan,ar,مروحة كهربائية,llm
+Mechanical fan,bg,Вентилатор,llm
+Mechanical fan,ca,Ventilador,llm
+Mechanical fan,cs,Ventilátor,llm
+Mechanical fan,cy,Ffan fecanyddol,llm
+Mechanical fan,da,Ventilator,llm
+Mechanical fan,de,Ventilator,llm
+Mechanical fan,es,Ventilador,llm
+Mechanical fan,es_EC,Ventilador,llm
+Mechanical fan,es_ES,Ventilador,llm
+Mechanical fan,es_MX,Ventilador,llm
+Mechanical fan,et,Ventilaator,llm
+Mechanical fan,fa,پنکه,llm
+Mechanical fan,fi,Tuuletin,llm
+Mechanical fan,fr,Ventilateur,llm
+Mechanical fan,he,מאוורר,llm
+Mechanical fan,hr,Ventilator,llm
+Mechanical fan,hu,Ventilátor,llm
+Mechanical fan,it,Ventilatore,llm
+Mechanical fan,ja,扇風機,llm
+Mechanical fan,ko,선풍기,llm
+Mechanical fan,lt,Ventiliatorius,llm
+Mechanical fan,nl,Ventilator,llm
+Mechanical fan,no,Vifte,llm
+Mechanical fan,pl,Wentylator,llm
+Mechanical fan,pt,Ventilador,llm
+Mechanical fan,pt_PT,Ventilador,llm
+Mechanical fan,ru,Вентилятор,llm
+Mechanical fan,sk,Ventilátor,llm
+Mechanical fan,sr,Вентилатор,llm
+Mechanical fan,sv,Fläkt,llm
+Mechanical fan,tr,Vantilatör,llm
+Mechanical fan,uk,Вентилятор,llm
+Mechanical fan,zh,风扇,llm
+Mechanical fan,zh_CN,风扇,llm
+Microwave oven,ar,فرن ميكروويف,llm
+Microwave oven,bg,Микровълнова фурна,llm
+Microwave oven,ca,Microones,llm
+Microwave oven,cs,Mikrovlnná trouba,llm
+Microwave oven,cy,Popty microdon,llm
+Microwave oven,da,Mikroovn,llm
+Microwave oven,de,Mikrowelle,llm
+Microwave oven,es,Microondas,llm
+Microwave oven,es_EC,Microondas,llm
+Microwave oven,es_ES,Microondas,llm
+Microwave oven,es_MX,Microondas,llm
+Microwave oven,et,Mikrolaineahi,llm
+Microwave oven,fa,مایکروویو,llm
+Microwave oven,fi,Mikroaaltouuni,llm
+Microwave oven,fr,Four à micro-ondes,llm
+Microwave oven,he,מיקרוגל,llm
+Microwave oven,hr,Mikrovalna pećnica,llm
+Microwave oven,hu,Mikrohullámú sütő,llm
+Microwave oven,it,Forno a microonde,llm
+Microwave oven,ja,電子レンジ,llm
+Microwave oven,ko,전자레인지,llm
+Microwave oven,lt,Mikrobangų krosnelė,llm
+Microwave oven,nl,Magnetron,llm
+Microwave oven,no,Mikrobølgeovn,llm
+Microwave oven,pl,Kuchenka mikrofalowa,llm
+Microwave oven,pt,Micro-ondas,llm
+Microwave oven,pt_PT,Micro-ondas,llm
+Microwave oven,ru,Микроволновая печь,llm
+Microwave oven,sk,Mikrovlnná rúra,llm
+Microwave oven,sr,Микроталасна пећница,llm
+Microwave oven,sv,Mikrovågsugn,llm
+Microwave oven,tr,Mikrodalga fırın,llm
+Microwave oven,uk,Мікрохвильова піч,llm
+Microwave oven,zh,微波炉,llm
+Microwave oven,zh_CN,微波炉,llm
+Motorcycle,ar,دراجة نارية,llm
+Motorcycle,bg,Мотоциклет,llm
+Motorcycle,ca,Motocicleta,llm
+Motorcycle,cs,Motocykl,llm
+Motorcycle,cy,Beic modur,llm
+Motorcycle,da,Motorcykel,llm
+Motorcycle,de,Motorrad,llm
+Motorcycle,es,Motocicleta,llm
+Motorcycle,es_EC,Motocicleta,llm
+Motorcycle,es_ES,Moto,llm
+Motorcycle,es_MX,Motocicleta,llm
+Motorcycle,et,Mootorratas,llm
+Motorcycle,fa,موتورسیکلت,llm
+Motorcycle,fi,Moottoripyörä,llm
+Motorcycle,fr,Moto,llm
+Motorcycle,he,אופנוע,llm
+Motorcycle,hr,Motocikl,llm
+Motorcycle,hu,Motorkerékpár,llm
+Motorcycle,it,Motocicletta,llm
+Motorcycle,ja,バイク,llm
+Motorcycle,ko,오토바이,llm
+Motorcycle,lt,Motociklas,llm
+Motorcycle,nl,Motorfiets,llm
+Motorcycle,no,Motorsykkel,llm
+Motorcycle,pl,Motocykl,llm
+Motorcycle,pt,Motocicleta,llm
+Motorcycle,pt_PT,Mota,llm
+Motorcycle,ru,Мотоцикл,llm
+Motorcycle,sk,Motocykel,llm
+Motorcycle,sr,Мотоцикл,llm
+Motorcycle,sv,Motorcykel,llm
+Motorcycle,tr,Motosiklet,llm
+Motorcycle,uk,Мотоцикл,llm
+Motorcycle,zh,摩托车,llm
+Motorcycle,zh_CN,摩托车,llm
+Organ,ar,أرغن,llm
+Organ,bg,Орган,llm
+Organ,ca,Orgue,llm
+Organ,cs,Varhany,llm
+Organ,cy,Organ,llm
+Organ,da,Orgel,llm
+Organ,de,Orgel,llm
+Organ,es,Órgano,llm
+Organ,es_EC,Órgano,llm
+Organ,es_ES,Órgano,llm
+Organ,es_MX,Órgano,llm
+Organ,et,Orel,llm
+Organ,fa,ارگ,llm
+Organ,fi,Urut,llm
+Organ,fr,Orgue,llm
+Organ,he,עוגב,llm
+Organ,hr,Orgulje,llm
+Organ,hu,Orgona,llm
+Organ,it,Organo,llm
+Organ,ja,パイプオルガン,llm
+Organ,ko,오르간,llm
+Organ,lt,Vargonai,llm
+Organ,nl,Orgel,llm
+Organ,no,Orgel,llm
+Organ,pl,Organy,llm
+Organ,pt,Órgão,llm
+Organ,pt_PT,Órgão,llm
+Organ,ru,Орган,llm
+Organ,sk,Organ,llm
+Organ,sr,Оргуље,llm
+Organ,sv,Orgel,llm
+Organ,tr,Org,llm
+Organ,uk,Орган,llm
+Organ,zh,管风琴,llm
+Organ,zh_CN,管风琴,llm
+Packing tape,ar,شريط لاصق للتغليف,llm
+Packing tape,bg,Опаковъчно тиксо,llm
+Packing tape,ca,Cinta d'embalar,llm
+Packing tape,cs,Balicí páska,llm
+Packing tape,cy,Tâp pacio,llm
+Packing tape,da,Pakketape,llm
+Packing tape,de,Paketband,llm
+Packing tape,es,Cinta de embalar,llm
+Packing tape,es_EC,Cinta de embalaje,llm
+Packing tape,es_ES,Cinta de embalar,llm
+Packing tape,es_MX,Cinta de empaque,llm
+Packing tape,et,Pakketeip,llm
+Packing tape,fa,چسب بسته‌بندی,llm
+Packing tape,fi,Pakkausteippi,llm
+Packing tape,fr,Ruban adhésif d'emballage,llm
+Packing tape,he,סרט הדבקה לאריזה,llm
+Packing tape,hr,Ljepljiva traka za pakiranje,llm
+Packing tape,hu,Csomagolószalag,llm
+Packing tape,it,Nastro da imballaggio,llm
+Packing tape,ja,梱包用テープ,llm
+Packing tape,ko,포장용 테이프,llm
+Packing tape,lt,Pakavimo juosta,llm
+Packing tape,nl,Paktape,llm
+Packing tape,no,Pakketape,llm
+Packing tape,pl,Taśma pakowa,llm
+Packing tape,pt,Fita de embalagem,llm
+Packing tape,pt_PT,Fita adesiva de embalagem,llm
+Packing tape,ru,Упаковочный скотч,llm
+Packing tape,sk,Baliaca páska,llm
+Packing tape,sr,Лепљива трака за паковање,llm
+Packing tape,sv,Packtejp,llm
+Packing tape,tr,Koli bandı,llm
+Packing tape,uk,Пакувальний скотч,llm
+Packing tape,zh,封箱胶带,llm
+Packing tape,zh_CN,封箱胶带,llm
+Piano,ar,بيانو,llm
+Piano,bg,Пиано,llm
+Piano,ca,Piano,llm
+Piano,cs,Klavír,llm
+Piano,cy,Piano,llm
+Piano,da,Klaver,llm
+Piano,de,Klavier,llm
+Piano,es,Piano,llm
+Piano,es_EC,Piano,llm
+Piano,es_ES,Piano,llm
+Piano,es_MX,Piano,llm
+Piano,et,Klaver,llm
+Piano,fa,پیانو,llm
+Piano,fi,Piano,llm
+Piano,fr,Piano,llm
+Piano,he,פסנתר,llm
+Piano,hr,Klavir,llm
+Piano,hu,Zongora,llm
+Piano,it,Pianoforte,llm
+Piano,ja,ピアノ,llm
+Piano,ko,피아노,llm
+Piano,lt,Fortepijonas,llm
+Piano,nl,Piano,llm
+Piano,no,Piano,llm
+Piano,pl,Pianino,llm
+Piano,pt,Piano,llm
+Piano,pt_PT,Piano,llm
+Piano,ru,Фортепиано,llm
+Piano,sk,Klavír,llm
+Piano,sr,Клавир,llm
+Piano,sv,Piano,llm
+Piano,tr,Piyano,llm
+Piano,uk,Фортепіано,llm
+Piano,zh,钢琴,llm
+Piano,zh_CN,钢琴,llm
+Printer,ar,طابعة,llm
+Printer,bg,Принтер,llm
+Printer,ca,Impressora,llm
+Printer,cs,Tiskárna,llm
+Printer,cy,Argraffydd,llm
+Printer,da,Printer,llm
+Printer,de,Drucker,llm
+Printer,es,Impresora,llm
+Printer,es_EC,Impresora,llm
+Printer,es_ES,Impresora,llm
+Printer,es_MX,Impresora,llm
+Printer,et,Printer,llm
+Printer,fa,چاپگر,llm
+Printer,fi,Tulostin,llm
+Printer,fr,Imprimante,llm
+Printer,he,מדפסת,llm
+Printer,hr,Pisač,llm
+Printer,hu,Nyomtató,llm
+Printer,it,Stampante,llm
+Printer,ja,プリンター,llm
+Printer,ko,프린터,llm
+Printer,lt,Spausdintuvas,llm
+Printer,nl,Printer,llm
+Printer,no,Skriver,llm
+Printer,pl,Drukarka,llm
+Printer,pt,Impressora,llm
+Printer,pt_PT,Impressora,llm
+Printer,ru,Принтер,llm
+Printer,sk,Tlačiareň,llm
+Printer,sr,Штампач,llm
+Printer,sv,Skrivare,llm
+Printer,tr,Yazıcı,llm
+Printer,uk,Принтер,llm
+Printer,zh,打印机,llm
+Printer,zh_CN,打印机,llm
+Race car,ar,سيارة سباق,llm
+Race car,bg,Състезателен автомобил,llm
+Race car,ca,Cotxe de carreres,llm
+Race car,cs,Závodní auto,llm
+Race car,cy,Car rasio,llm
+Race car,da,Racerbil,llm
+Race car,de,Rennwagen,llm
+Race car,es,Auto de carreras,llm
+Race car,es_EC,Auto de carreras,llm
+Race car,es_ES,Coche de carreras,llm
+Race car,es_MX,Auto de carreras,llm
+Race car,et,Võidusõiduauto,llm
+Race car,fa,خودروی مسابقه,llm
+Race car,fi,Kilpa-auto,llm
+Race car,fr,Voiture de course,llm
+Race car,he,מכונית מירוץ,llm
+Race car,hr,Trkaći automobil,llm
+Race car,hu,Versenyautó,llm
+Race car,it,Auto da corsa,llm
+Race car,ja,レーシングカー,llm
+Race car,ko,레이싱카,llm
+Race car,lt,Lenktyninis automobilis,llm
+Race car,nl,Raceauto,llm
+Race car,no,Racerbil,llm
+Race car,pl,Samochód wyścigowy,llm
+Race car,pt,Carro de corrida,llm
+Race car,pt_PT,Carro de corrida,llm
+Race car,ru,Гоночный автомобиль,llm
+Race car,sk,Pretekárske auto,llm
+Race car,sr,Тркачки аутомобил,llm
+Race car,sv,Racerbil,llm
+Race car,tr,Yarış arabası,llm
+Race car,uk,Гоночний автомобіль,llm
+Race car,zh,赛车,llm
+Race car,zh_CN,赛车,llm
+Ratchet,ar,سقاطة,llm
+Ratchet,bg,Тресчотка,llm
+Ratchet,ca,Carraca,llm
+Ratchet,cs,Ráčna,llm
+Ratchet,cy,Clicied,llm
+Ratchet,da,Skralde,llm
+Ratchet,de,Ratsche,llm
+Ratchet,es,Trinquete,llm
+Ratchet,es_EC,Trinquete,llm
+Ratchet,es_ES,Carraca,llm
+Ratchet,es_MX,Matraca,llm
+Ratchet,et,Terav,llm
+Ratchet,fa,جغجغه ضامن‌دار,llm
+Ratchet,fi,Räikkä,llm
+Ratchet,fr,Cliquet,llm
+Ratchet,he,מנגנון may,llm
+Ratchet,hr,Zapinjač,llm
+Ratchet,hu,Racsni,llm
+Ratchet,it,Cricchetto,llm
+Ratchet,ja,ラチェット,llm
+Ratchet,ko,래칫,llm
+Ratchet,lt,Terkšlė,llm
+Ratchet,nl,Palrad,llm
+Ratchet,no,Skrall,llm
+Ratchet,pl,Mechanizm zapadkowy,llm
+Ratchet,pt,Catraca,llm
+Ratchet,pt_PT,Roquete,llm
+Ratchet,ru,Храповик,llm
+Ratchet,sk,Račňa,llm
+Ratchet,sr,Чегртаљка,llm
+Ratchet,sv,Spärrhake,llm
+Ratchet,tr,Cırcır,llm
+Ratchet,uk,Тріскачка,llm
+Ratchet,zh,棘轮,llm
+Ratchet,zh_CN,棘轮,llm
+Musical rattle,ar,خشخيشة موسيقية,llm
+Musical rattle,bg,Музикална дрънкалка,llm
+Musical rattle,ca,Sonall,llm
+Musical rattle,cs,Chrastítko,llm
+Musical rattle,cy,Offeryn ysgwyd,llm
+Musical rattle,da,Rasle,llm
+Musical rattle,de,Rassel,llm
+Musical rattle,es,Sonajero musical,llm
+Musical rattle,es_EC,Sonajero musical,llm
+Musical rattle,es_ES,Sonajero musical,llm
+Musical rattle,es_MX,Sonaja,llm
+Musical rattle,et,Kõristi,llm
+Musical rattle,fa,جغجغه موسیقایی,llm
+Musical rattle,fi,Marakassi,llm
+Musical rattle,fr,Hochet,llm
+Musical rattle,he,שקשקן,llm
+Musical rattle,hr,Zveckalo,llm
+Musical rattle,hu,Csörgő,llm
+Musical rattle,it,Sonaglio,llm
+Musical rattle,ja,ラトル,llm
+Musical rattle,ko,래틀,llm
+Musical rattle,lt,Barškutis,llm
+Musical rattle,nl,Ratel,llm
+Musical rattle,no,Rasle,llm
+Musical rattle,pl,Grzechotka,llm
+Musical rattle,pt,Chocalho,llm
+Musical rattle,pt_PT,Chocalho,llm
+Musical rattle,ru,Трещотка,llm
+Musical rattle,sk,Hrkálka,llm
+Musical rattle,sr,Звечка,llm
+Musical rattle,sv,Skallra,llm
+Musical rattle,tr,Marakas,llm
+Musical rattle,uk,Брязкальце,llm
+Musical rattle,zh,沙锤,llm
+Musical rattle,zh_CN,沙锤,llm
+Ringtone,ar,نغمة رنين,llm
+Ringtone,bg,Мелодия на телефон,llm
+Ringtone,ca,To de trucada,llm
+Ringtone,cs,Vyzvánění,llm
+Ringtone,cy,Tôn ffôn,llm
+Ringtone,da,Ringetone,llm
+Ringtone,de,Klingelton,llm
+Ringtone,es,Tono de llamada,llm
+Ringtone,es_EC,Tono de llamada,llm
+Ringtone,es_ES,Tono de llamada,llm
+Ringtone,es_MX,Tono de llamada,llm
+Ringtone,et,Helin,llm
+Ringtone,fa,زنگ تلفن,llm
+Ringtone,fi,Soittoääni,llm
+Ringtone,fr,Sonnerie,llm
+Ringtone,he,צלצול טלפון,llm
+Ringtone,hr,Melodija zvona,llm
+Ringtone,hu,Csengőhang,llm
+Ringtone,it,Suoneria,llm
+Ringtone,ja,着信音,llm
+Ringtone,ko,벨소리,llm
+Ringtone,lt,Skambėjimo tonas,llm
+Ringtone,nl,Beltoon,llm
+Ringtone,no,Ringetone,llm
+Ringtone,pl,Dzwonek telefonu,llm
+Ringtone,pt,Toque de celular,llm
+Ringtone,pt_PT,Toque de telemóvel,llm
+Ringtone,ru,Рингтон,llm
+Ringtone,sk,Zvonenie,llm
+Ringtone,sr,Мелодија звона,llm
+Ringtone,sv,Ringsignal,llm
+Ringtone,tr,Zil sesi,llm
+Ringtone,uk,Рингтон,llm
+Ringtone,zh,铃声,llm
+Ringtone,zh_CN,铃声,llm
+Running,ar,جري,llm
+Running,bg,Бягане,llm
+Running,ca,Córrer,llm
+Running,cs,Běh,llm
+Running,cy,Rhedeg,llm
+Running,da,Løb,llm
+Running,de,Rennen,llm
+Running,es,Correr,llm
+Running,es_EC,Correr,llm
+Running,es_ES,Correr,llm
+Running,es_MX,Correr,llm
+Running,et,Jooksmine,llm
+Running,fa,دویدن,llm
+Running,fi,Juokseminen,llm
+Running,fr,Course à pied,llm
+Running,he,ריצה,llm
+Running,hr,Trčanje,llm
+Running,hu,Futás,llm
+Running,it,Corsa,llm
+Running,ja,走る,llm
+Running,ko,달리기,llm
+Running,lt,Bėgimas,llm
+Running,nl,Rennen,llm
+Running,no,Løping,llm
+Running,pl,Bieganie,llm
+Running,pt,Corrida,llm
+Running,pt_PT,Corrida,llm
+Running,ru,Бег,llm
+Running,sk,Beh,llm
+Running,sr,Трчање,llm
+Running,sv,Löpning,llm
+Running,tr,Koşmak,llm
+Running,uk,Біг,llm
+Running,zh,跑步,llm
+Running,zh_CN,跑步,llm
+Scissors,ar,مقص,llm
+Scissors,bg,Ножици,llm
+Scissors,ca,Tisores,llm
+Scissors,cs,Nůžky,llm
+Scissors,cy,Siswrn,llm
+Scissors,da,Saks,llm
+Scissors,de,Schere,llm
+Scissors,es,Tijeras,llm
+Scissors,es_EC,Tijeras,llm
+Scissors,es_ES,Tijeras,llm
+Scissors,es_MX,Tijeras,llm
+Scissors,et,Käärid,llm
+Scissors,fa,قیچی,llm
+Scissors,fi,Sakset,llm
+Scissors,fr,Ciseaux,llm
+Scissors,he,מספריים,llm
+Scissors,hr,Škare,llm
+Scissors,hu,Olló,llm
+Scissors,it,Forbici,llm
+Scissors,ja,はさみ,llm
+Scissors,ko,가위,llm
+Scissors,lt,Žirklės,llm
+Scissors,nl,Schaar,llm
+Scissors,no,Saks,llm
+Scissors,pl,Nożyczki,llm
+Scissors,pt,Tesoura,llm
+Scissors,pt_PT,Tesoura,llm
+Scissors,ru,Ножницы,llm
+Scissors,sk,Nožnice,llm
+Scissors,sr,Маказе,llm
+Scissors,sv,Sax,llm
+Scissors,tr,Makas,llm
+Scissors,uk,Ножиці,llm
+Scissors,zh,剪刀,llm
+Scissors,zh_CN,剪刀,llm
+Turntable scratching,ar,سكرتش الأسطوانات,llm
+Turntable scratching,bg,Скрейчване на грамофон,llm
+Turntable scratching,ca,Scratch de plat,llm
+Turntable scratching,cs,Scratchování,llm
+Turntable scratching,cy,Crafu recordiau,llm
+Turntable scratching,da,Scratching,llm
+Turntable scratching,de,Scratchen,llm
+Turntable scratching,es,Scratch de tocadiscos,llm
+Turntable scratching,es_EC,Scratch de tocadiscos,llm
+Turntable scratching,es_ES,Scratch de tocadiscos,llm
+Turntable scratching,es_MX,Scratch de tornamesa,llm
+Turntable scratching,et,Plaadikriipimine,llm
+Turntable scratching,fa,اسکرچ گرامافون,llm
+Turntable scratching,fi,Scratchaus,llm
+Turntable scratching,fr,Scratch de platine,llm
+Turntable scratching,he,סקרצ'ינג,llm
+Turntable scratching,hr,Scratchanje,llm
+Turntable scratching,hu,Scratchelés,llm
+Turntable scratching,it,Scratch col giradischi,llm
+Turntable scratching,ja,スクラッチ,llm
+Turntable scratching,ko,턴테이블 스크래치,llm
+Turntable scratching,lt,Skrečinimas,llm
+Turntable scratching,nl,Scratchen,llm
+Turntable scratching,no,Scratching,llm
+Turntable scratching,pl,Scratchowanie,llm
+Turntable scratching,pt,Scratch de toca-discos,llm
+Turntable scratching,pt_PT,Scratch de gira-discos,llm
+Turntable scratching,ru,Скретчинг,llm
+Turntable scratching,sk,Scratchovanie,llm
+Turntable scratching,sr,Скречовање,llm
+Turntable scratching,sv,Scratchning,llm
+Turntable scratching,tr,Plak scratch,llm
+Turntable scratching,uk,Скретчинг,llm
+Turntable scratching,zh,打碟搓碟,llm
+Turntable scratching,zh_CN,打碟搓碟,llm
+Screaming,ar,صراخ,llm
+Screaming,bg,Пищене,llm
+Screaming,ca,Cridòria,llm
+Screaming,cs,Ječení,llm
+Screaming,cy,Sgrechian,llm
+Screaming,da,Skrigen,llm
+Screaming,de,Schreien,llm
+Screaming,es,Gritos,llm
+Screaming,es_EC,Gritos,llm
+Screaming,es_ES,Gritos,llm
+Screaming,es_MX,Gritos,llm
+Screaming,et,Karjumine,llm
+Screaming,fa,جیغ زدن,llm
+Screaming,fi,Kiljuminen,llm
+Screaming,fr,Cris perçants,llm
+Screaming,he,צרחות,llm
+Screaming,hr,Vrištanje,llm
+Screaming,hu,Sikoltozás,llm
+Screaming,it,Urla,llm
+Screaming,ja,悲鳴,llm
+Screaming,ko,비명,llm
+Screaming,lt,Spiegimas,llm
+Screaming,nl,Gegil,llm
+Screaming,no,Skriking,llm
+Screaming,pl,Wrzask,llm
+Screaming,pt,Grito agudo,llm
+Screaming,pt_PT,Grito agudo,llm
+Screaming,ru,Визг,llm
+Screaming,sk,Kričanie,llm
+Screaming,sr,Вриштање,llm
+Screaming,sv,Skrik,llm
+Screaming,tr,Çığlık,llm
+Screaming,uk,Вереск,llm
+Screaming,zh,尖叫,llm
+Screaming,zh_CN,尖叫,llm
+Shout,ar,صيحة,llm
+Shout,bg,Викане,llm
+Shout,ca,Crit,llm
+Shout,cs,Volání,llm
+Shout,cy,Gweiddi,llm
+Shout,da,Råb,llm
+Shout,de,Rufen,llm
+Shout,es,Grito,llm
+Shout,es_EC,Grito,llm
+Shout,es_ES,Grito,llm
+Shout,es_MX,Grito,llm
+Shout,et,Hüüdmine,llm
+Shout,fa,فریاد زدن,llm
+Shout,fi,Huutaminen,llm
+Shout,fr,Cri,llm
+Shout,he,קריאה,llm
+Shout,hr,Dovikivanje,llm
+Shout,hu,Kiabálás,llm
+Shout,it,Grido,llm
+Shout,ja,大声,llm
+Shout,ko,외침,llm
+Shout,lt,Šūksnis,llm
+Shout,nl,Roepen,llm
+Shout,no,Rop,llm
+Shout,pl,Wołanie,llm
+Shout,pt,Grito,llm
+Shout,pt_PT,Grito,llm
+Shout,ru,Выкрик,llm
+Shout,sk,Zvolanie,llm
+Shout,sr,Дозивање,llm
+Shout,sv,Rop,llm
+Shout,tr,Bağırma,llm
+Shout,uk,Вигук,llm
+Shout,zh,喊叫,llm
+Shout,zh_CN,喊叫,llm
+Sigh,ar,تنهيدة,llm
+Sigh,bg,Въздишка,llm
+Sigh,ca,Sospir,llm
+Sigh,cs,Povzdech,llm
+Sigh,cy,Ochenaid,llm
+Sigh,da,Suk,llm
+Sigh,de,Seufzer,llm
+Sigh,es,Suspiro,llm
+Sigh,es_EC,Suspiro,llm
+Sigh,es_ES,Suspiro,llm
+Sigh,es_MX,Suspiro,llm
+Sigh,et,Ohe,llm
+Sigh,fa,آه کشیدن,llm
+Sigh,fi,Huokaus,llm
+Sigh,fr,Soupir,llm
+Sigh,he,אנחה,llm
+Sigh,hr,Uzdah,llm
+Sigh,hu,Sóhaj,llm
+Sigh,it,Sospiro,llm
+Sigh,ja,ため息,llm
+Sigh,ko,한숨,llm
+Sigh,lt,Atsidusimas,llm
+Sigh,nl,Zucht,llm
+Sigh,no,Sukk,llm
+Sigh,pl,Westchnienie,llm
+Sigh,pt,Suspiro,llm
+Sigh,pt_PT,Suspiro,llm
+Sigh,ru,Вздох,llm
+Sigh,sk,Vzdych,llm
+Sigh,sr,Уздах,llm
+Sigh,sv,Suck,llm
+Sigh,tr,İç çekme,llm
+Sigh,uk,Зітхання,llm
+Sigh,zh,叹气,llm
+Sigh,zh_CN,叹气,llm
+Singing,ar,غناء,llm
+Singing,bg,Пеене,llm
+Singing,ca,Cant,llm
+Singing,cs,Zpěv,llm
+Singing,cy,Canu,llm
+Singing,da,Sang,llm
+Singing,de,Gesang,llm
+Singing,es,Canto,llm
+Singing,es_EC,Canto,llm
+Singing,es_ES,Canto,llm
+Singing,es_MX,Canto,llm
+Singing,et,Laulmine,llm
+Singing,fa,آواز خواندن,llm
+Singing,fi,Laulu,llm
+Singing,fr,Chant,llm
+Singing,he,שירה,llm
+Singing,hr,Pjevanje,llm
+Singing,hu,Éneklés,llm
+Singing,it,Canto,llm
+Singing,ja,歌声,llm
+Singing,ko,노래,llm
+Singing,lt,Dainavimas,llm
+Singing,nl,Zang,llm
+Singing,no,Sang,llm
+Singing,pl,Śpiew,llm
+Singing,pt,Canto,llm
+Singing,pt_PT,Canto,llm
+Singing,ru,Пение,llm
+Singing,sk,Spev,llm
+Singing,sr,Певање,llm
+Singing,sv,Sång,llm
+Singing,tr,Şarkı söyleme,llm
+Singing,uk,Спів,llm
+Singing,zh,歌声,llm
+Singing,zh_CN,歌声,llm
+Sink,ar,حوض,llm
+Sink,bg,Мивка,llm
+Sink,ca,Pica,llm
+Sink,cs,Dřez,llm
+Sink,cy,Sinc,llm
+Sink,da,Vask,llm
+Sink,de,Waschbecken,llm
+Sink,es,Lavabo,llm
+Sink,es_EC,Lavabo,llm
+Sink,es_ES,Lavabo,llm
+Sink,es_MX,Lavabo,llm
+Sink,et,Valamu,llm
+Sink,fa,سینک,llm
+Sink,fi,Pesuallas,llm
+Sink,fr,Évier,llm
+Sink,he,כיור,llm
+Sink,hr,Sudoper,llm
+Sink,hu,Mosdókagyló,llm
+Sink,it,Lavandino,llm
+Sink,ja,流し台,llm
+Sink,ko,싱크대,llm
+Sink,lt,Kriauklė,llm
+Sink,nl,Gootsteen,llm
+Sink,no,Vask,llm
+Sink,pl,Zlew,llm
+Sink,pt,Pia,llm
+Sink,pt_PT,Lava-loiça,llm
+Sink,ru,Раковина,llm
+Sink,sk,Umývadlo,llm
+Sink,sr,Судопера,llm
+Sink,sv,Handfat,llm
+Sink,tr,Lavabo,llm
+Sink,uk,Раковина,llm
+Sink,zh,水槽,llm
+Sink,zh_CN,水槽,llm
+Skateboard,ar,لوح تزلج,llm
+Skateboard,bg,Скейтборд,llm
+Skateboard,ca,Monopatí,llm
+Skateboard,cs,Skateboard,llm
+Skateboard,cy,Sglefrfwrdd,llm
+Skateboard,da,Skateboard,llm
+Skateboard,de,Skateboard,llm
+Skateboard,es,Monopatín,llm
+Skateboard,es_EC,Monopatín,llm
+Skateboard,es_ES,Monopatín,llm
+Skateboard,es_MX,Patineta,llm
+Skateboard,et,Rula,llm
+Skateboard,fa,اسکیت‌بورد,llm
+Skateboard,fi,Rullalauta,llm
+Skateboard,fr,Skateboard,llm
+Skateboard,he,סקייטבורד,llm
+Skateboard,hr,Skateboard,llm
+Skateboard,hu,Gördeszka,llm
+Skateboard,it,Skateboard,llm
+Skateboard,ja,スケートボード,llm
+Skateboard,ko,스케이트보드,llm
+Skateboard,lt,Riedlentė,llm
+Skateboard,nl,Skateboard,llm
+Skateboard,no,Skateboard,llm
+Skateboard,pl,Deskorolka,llm
+Skateboard,pt,Skate,llm
+Skateboard,pt_PT,Skate,llm
+Skateboard,ru,Скейтборд,llm
+Skateboard,sk,Skateboard,llm
+Skateboard,sr,Скејтборд,llm
+Skateboard,sv,Skateboard,llm
+Skateboard,tr,Kaykay,llm
+Skateboard,uk,Скейтборд,llm
+Skateboard,zh,滑板,llm
+Skateboard,zh_CN,滑板,llm
+Sliding door,ar,باب منزلق,llm
+Sliding door,bg,Плъзгаща се врата,llm
+Sliding door,ca,Porta corredissa,llm
+Sliding door,cs,Posuvné dveře,llm
+Sliding door,cy,Drws llithro,llm
+Sliding door,da,Skydedør,llm
+Sliding door,de,Schiebetür,llm
+Sliding door,es,Puerta corredera,llm
+Sliding door,es_EC,Puerta corrediza,llm
+Sliding door,es_ES,Puerta corredera,llm
+Sliding door,es_MX,Puerta corrediza,llm
+Sliding door,et,Liuguks,llm
+Sliding door,fa,درِ کشویی,llm
+Sliding door,fi,Liukuovi,llm
+Sliding door,fr,Porte coulissante,llm
+Sliding door,he,דלת הזזה,llm
+Sliding door,hr,Klizna vrata,llm
+Sliding door,hu,Tolóajtó,llm
+Sliding door,it,Porta scorrevole,llm
+Sliding door,ja,引き戸,llm
+Sliding door,ko,미닫이문,llm
+Sliding door,lt,Stumdomos durys,llm
+Sliding door,nl,Schuifdeur,llm
+Sliding door,no,Skyvedør,llm
+Sliding door,pl,Drzwi przesuwne,llm
+Sliding door,pt,Porta de correr,llm
+Sliding door,pt_PT,Porta de correr,llm
+Sliding door,ru,Раздвижная дверь,llm
+Sliding door,sk,Posuvné dvere,llm
+Sliding door,sr,Клизна врата,llm
+Sliding door,sv,Skjutdörr,llm
+Sliding door,tr,Sürgülü kapı,llm
+Sliding door,uk,Розсувні двері,llm
+Sliding door,zh,推拉门,llm
+Sliding door,zh_CN,推拉门,llm
+Snare drum,ar,طبل الإسنير,llm
+Snare drum,bg,Малък барабан,llm
+Snare drum,ca,Caixa,llm
+Snare drum,cs,Malý buben,llm
+Snare drum,cy,Drwm snêr,llm
+Snare drum,da,Lilletromme,llm
+Snare drum,de,Snare-Drum,llm
+Snare drum,es,Caja,llm
+Snare drum,es_EC,Tambor snare,llm
+Snare drum,es_ES,Caja,llm
+Snare drum,es_MX,Tarola,llm
+Snare drum,et,Väike trummi,llm
+Snare drum,fa,درام اسنیر,llm
+Snare drum,fi,Virveli,llm
+Snare drum,fr,Caisse claire,llm
+Snare drum,he,תוף סנייר,llm
+Snare drum,hr,Mali bubanj,llm
+Snare drum,hu,Pergődob,llm
+Snare drum,it,Rullante,llm
+Snare drum,ja,スネアドラム,llm
+Snare drum,ko,스네어 드럼,llm
+Snare drum,lt,Mažasis būgnas,llm
+Snare drum,nl,Snaredrum,llm
+Snare drum,no,Skarptromme,llm
+Snare drum,pl,Werbel,llm
+Snare drum,pt,Caixa,llm
+Snare drum,pt_PT,Caixa,llm
+Snare drum,ru,Малый барабан,llm
+Snare drum,sk,Malý bubon,llm
+Snare drum,sr,Мали добош,llm
+Snare drum,sv,Virveltrumma,llm
+Snare drum,tr,Trampet,llm
+Snare drum,uk,Малий барабан,llm
+Snare drum,zh,军鼓,llm
+Snare drum,zh_CN,军鼓,llm
+Sneeze,ar,عطس,llm
+Sneeze,bg,Кихане,llm
+Sneeze,ca,Esternut,llm
+Sneeze,cs,Kýchnutí,llm
+Sneeze,cy,Tisian,llm
+Sneeze,da,Nys,llm
+Sneeze,de,Niesen,llm
+Sneeze,es,Estornudo,llm
+Sneeze,es_EC,Estornudo,llm
+Sneeze,es_ES,Estornudo,llm
+Sneeze,es_MX,Estornudo,llm
+Sneeze,et,Aevastamine,llm
+Sneeze,fa,عطسه,llm
+Sneeze,fi,Aivastus,llm
+Sneeze,fr,Éternuement,llm
+Sneeze,he,התעטשות,llm
+Sneeze,hr,Kihanje,llm
+Sneeze,hu,Tüsszentés,llm
+Sneeze,it,Starnuto,llm
+Sneeze,ja,くしゃみ,llm
+Sneeze,ko,재채기,llm
+Sneeze,lt,Čiaudulys,llm
+Sneeze,nl,Niezen,llm
+Sneeze,no,Nys,llm
+Sneeze,pl,Kichnięcie,llm
+Sneeze,pt,Espirro,llm
+Sneeze,pt_PT,Espirro,llm
+Sneeze,ru,Чихание,llm
+Sneeze,sk,Kýchanie,llm
+Sneeze,sr,Кијање,llm
+Sneeze,sv,Nysning,llm
+Sneeze,tr,Hapşırık,llm
+Sneeze,uk,Чхання,llm
+Sneeze,zh,喷嚏,llm
+Sneeze,zh_CN,喷嚏,llm
+Speech,ar,كلام,llm
+Speech,bg,Реч,llm
+Speech,ca,Parla,llm
+Speech,cs,Řeč,llm
+Speech,cy,Lleferydd,llm
+Speech,da,Tale,llm
+Speech,de,Sprache,llm
+Speech,es,Habla,llm
+Speech,es_EC,Habla,llm
+Speech,es_ES,Habla,llm
+Speech,es_MX,Habla,llm
+Speech,et,Kõne,llm
+Speech,fa,گفتار,llm
+Speech,fi,Puhe,llm
+Speech,fr,Parole,llm
+Speech,he,דיבור,llm
+Speech,hr,Govor,llm
+Speech,hu,Beszéd,llm
+Speech,it,Parlato,llm
+Speech,ja,話し声,llm
+Speech,ko,말소리,llm
+Speech,lt,Kalba,llm
+Speech,nl,Spraak,llm
+Speech,no,Tale,llm
+Speech,pl,Mowa,llm
+Speech,pt,Fala,llm
+Speech,pt_PT,Fala,llm
+Speech,ru,Речь,llm
+Speech,sk,Reč,llm
+Speech,sr,Говор,llm
+Speech,sv,Tal,llm
+Speech,tr,Konuşma,llm
+Speech,uk,Мовлення,llm
+Speech,zh,说话声,llm
+Speech,zh_CN,说话声,llm
+Stream,ar,جدول مائي,llm
+Stream,bg,Поток,llm
+Stream,ca,Rierol,llm
+Stream,cs,Potok,llm
+Stream,cy,Nant,llm
+Stream,da,Å,llm
+Stream,de,Bach,llm
+Stream,es,Arroyo,llm
+Stream,es_EC,Riachuelo,llm
+Stream,es_ES,Arroyo,llm
+Stream,es_MX,Arroyo,llm
+Stream,et,Oja,llm
+Stream,fa,نهر,llm
+Stream,fi,Puro,llm
+Stream,fr,Ruisseau,llm
+Stream,he,נחל,llm
+Stream,hr,Potok,llm
+Stream,hu,Patak,llm
+Stream,it,Ruscello,llm
+Stream,ja,小川,llm
+Stream,ko,개울,llm
+Stream,lt,Upelis,llm
+Stream,nl,Beek,llm
+Stream,no,Bekk,llm
+Stream,pl,Strumień,llm
+Stream,pt,Riacho,llm
+Stream,pt_PT,Ribeiro,llm
+Stream,ru,Ручей,llm
+Stream,sk,Potok,llm
+Stream,sr,Поток,llm
+Stream,sv,Bäck,llm
+Stream,tr,Dere,llm
+Stream,uk,Струмок,llm
+Stream,zh,溪流,llm
+Stream,zh_CN,溪流,llm
+Subway,ar,مترو الأنفاق,llm
+Subway,bg,Метро,llm
+Subway,ca,Metro,llm
+Subway,cs,Metro,llm
+Subway,cy,Isffordd,llm
+Subway,da,Metro,llm
+Subway,de,U-Bahn,llm
+Subway,es,Metro,llm
+Subway,es_EC,Metro,llm
+Subway,es_ES,Metro,llm
+Subway,es_MX,Metro,llm
+Subway,et,Metroo,llm
+Subway,fa,مترو,llm
+Subway,fi,Metro,llm
+Subway,fr,Métro,llm
+Subway,he,רכבת תחתית,llm
+Subway,hr,Podzemna željeznica,llm
+Subway,hu,Metró,llm
+Subway,it,Metropolitana,llm
+Subway,ja,地下鉄,llm
+Subway,ko,지하철,llm
+Subway,lt,Metro,llm
+Subway,nl,Metro,llm
+Subway,no,T-bane,llm
+Subway,pl,Metro,llm
+Subway,pt,Metrô,llm
+Subway,pt_PT,Metro,llm
+Subway,ru,Метро,llm
+Subway,sk,Metro,llm
+Subway,sr,Метро,llm
+Subway,sv,Tunnelbana,llm
+Subway,tr,Metro,llm
+Subway,uk,Метро,llm
+Subway,zh,地铁,llm
+Subway,zh_CN,地铁,llm
+Tabla,ar,طبلة,llm
+Tabla,bg,Табла,llm
+Tabla,ca,Tabla,llm
+Tabla,cs,Tabla,llm
+Tabla,cy,Tabla,llm
+Tabla,da,Tabla,llm
+Tabla,de,Tabla,llm
+Tabla,es,Tabla,llm
+Tabla,es_EC,Tabla,llm
+Tabla,es_ES,Tabla,llm
+Tabla,es_MX,Tabla,llm
+Tabla,et,Tabla,llm
+Tabla,fa,تبلا,llm
+Tabla,fi,Tabla,llm
+Tabla,fr,Tabla,llm
+Tabla,he,טבלה,llm
+Tabla,hr,Tabla,llm
+Tabla,hu,Tabla,llm
+Tabla,it,Tabla,llm
+Tabla,ja,タブラ,llm
+Tabla,ko,타블라,llm
+Tabla,lt,Tabla,llm
+Tabla,nl,Tabla,llm
+Tabla,no,Tabla,llm
+Tabla,pl,Tabla,llm
+Tabla,pt,Tabla,llm
+Tabla,pt_PT,Tabla,llm
+Tabla,ru,Табла,llm
+Tabla,sk,Tabla,llm
+Tabla,sr,Табла,llm
+Tabla,sv,Tabla,llm
+Tabla,tr,Tabla,llm
+Tabla,uk,Табла,llm
+Tabla,zh,塔布拉鼓,llm
+Tabla,zh_CN,塔布拉鼓,llm
+Tambourine,ar,دف,llm
+Tambourine,bg,Тамбурина,llm
+Tambourine,ca,Pandereta,llm
+Tambourine,cs,Tamburína,llm
+Tambourine,cy,Tambwrîn,llm
+Tambourine,da,Tamburin,llm
+Tambourine,de,Tamburin,llm
+Tambourine,es,Pandereta,llm
+Tambourine,es_EC,Pandereta,llm
+Tambourine,es_ES,Pandereta,llm
+Tambourine,es_MX,Pandero,llm
+Tambourine,et,Tamburiin,llm
+Tambourine,fa,دایره زنگی,llm
+Tambourine,fi,Tamburiini,llm
+Tambourine,fr,Tambourin,llm
+Tambourine,he,תוף מרים,llm
+Tambourine,hr,Tamburin,llm
+Tambourine,hu,Tamburin,llm
+Tambourine,it,Tamburello,llm
+Tambourine,ja,タンバリン,llm
+Tambourine,ko,탬버린,llm
+Tambourine,lt,Tamburinas,llm
+Tambourine,nl,Tamboerijn,llm
+Tambourine,no,Tamburin,llm
+Tambourine,pl,Tamburyn,llm
+Tambourine,pt,Pandeiro,llm
+Tambourine,pt_PT,Pandeireta,llm
+Tambourine,ru,Бубен,llm
+Tambourine,sk,Tamburína,llm
+Tambourine,sr,Дајре,llm
+Tambourine,sv,Tamburin,llm
+Tambourine,tr,Tef,llm
+Tambourine,uk,Бубон,llm
+Tambourine,zh,铃鼓,llm
+Tambourine,zh_CN,铃鼓,llm
+Telephone,ar,هاتف,llm
+Telephone,bg,Телефон,llm
+Telephone,ca,Telèfon,llm
+Telephone,cs,Telefon,llm
+Telephone,cy,Ffôn,llm
+Telephone,da,Telefon,llm
+Telephone,de,Telefon,llm
+Telephone,es,Teléfono,llm
+Telephone,es_EC,Teléfono,llm
+Telephone,es_ES,Teléfono,llm
+Telephone,es_MX,Teléfono,llm
+Telephone,et,Telefon,llm
+Telephone,fa,تلفن,llm
+Telephone,fi,Puhelin,llm
+Telephone,fr,Téléphone,llm
+Telephone,he,טלפון,llm
+Telephone,hr,Telefon,llm
+Telephone,hu,Telefon,llm
+Telephone,it,Telefono,llm
+Telephone,ja,電話,llm
+Telephone,ko,전화기,llm
+Telephone,lt,Telefonas,llm
+Telephone,nl,Telefoon,llm
+Telephone,no,Telefon,llm
+Telephone,pl,Telefon,llm
+Telephone,pt,Telefone,llm
+Telephone,pt_PT,Telefone,llm
+Telephone,ru,Телефон,llm
+Telephone,sk,Telefón,llm
+Telephone,sr,Телефон,llm
+Telephone,sv,Telefon,llm
+Telephone,tr,Telefon,llm
+Telephone,uk,Телефон,llm
+Telephone,zh,电话,llm
+Telephone,zh_CN,电话,llm
+Toilet flush,ar,سيفون المرحاض,llm
+Toilet flush,bg,Пускане на водата в тоалетна,llm
+Toilet flush,ca,Cisterna del vàter,llm
+Toilet flush,cs,Splachování toalety,llm
+Toilet flush,cy,Fflysio toiled,llm
+Toilet flush,da,Toiletskyl,llm
+Toilet flush,de,Toilettenspülung,llm
+Toilet flush,es,Descarga del inodoro,llm
+Toilet flush,es_EC,Descarga del inodoro,llm
+Toilet flush,es_ES,Cisterna del váter,llm
+Toilet flush,es_MX,Descarga del inodoro,llm
+Toilet flush,et,Wc loputus,llm
+Toilet flush,fa,سیفون توالت,llm
+Toilet flush,fi,Vessan huuhtelu,llm
+Toilet flush,fr,Chasse d'eau,llm
+Toilet flush,he,הורדת מים בשירותים,llm
+Toilet flush,hr,Ispiranje WC-a,llm
+Toilet flush,hu,WC-öblítés,llm
+Toilet flush,it,Sciacquone,llm
+Toilet flush,ja,トイレの水洗,llm
+Toilet flush,ko,변기 물 내리는 소리,llm
+Toilet flush,lt,Unitazo nuleidimas,llm
+Toilet flush,nl,Toiletspoeling,llm
+Toilet flush,no,Toalettspyling,llm
+Toilet flush,pl,Spłukiwanie toalety,llm
+Toilet flush,pt,Descarga de vaso sanitário,llm
+Toilet flush,pt_PT,Autoclismo,llm
+Toilet flush,ru,Слив унитаза,llm
+Toilet flush,sk,Splachovanie toalety,llm
+Toilet flush,sr,Испирање тоалета,llm
+Toilet flush,sv,Toalettspolning,llm
+Toilet flush,tr,Tuvalet sifonu,llm
+Toilet flush,uk,Зливання унітазу,llm
+Toilet flush,zh,马桶冲水,llm
+Toilet flush,zh_CN,马桶冲水,llm
+Traffic,ar,حركة المرور,llm
+Traffic,bg,Трафик,llm
+Traffic,ca,Trànsit,llm
+Traffic,cs,Doprava,llm
+Traffic,cy,Traffig,llm
+Traffic,da,Trafik,llm
+Traffic,de,Straßenverkehr,llm
+Traffic,es,Tráfico,llm
+Traffic,es_EC,Tráfico,llm
+Traffic,es_ES,Tráfico,llm
+Traffic,es_MX,Tráfico,llm
+Traffic,et,Liiklus,llm
+Traffic,fa,ترافیک,llm
+Traffic,fi,Liikenne,llm
+Traffic,fr,Circulation,llm
+Traffic,he,תנועה,llm
+Traffic,hr,Promet,llm
+Traffic,hu,Közlekedés,llm
+Traffic,it,Traffico,llm
+Traffic,ja,交通,llm
+Traffic,ko,교통,llm
+Traffic,lt,Eismas,llm
+Traffic,nl,Verkeer,llm
+Traffic,no,Trafikk,llm
+Traffic,pl,Ruch uliczny,llm
+Traffic,pt,Trânsito,llm
+Traffic,pt_PT,Trânsito,llm
+Traffic,ru,Дорожное движение,llm
+Traffic,sk,Doprava,llm
+Traffic,sr,Саобраћај,llm
+Traffic,sv,Trafik,llm
+Traffic,tr,Trafik,llm
+Traffic,uk,Дорожній рух,llm
+Traffic,zh,交通,llm
+Traffic,zh_CN,交通,llm
+Truck,ar,شاحنة,llm
+Truck,bg,Камион,llm
+Truck,ca,Camió,llm
+Truck,cs,Nákladní auto,llm
+Truck,cy,Lorri,llm
+Truck,da,Lastbil,llm
+Truck,de,Lastwagen,llm
+Truck,es,Camión,llm
+Truck,es_EC,Camión,llm
+Truck,es_ES,Camión,llm
+Truck,es_MX,Camión,llm
+Truck,et,Veoauto,llm
+Truck,fa,کامیون,llm
+Truck,fi,Kuorma-auto,llm
+Truck,fr,Camion,llm
+Truck,he,משאית,llm
+Truck,hr,Kamion,llm
+Truck,hu,Teherautó,llm
+Truck,it,Camion,llm
+Truck,ja,トラック,llm
+Truck,ko,트럭,llm
+Truck,lt,Sunkvežimis,llm
+Truck,nl,Vrachtwagen,llm
+Truck,no,Lastebil,llm
+Truck,pl,Ciężarówka,llm
+Truck,pt,Caminhão,llm
+Truck,pt_PT,Camião,llm
+Truck,ru,Грузовик,llm
+Truck,sk,Nákladné auto,llm
+Truck,sr,Камион,llm
+Truck,sv,Lastbil,llm
+Truck,tr,Kamyon,llm
+Truck,uk,Вантажівка,llm
+Truck,zh,卡车,llm
+Truck,zh_CN,卡车,llm
+Trumpet,ar,بوق,llm
+Trumpet,bg,Тромпет,llm
+Trumpet,ca,Trompeta,llm
+Trumpet,cs,Trubka,llm
+Trumpet,cy,Trwmped,llm
+Trumpet,da,Trompet,llm
+Trumpet,de,Trompete,llm
+Trumpet,es,Trompeta,llm
+Trumpet,es_EC,Trompeta,llm
+Trumpet,es_ES,Trompeta,llm
+Trumpet,es_MX,Trompeta,llm
+Trumpet,et,Trompet,llm
+Trumpet,fa,ترومپت,llm
+Trumpet,fi,Trumpetti,llm
+Trumpet,fr,Trompette,llm
+Trumpet,he,חצוצרה,llm
+Trumpet,hr,Truba,llm
+Trumpet,hu,Trombita,llm
+Trumpet,it,Tromba,llm
+Trumpet,ja,トランペット,llm
+Trumpet,ko,트럼펫,llm
+Trumpet,lt,Trimitas,llm
+Trumpet,nl,Trompet,llm
+Trumpet,no,Trompet,llm
+Trumpet,pl,Trąbka,llm
+Trumpet,pt,Trompete,llm
+Trumpet,pt_PT,Trompete,llm
+Trumpet,ru,Труба,llm
+Trumpet,sk,Trúbka,llm
+Trumpet,sr,Тромпета,llm
+Trumpet,sv,Trumpet,llm
+Trumpet,tr,Trompet,llm
+Trumpet,uk,Труба,llm
+Trumpet,zh,小号,llm
+Trumpet,zh_CN,小号,llm
+Typewriter sound,ar,صوت آلة كاتبة,llm
+Typewriter sound,bg,Звук на пишеща машина,llm
+Typewriter sound,ca,So de màquina d'escriure,llm
+Typewriter sound,cs,Zvuk psacího stroje,llm
+Typewriter sound,cy,Sain teipiadur,llm
+Typewriter sound,da,Lyd af skrivemaskine,llm
+Typewriter sound,de,Schreibmaschinengeräusch,llm
+Typewriter sound,es,Sonido de máquina de escribir,llm
+Typewriter sound,es_EC,Sonido de máquina de escribir,llm
+Typewriter sound,es_ES,Sonido de máquina de escribir,llm
+Typewriter sound,es_MX,Sonido de máquina de escribir,llm
+Typewriter sound,et,Kirjutusmasina heli,llm
+Typewriter sound,fa,صدای ماشین تحریر,llm
+Typewriter sound,fi,Kirjoituskoneen ääni,llm
+Typewriter sound,fr,Bruit de machine à écrire,llm
+Typewriter sound,he,קול מכונת כתיבה,llm
+Typewriter sound,hr,Zvuk pisaćeg stroja,llm
+Typewriter sound,hu,Írógép hangja,llm
+Typewriter sound,it,Suono di macchina da scrivere,llm
+Typewriter sound,ja,タイプライターの音,llm
+Typewriter sound,ko,타자기 소리,llm
+Typewriter sound,lt,Rašomosios mašinėlės garsas,llm
+Typewriter sound,nl,Geluid van een typemachine,llm
+Typewriter sound,no,Lyd av skrivemaskin,llm
+Typewriter sound,pl,Dźwięk maszyny do pisania,llm
+Typewriter sound,pt,Som de máquina de escrever,llm
+Typewriter sound,pt_PT,Som de máquina de escrever,llm
+Typewriter sound,ru,Звук печатной машинки,llm
+Typewriter sound,sk,Zvuk písacieho stroja,llm
+Typewriter sound,sr,Звук писаће машине,llm
+Typewriter sound,sv,Ljud av skrivmaskin,llm
+Typewriter sound,tr,Daktilo sesi,llm
+Typewriter sound,uk,Звук друкарської машинки,llm
+Typewriter sound,zh,打字机声,llm
+Typewriter sound,zh_CN,打字机声,llm
+Footsteps,ar,خطوات,llm
+Footsteps,bg,Стъпки,llm
+Footsteps,ca,Passos,llm
+Footsteps,cs,Kroky,llm
+Footsteps,cy,Camau,llm
+Footsteps,da,Fodtrin,llm
+Footsteps,de,Schritte,llm
+Footsteps,es,Pasos,llm
+Footsteps,es_EC,Pasos,llm
+Footsteps,es_ES,Pasos,llm
+Footsteps,es_MX,Pasos,llm
+Footsteps,et,Sammud,llm
+Footsteps,fa,صدای قدم,llm
+Footsteps,fi,Askeleet,llm
+Footsteps,fr,Pas,llm
+Footsteps,he,צעדים,llm
+Footsteps,hr,Koraci,llm
+Footsteps,hu,Léptek,llm
+Footsteps,it,Passi,llm
+Footsteps,ja,足音,llm
+Footsteps,ko,발소리,llm
+Footsteps,lt,Žingsniai,llm
+Footsteps,nl,Voetstappen,llm
+Footsteps,no,Fottrinn,llm
+Footsteps,pl,Kroki,llm
+Footsteps,pt,Passos,llm
+Footsteps,pt_PT,Passos,llm
+Footsteps,ru,Шаги,llm
+Footsteps,sk,Kroky,llm
+Footsteps,sr,Кораци,llm
+Footsteps,sv,Fotsteg,llm
+Footsteps,tr,Ayak sesi,llm
+Footsteps,uk,Кроки,llm
+Footsteps,zh,脚步声,llm
+Footsteps,zh_CN,脚步声,llm
+Faucet,ar,صنبور,llm
+Faucet,bg,Чешма,llm
+Faucet,ca,Aixeta,llm
+Faucet,cs,Vodovodní kohoutek,llm
+Faucet,cy,Tap,llm
+Faucet,da,Vandhane,llm
+Faucet,de,Wasserhahn,llm
+Faucet,es,Grifo,llm
+Faucet,es_EC,Grifo,llm
+Faucet,es_ES,Grifo,llm
+Faucet,es_MX,Llave de agua,llm
+Faucet,et,Segisti,llm
+Faucet,fa,شیر آب,llm
+Faucet,fi,Hana,llm
+Faucet,fr,Robinet,llm
+Faucet,he,ברז,llm
+Faucet,hr,Slavina,llm
+Faucet,hu,Csap,llm
+Faucet,it,Rubinetto,llm
+Faucet,ja,蛇口,llm
+Faucet,ko,수도꼭지,llm
+Faucet,lt,Čiaupas,llm
+Faucet,nl,Kraan,llm
+Faucet,no,Vannkran,llm
+Faucet,pl,Kran,llm
+Faucet,pt,Torneira,llm
+Faucet,pt_PT,Torneira,llm
+Faucet,ru,Водопроводный кран,llm
+Faucet,sk,Vodovodný kohútik,llm
+Faucet,sr,Славина,llm
+Faucet,sv,Kran,llm
+Faucet,tr,Musluk,llm
+Faucet,uk,Водопровідний кран,llm
+Faucet,zh,水龙头,llm
+Faucet,zh_CN,水龙头,llm
+Whispering,ar,همس,llm
+Whispering,bg,Шепот,llm
+Whispering,ca,Xiuxiueig,llm
+Whispering,cs,Šeptání,llm
+Whispering,cy,Sibrwd,llm
+Whispering,da,Hvisken,llm
+Whispering,de,Flüstern,llm
+Whispering,es,Susurro,llm
+Whispering,es_EC,Susurro,llm
+Whispering,es_ES,Susurro,llm
+Whispering,es_MX,Susurro,llm
+Whispering,et,Sosistamine,llm
+Whispering,fa,زمزمه,llm
+Whispering,fi,Kuiskaus,llm
+Whispering,fr,Chuchotement,llm
+Whispering,he,לחישה,llm
+Whispering,hr,Šaptanje,llm
+Whispering,hu,Suttogás,llm
+Whispering,it,Sussurro,llm
+Whispering,ja,ささやき声,llm
+Whispering,ko,속삭임,llm
+Whispering,lt,Šnabždėjimas,llm
+Whispering,nl,Gefluister,llm
+Whispering,no,Hvisking,llm
+Whispering,pl,Szept,llm
+Whispering,pt,Sussurro,llm
+Whispering,pt_PT,Sussurro,llm
+Whispering,ru,Шёпот,llm
+Whispering,sk,Šepot,llm
+Whispering,sr,Шапат,llm
+Whispering,sv,Viskning,llm
+Whispering,tr,Fısıltı,llm
+Whispering,uk,Шепіт,llm
+Whispering,zh,耳语,llm
+Whispering,zh_CN,耳语,llm
+Wind chime,ar,جرس الرياح,llm
+Wind chime,bg,Вятърен звънец,llm
+Wind chime,ca,Mòbil de vent,llm
+Wind chime,cs,Zvonkohra do větru,llm
+Wind chime,cy,Clychau gwynt,llm
+Wind chime,da,Vindklokkespil,llm
+Wind chime,de,Windspiel,llm
+Wind chime,es,Campanillas de viento,llm
+Wind chime,es_EC,Campanillas de viento,llm
+Wind chime,es_ES,Campanillas de viento,llm
+Wind chime,es_MX,Campanas de viento,llm
+Wind chime,et,Tuulekell,llm
+Wind chime,fa,زنگ باد,llm
+Wind chime,fi,Tuulikello,llm
+Wind chime,fr,Carillon à vent,llm
+Wind chime,he,פעמוני רוח,llm
+Wind chime,hr,Zvončići na vjetru,llm
+Wind chime,hu,Szélcsengő,llm
+Wind chime,it,Campanelli a vento,llm
+Wind chime,ja,ウィンドチャイム,llm
+Wind chime,ko,윈드차임,llm
+Wind chime,lt,Vėjo varpelis,llm
+Wind chime,nl,Windgong,llm
+Wind chime,no,Vindspill,llm
+Wind chime,pl,Dzwonki wietrzne,llm
+Wind chime,pt,Sino de vento,llm
+Wind chime,pt_PT,Sinos de vento,llm
+Wind chime,ru,Музыка ветра,llm
+Wind chime,sk,Zvonkohra do vetra,llm
+Wind chime,sr,Звончићи на ветру,llm
+Wind chime,sv,Vindspel,llm
+Wind chime,tr,Rüzgar çanı,llm
+Wind chime,uk,Дзвіночки вітру,llm
+Wind chime,zh,风铃,llm
+Wind chime,zh_CN,风铃,llm
+Writing,ar,كتابة,llm
+Writing,bg,Писане,llm
+Writing,ca,Escriptura,llm
+Writing,cs,Psaní,llm
+Writing,cy,Ysgrifennu,llm
+Writing,da,Skrivning,llm
+Writing,de,Schreiben,llm
+Writing,es,Escritura,llm
+Writing,es_EC,Escritura,llm
+Writing,es_ES,Escritura,llm
+Writing,es_MX,Escritura,llm
+Writing,et,Kirjutamine,llm
+Writing,fa,نوشتن,llm
+Writing,fi,Kirjoittaminen,llm
+Writing,fr,Écriture,llm
+Writing,he,כתיבה,llm
+Writing,hr,Pisanje,llm
+Writing,hu,Írás,llm
+Writing,it,Scrittura,llm
+Writing,ja,筆記,llm
+Writing,ko,필기,llm
+Writing,lt,Rašymas,llm
+Writing,nl,Schrijven,llm
+Writing,no,Skriving,llm
+Writing,pl,Pisanie,llm
+Writing,pt,Escrita,llm
+Writing,pt_PT,Escrita,llm
+Writing,ru,Письмо,llm
+Writing,sk,Písanie,llm
+Writing,sr,Писање,llm
+Writing,sv,Skrivande,llm
+Writing,tr,Yazı yazma,llm
+Writing,uk,Письмо,llm
+Writing,zh,书写,llm
+Writing,zh_CN,书写,llm
+Yell,ar,زعيق,llm
+Yell,bg,Крясък,llm
+Yell,ca,Bram,llm
+Yell,cs,Křik,llm
+Yell,cy,Bloeddio,llm
+Yell,da,Højt råb,llm
+Yell,de,Schrei,llm
+Yell,es,Berrido,llm
+Yell,es_EC,Berrido,llm
+Yell,es_ES,Alarido,llm
+Yell,es_MX,Alarido,llm
+Yell,et,Karjatus,llm
+Yell,fa,فریاد,llm
+Yell,fi,Huuto,llm
+Yell,fr,Hurlement,llm
+Yell,he,צעקה,llm
+Yell,hr,Vika,llm
+Yell,hu,Ordítás,llm
+Yell,it,Urlo,llm
+Yell,ja,叫び声,llm
+Yell,ko,고함,llm
+Yell,lt,Rėkimas,llm
+Yell,nl,Gil,llm
+Yell,no,Skrik,llm
+Yell,pl,Krzyk,llm
+Yell,pt,Berro,llm
+Yell,pt_PT,Berro,llm
+Yell,ru,Крик,llm
+Yell,sk,Krik,llm
+Yell,sr,Вика,llm
+Yell,sv,Vrål,llm
+Yell,tr,Bağırma,llm
+Yell,uk,Крик,llm
+Yell,zh,叫喊,llm
+Yell,zh_CN,叫喊,llm
+Zipper,ar,سحّاب,llm
+Zipper,bg,Цип,llm
+Zipper,ca,Cremallera,llm
+Zipper,cs,Zip,llm
+Zipper,cy,Sip,llm
+Zipper,da,Lynlås,llm
+Zipper,de,Reißverschluss,llm
+Zipper,es,Cierre,llm
+Zipper,es_EC,Cierre,llm
+Zipper,es_ES,Cremallera,llm
+Zipper,es_MX,Cierre,llm
+Zipper,et,Tõmblukk,llm
+Zipper,fa,زیپ,llm
+Zipper,fi,Vetoketju,llm
+Zipper,fr,Fermeture éclair,llm
+Zipper,he,רוכסן,llm
+Zipper,hr,Patentni zatvarač,llm
+Zipper,hu,Cipzár,llm
+Zipper,it,Cerniera,llm
+Zipper,ja,ファスナー,llm
+Zipper,ko,지퍼,llm
+Zipper,lt,Užtrauktukas,llm
+Zipper,nl,Rits,llm
+Zipper,no,Glidelås,llm
+Zipper,pl,Zamek błyskawiczny,llm
+Zipper,pt,Zíper,llm
+Zipper,pt_PT,Fecho de correr,llm
+Zipper,ru,Молния,llm
+Zipper,sk,Zips,llm
+Zipper,sr,Рајфешлус,llm
+Zipper,sv,Blixtlås,llm
+Zipper,tr,Fermuar,llm
+Zipper,uk,Блискавка,llm
+Zipper,zh,拉链,llm
+Zipper,zh_CN,拉链,llm
+Bowed string instrument,ar,آلة وترية قوسية,llm
+Bowed string instrument,bg,Струнен лъков инструмент,llm
+Bowed string instrument,ca,Instrument de corda fregada,llm
+Bowed string instrument,cs,Smyčcový nástroj,llm
+Bowed string instrument,cy,Offeryn llinynnol bwa,llm
+Bowed string instrument,da,Strygeinstrument,llm
+Bowed string instrument,de,Streichinstrument,llm
+Bowed string instrument,es,Instrumento de cuerda frotada,llm
+Bowed string instrument,es_EC,Instrumento de cuerda frotada,llm
+Bowed string instrument,es_ES,Instrumento de cuerda frotada,llm
+Bowed string instrument,es_MX,Instrumento de cuerda frotada,llm
+Bowed string instrument,et,Poogenstrument,llm
+Bowed string instrument,fa,ساز زهی آرشه‌ای,llm
+Bowed string instrument,fi,Jousisoitin,llm
+Bowed string instrument,fr,Instrument à cordes frottées,llm
+Bowed string instrument,he,כלי קשת,llm
+Bowed string instrument,hr,Gudački instrument,llm
+Bowed string instrument,hu,Vonós hangszer,llm
+Bowed string instrument,it,Strumento ad arco,llm
+Bowed string instrument,ja,弓弦楽器,llm
+Bowed string instrument,ko,찰현악기,llm
+Bowed string instrument,lt,Lankinis styginis instrumentas,llm
+Bowed string instrument,nl,Strijkinstrument,llm
+Bowed string instrument,no,Strykeinstrument,llm
+Bowed string instrument,pl,Instrument smyczkowy,llm
+Bowed string instrument,pt,Instrumento de cordas friccionadas,llm
+Bowed string instrument,pt_PT,Instrumento de cordas friccionadas,llm
+Bowed string instrument,ru,Смычковый инструмент,llm
+Bowed string instrument,sk,Sláčikový nástroj,llm
+Bowed string instrument,sr,Гудачки инструмент,llm
+Bowed string instrument,sv,Stråkinstrument,llm
+Bowed string instrument,tr,Yaylı çalgı,llm
+Bowed string instrument,uk,Смичковий інструмент,llm
+Bowed string instrument,zh,弓弦乐器,llm
+Bowed string instrument,zh_CN,弓弦乐器,llm
+Brass instrument,ar,آلة نحاسية,llm
+Brass instrument,bg,Меден духов инструмент,llm
+Brass instrument,ca,Instrument de metall,llm
+Brass instrument,cs,Žesťový nástroj,llm
+Brass instrument,cy,Offeryn pres,llm
+Brass instrument,da,Messingblæseinstrument,llm
+Brass instrument,de,Blechblasinstrument,llm
+Brass instrument,es,Instrumento de metal,llm
+Brass instrument,es_EC,Instrumento de metal,llm
+Brass instrument,es_ES,Instrumento de metal,llm
+Brass instrument,es_MX,Instrumento de metal,llm
+Brass instrument,et,Vaskpuhkpill,llm
+Brass instrument,fa,ساز بادی برنجی,llm
+Brass instrument,fi,Vaskisoitin,llm
+Brass instrument,fr,Instrument de cuivre,llm
+Brass instrument,he,כלי נשיפה מפליז,llm
+Brass instrument,hr,Limeni instrument,llm
+Brass instrument,hu,Rézfúvós hangszer,llm
+Brass instrument,it,Strumento in ottone,llm
+Brass instrument,ja,金管楽器,llm
+Brass instrument,ko,금관악기,llm
+Brass instrument,lt,Varinis pučiamasis instrumentas,llm
+Brass instrument,nl,Koperen blaasinstrument,llm
+Brass instrument,no,Messinginstrument,llm
+Brass instrument,pl,Instrument dęty blaszany,llm
+Brass instrument,pt,Instrumento de metal,llm
+Brass instrument,pt_PT,Instrumento de metal,llm
+Brass instrument,ru,Медный духовой инструмент,llm
+Brass instrument,sk,Plechový dychový nástroj,llm
+Brass instrument,sr,Лимени дувачки инструмент,llm
+Brass instrument,sv,Bleckblåsinstrument,llm
+Brass instrument,tr,Pirinç nefesli çalgı,llm
+Brass instrument,uk,Мідний духовий інструмент,llm
+Brass instrument,zh,铜管乐器,llm
+Brass instrument,zh_CN,铜管乐器,llm
+Drip,ar,تنقيط,llm
+Drip,bg,Капене,llm
+Drip,ca,Goteig,llm
+Drip,cs,Kapání,llm
+Drip,cy,Diferu,llm
+Drip,da,Dryp,llm
+Drip,de,Tropfen,llm
+Drip,es,Goteo,llm
+Drip,es_EC,Goteo,llm
+Drip,es_ES,Goteo,llm
+Drip,es_MX,Goteo,llm
+Drip,et,Tilkumine,llm
+Drip,fa,چکه,llm
+Drip,fi,Tippuminen,llm
+Drip,fr,Goutte à goutte,llm
+Drip,he,טפטוף,llm
+Drip,hr,Kapanje,llm
+Drip,hu,Csöpögés,llm
+Drip,it,Gocciolio,llm
+Drip,ja,水滴,llm
+Drip,ko,물방울,llm
+Drip,lt,Lašėjimas,llm
+Drip,nl,Druppelen,llm
+Drip,no,Drypp,llm
+Drip,pl,Kapanie,llm
+Drip,pt,Gotejamento,llm
+Drip,pt_PT,Gotejamento,llm
+Drip,ru,Капанье,llm
+Drip,sk,Kvapkanie,llm
+Drip,sr,Капање,llm
+Drip,sv,Droppande,llm
+Drip,tr,Damlama,llm
+Drip,uk,Крапання,llm
+Drip,zh,滴水,llm
+Drip,zh_CN,滴水,llm
+Knock,ar,طرق,llm
+Knock,bg,Почукване,llm
+Knock,ca,Truc,llm
+Knock,cs,Zaklepání,llm
+Knock,cy,Cnoc,llm
+Knock,da,Banken,llm
+Knock,de,Klopfen,llm
+Knock,es,Golpe en la puerta,llm
+Knock,es_EC,Golpe en la puerta,llm
+Knock,es_ES,Golpe en la puerta,llm
+Knock,es_MX,Golpe en la puerta,llm
+Knock,et,Koputus,llm
+Knock,fa,تقه,llm
+Knock,fi,Koputus,llm
+Knock,fr,Toc,llm
+Knock,he,נקישה,llm
+Knock,hr,Kucanje,llm
+Knock,hu,Kopogás,llm
+Knock,it,Bussare,llm
+Knock,ja,ノック,llm
+Knock,ko,노크,llm
+Knock,lt,Beldimas,llm
+Knock,nl,Klop,llm
+Knock,no,Banking,llm
+Knock,pl,Pukanie,llm
+Knock,pt,Batida,llm
+Knock,pt_PT,Batida,llm
+Knock,ru,Стук,llm
+Knock,sk,Klopanie,llm
+Knock,sr,Куцање,llm
+Knock,sv,Knackning,llm
+Knock,tr,Vuruş,llm
+Knock,uk,Стукіт,llm
+Knock,zh,敲击,llm
+Knock,zh_CN,敲击,llm
+Percussion,ar,آلات إيقاعية,llm
+Percussion,bg,Ударни инструменти,llm
+Percussion,ca,Percussió,llm
+Percussion,cs,Bicí nástroje,llm
+Percussion,cy,Offerynnau taro,llm
+Percussion,da,Slagtøj,llm
+Percussion,de,Perkussion,llm
+Percussion,es,Percusión,llm
+Percussion,es_EC,Percusión,llm
+Percussion,es_ES,Percusión,llm
+Percussion,es_MX,Percusión,llm
+Percussion,et,Löökpillid,llm
+Percussion,fa,سازهای کوبه‌ای,llm
+Percussion,fi,Lyömäsoittimet,llm
+Percussion,fr,Percussions,llm
+Percussion,he,כלי הקשה,llm
+Percussion,hr,Udaraljke,llm
+Percussion,hu,Ütőhangszerek,llm
+Percussion,it,Percussioni,llm
+Percussion,ja,打楽器,llm
+Percussion,ko,타악기,llm
+Percussion,lt,Mušamieji instrumentai,llm
+Percussion,nl,Slagwerk,llm
+Percussion,no,Slagverk,llm
+Percussion,pl,Instrumenty perkusyjne,llm
+Percussion,pt,Percussão,llm
+Percussion,pt_PT,Percussão,llm
+Percussion,ru,Ударные инструменты,llm
+Percussion,sk,Bicie nástroje,llm
+Percussion,sr,Удараљке,llm
+Percussion,sv,Slagverk,llm
+Percussion,tr,Vurmalı çalgılar,llm
+Percussion,uk,Ударні інструменти,llm
+Percussion,zh,打击乐器,llm
+Percussion,zh_CN,打击乐器,llm
+Plucked string instrument,ar,آلة وترية منقورة,llm
+Plucked string instrument,bg,Струнен инструмент с прибиране,llm
+Plucked string instrument,ca,Instrument de corda pinçada,llm
+Plucked string instrument,cs,Drnkací strunný nástroj,llm
+Plucked string instrument,cy,Offeryn tannau a blycir,llm
+Plucked string instrument,da,Strengeinstrument med plukning,llm
+Plucked string instrument,de,Zupfinstrument,llm
+Plucked string instrument,es,Instrumento de cuerda pulsada,llm
+Plucked string instrument,es_EC,Instrumento de cuerda pulsada,llm
+Plucked string instrument,es_ES,Instrumento de cuerda pulsada,llm
+Plucked string instrument,es_MX,Instrumento de cuerda pulsada,llm
+Plucked string instrument,et,Näppivad keelpillid,llm
+Plucked string instrument,fa,ساز زهی زخمه‌ای,llm
+Plucked string instrument,fi,Näppäilysoitin,llm
+Plucked string instrument,fr,Instrument à cordes pincées,llm
+Plucked string instrument,he,כלי מיתר פריטה,llm
+Plucked string instrument,hr,Trzalački instrument,llm
+Plucked string instrument,hu,Pengetős hangszer,llm
+Plucked string instrument,it,Strumento a corde pizzicate,llm
+Plucked string instrument,ja,撥弦楽器,llm
+Plucked string instrument,ko,발현악기,llm
+Plucked string instrument,lt,Styginis skudurinis instrumentas,llm
+Plucked string instrument,nl,Tokkelinstrument,llm
+Plucked string instrument,no,Strengeinstrument som plukkes,llm
+Plucked string instrument,pl,Instrument szarpany,llm
+Plucked string instrument,pt,Instrumento de cordas dedilhadas,llm
+Plucked string instrument,pt_PT,Instrumento de cordas dedilhadas,llm
+Plucked string instrument,ru,Щипковый струнный инструмент,llm
+Plucked string instrument,sk,Drnkací strunový nástroj,llm
+Plucked string instrument,sr,Жичани инструмент који се трза,llm
+Plucked string instrument,sv,Knäppt stränginstrument,llm
+Plucked string instrument,tr,Telli çalgı,llm
+Plucked string instrument,uk,Щипковий струнний інструмент,llm
+Plucked string instrument,zh,弹拨乐器,llm
+Plucked string instrument,zh_CN,弹拨乐器,llm
+Shatter,ar,تحطم,llm
+Shatter,bg,Разбиване,llm
+Shatter,ca,Trencament,llm
+Shatter,cs,Roztříštění,llm
+Shatter,cy,Chwalu,llm
+Shatter,da,Smadring,llm
+Shatter,de,Zersplittern,llm
+Shatter,es,Rotura,llm
+Shatter,es_EC,Rotura,llm
+Shatter,es_ES,Rotura,llm
+Shatter,es_MX,Rotura,llm
+Shatter,et,Purunemine,llm
+Shatter,fa,خرد شدن,llm
+Shatter,fi,Särkyminen,llm
+Shatter,fr,Éclatement,llm
+Shatter,he,ניפוץ,llm
+Shatter,hr,Razbijanje,llm
+Shatter,hu,Összetörés,llm
+Shatter,it,Frantumazione,llm
+Shatter,ja,砕ける音,llm
+Shatter,ko,깨지는 소리,llm
+Shatter,lt,Dužimas,llm
+Shatter,nl,Versplintering,llm
+Shatter,no,Knusing,llm
+Shatter,pl,Rozbicie,llm
+Shatter,pt,Estilhaço,llm
+Shatter,pt_PT,Estilhaço,llm
+Shatter,ru,Разбивание,llm
+Shatter,sk,Roztriešťenie,llm
+Shatter,sr,Разбијање,llm
+Shatter,sv,Krossande,llm
+Shatter,tr,Parçalanma,llm
+Shatter,uk,Розбивання,llm
+Shatter,zh,碎裂,llm
+Shatter,zh_CN,碎裂,llm
+Waves,ar,أمواج,llm
+Waves,bg,Вълни,llm
+Waves,ca,Onades,llm
+Waves,cs,Vlny,llm
+Waves,cy,Tonnau,llm
+Waves,da,Bølger,llm
+Waves,de,Wellen,llm
+Waves,es,Olas,llm
+Waves,es_EC,Olas,llm
+Waves,es_ES,Olas,llm
+Waves,es_MX,Olas,llm
+Waves,et,Lained,llm
+Waves,fa,امواج,llm
+Waves,fi,Aallot,llm
+Waves,fr,Vagues,llm
+Waves,he,גלים,llm
+Waves,hr,Valovi,llm
+Waves,hu,Hullámok,llm
+Waves,it,Onde,llm
+Waves,ja,波,llm
+Waves,ko,파도,llm
+Waves,lt,Bangos,llm
+Waves,nl,Golven,llm
+Waves,no,Bølger,llm
+Waves,pl,Fale,llm
+Waves,pt,Ondas,llm
+Waves,pt_PT,Ondas,llm
+Waves,ru,Волны,llm
+Waves,sk,Vlny,llm
+Waves,sr,Таласи,llm
+Waves,sv,Vågor,llm
+Waves,tr,Dalgalar,llm
+Waves,uk,Хвилі,llm
+Waves,zh,波浪,llm
+Waves,zh_CN,波浪,llm
+Woodwind instrument,ar,آلة نفخ خشبية,llm
+Woodwind instrument,bg,Дървен духов инструмент,llm
+Woodwind instrument,ca,Instrument de vent fusta,llm
+Woodwind instrument,cs,Dřevěný dechový nástroj,llm
+Woodwind instrument,cy,Offeryn chwyth pren,llm
+Woodwind instrument,da,Træblæseinstrument,llm
+Woodwind instrument,de,Holzblasinstrument,llm
+Woodwind instrument,es,Instrumento de viento madera,llm
+Woodwind instrument,es_EC,Instrumento de viento madera,llm
+Woodwind instrument,es_ES,Instrumento de viento madera,llm
+Woodwind instrument,es_MX,Instrumento de viento madera,llm
+Woodwind instrument,et,Puupuhkpill,llm
+Woodwind instrument,fa,ساز bادی چوبی,llm
+Woodwind instrument,fi,Puupuhallin,llm
+Woodwind instrument,fr,Instrument à vent en bois,llm
+Woodwind instrument,he,כלי נשיפה מעץ,llm
+Woodwind instrument,hr,Drveni puhački instrument,llm
+Woodwind instrument,hu,Fafúvós hangszer,llm
+Woodwind instrument,it,Strumento a fiato in legno,llm
+Woodwind instrument,ja,木管楽器,llm
+Woodwind instrument,ko,목관악기,llm
+Woodwind instrument,lt,Medinis pučiamasis instrumentas,llm
+Woodwind instrument,nl,Houtblaasinstrument,llm
+Woodwind instrument,no,Treblåseinstrument,llm
+Woodwind instrument,pl,Instrument dęty drewniany,llm
+Woodwind instrument,pt,Instrumento de sopro de madeira,llm
+Woodwind instrument,pt_PT,Instrumento de sopro de madeira,llm
+Woodwind instrument,ru,Деревянный духовой инструмент,llm
+Woodwind instrument,sk,Drevený dychový nástroj,llm
+Woodwind instrument,sr,Дрвени дувачки инструмент,llm
+Woodwind instrument,sv,Träblåsinstrument,llm
+Woodwind instrument,tr,Ahşap nefesli çalgı,llm
+Woodwind instrument,uk,Дерев'яний духовий інструмент,llm
+Woodwind instrument,zh,木管乐器,llm
+Woodwind instrument,zh_CN,木管乐器,llm
+Rail transport,ar,النقل بالسكك الحديدية,llm
+Rail transport,bg,Железопътен транспорт,llm
+Rail transport,ca,Transport ferroviari,llm
+Rail transport,cs,Železniční doprava,llm
+Rail transport,cy,Cludiant rheilffordd,llm
+Rail transport,da,Jernbanetransport,llm
+Rail transport,de,Schienenverkehr,llm
+Rail transport,es,Transporte ferroviario,llm
+Rail transport,es_EC,Transporte ferroviario,llm
+Rail transport,es_ES,Transporte ferroviario,llm
+Rail transport,es_MX,Transporte ferroviario,llm
+Rail transport,et,Raudteetransport,llm
+Rail transport,fa,حمل‌ونقل ریلی,llm
+Rail transport,fi,Raideliikenne,llm
+Rail transport,fr,Transport ferroviaire,llm
+Rail transport,he,תחבורה מסילתית,llm
+Rail transport,hr,Željeznički promet,llm
+Rail transport,hu,Vasúti közlekedés,llm
+Rail transport,it,Trasporto ferroviario,llm
+Rail transport,ja,鉄道,llm
+Rail transport,ko,철도 교통,llm
+Rail transport,lt,Geležinkelių transportas,llm
+Rail transport,nl,Railvervoer,llm
+Rail transport,no,Banetransport,llm
+Rail transport,pl,Transport szynowy,llm
+Rail transport,pt,Transporte ferroviário,llm
+Rail transport,pt_PT,Transporte ferroviário,llm
+Rail transport,ru,Железнодорожный транспорт,llm
+Rail transport,sk,Železničná doprava,llm
+Rail transport,sr,Железнички саобраћај,llm
+Rail transport,sv,Spårtrafik,llm
+Rail transport,tr,Raylı ulaşım,llm
+Rail transport,uk,Залізничний транспорт,llm
+Rail transport,zh,轨道交通,llm
+Rail transport,zh_CN,轨道交通,llm
+Boom,ar,دوي,llm
+Boom,bg,Гърмеж,llm
+Boom,ca,Estrèpit,llm
+Boom,cs,Dunění,llm
+Boom,cy,Su taranu,llm
+Boom,da,Brag,llm
+Boom,de,Dröhnen,llm
+Boom,es,Estruendo,llm
+Boom,es_EC,Estruendo,llm
+Boom,es_ES,Estruendo,llm
+Boom,es_MX,Estruendo,llm
+Boom,et,Mürin,llm
+Boom,fa,غرش,llm
+Boom,fi,Jyrähdys,llm
+Boom,fr,Grondement,llm
+Boom,he,בום,llm
+Boom,hr,Tutnjava,llm
+Boom,hu,Dübörgés,llm
+Boom,it,Rimbombo,llm
+Boom,ja,轟音,llm
+Boom,ko,굉음,llm
+Boom,lt,Dundesys,llm
+Boom,nl,Dreun,llm
+Boom,no,Drønn,llm
+Boom,pl,Huk,llm
+Boom,pt,Estrondo,llm
+Boom,pt_PT,Estrondo,llm
+Boom,ru,Грохот,llm
+Boom,sk,Dunenie,llm
+Boom,sr,Тутњава,llm
+Boom,sv,Dån,llm
+Boom,tr,Gümbürtü,llm
+Boom,uk,Гуркіт,llm
+Boom,zh,轰鸣声,llm
+Boom,zh_CN,轰鸣声,llm

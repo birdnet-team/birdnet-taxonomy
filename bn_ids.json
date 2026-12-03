@@ -17980,7 +17980,7 @@
   "Bus": 90019,
   "Camera": 90020,
   "Car": 90021,
-  "Car horn": 90022,
+  "Vehicle horn": 90022,
   "Chainsaw": 90023,
   "Chatter": 90024,
   "Cheering": 90025,
@@ -18049,7 +18049,7 @@
   "Piano": 90088,
   "Plucked string instrument": 90089,
   "Power drill": 90090,
-  "Power tools": 90091,
+  "Power tool": 90091,
   "Printer": 90092,
   "Race car": 90093,
   "Rain": 90094,
@@ -18091,5 +18091,9 @@
   "Writing": 90130,
   "Xylophone": 90131,
   "Yell": 90132,
-  "Zipper": 90133
+  "Zipper": 90133,
+  "Aircraft": 90134,
+  "Boom": 90135,
+  "Motor vehicle": 90136,
+  "Rail transport": 90137
 }

@@ -84,6 +84,7 @@ MANUAL_COMMON_ALIASES_FILE = ROOT / "overrides" / "common_name_aliases.csv"
 MANUAL_SPLITS_FILE = ROOT / "overrides" / "bird_splits.csv"
 PRIORITY_SPECIES_FILE = ROOT / "overrides" / "priority_species.csv"
 LABEL_ALIASES_FILE = ROOT / "overrides" / "label_aliases.csv"
+SOUND_CLASS_NAMES_FILE = ROOT / "overrides" / "sound_class_names.csv"
 BN_IDS_FILE = ROOT / "bn_ids.json"
 BN_ID_CHANGES_FILE = ROOT / "bn_id_changes.csv"
 RETIRED_IDS_FILE = ROOT / "overrides" / "retired_ids.csv"
@@ -638,6 +639,32 @@ def clean_common_aliases(values: list[str] | tuple[str, ...] | set[str]) -> list
     return result
 
 
+def load_sound_class_names(classes: set[str]) -> dict[str, dict[str, str]]:
+    """Localized names in overrides/sound_class_names.csv: {class: {locale: name}}.
+    They replace the Wikidata labels. `source` says whether a person reviewed the
+    name (`reviewed`) or an LLM translated it (`llm`)."""
+    names: dict[str, dict[str, str]] = {}
+    if not SOUND_CLASS_NAMES_FILE.exists():
+        return names
+    with open(SOUND_CLASS_NAMES_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            name = (row.get("name") or "").strip()
+            locale = (row.get("locale") or "").strip()
+            value = (row.get("common_name") or "").strip()
+            if name not in classes:
+                raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: unknown sound class '{name}'")
+            if not locale or locale == "en" or locale in names.get(name, {}):
+                raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: missing, English or "
+                                 f"duplicate locale '{locale}' for '{name}'")
+            if not is_clean_common_name(value):
+                raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: invalid name '{value}'")
+            if (row.get("source") or "").strip() not in ("reviewed", "llm"):
+                raise ValueError(f"{SOUND_CLASS_NAMES_FILE}: line {line_no}: source must be "
+                                 f"'reviewed' or 'llm'")
+            names.setdefault(name, {})[locale] = value
+    return names
+
+
 def load_sound_classes() -> dict[str, dict]:
     """Load reviewed non-species sound classes collected offline.
 
@@ -648,6 +675,7 @@ def load_sound_classes() -> dict[str, dict]:
     """
     classes = load_json(SOUND_CLASSES_FILE)
     configured = {row["name"]: row for row in load_manual_sound_classes()}
+    reviewed_names = load_sound_class_names(set(configured))
     result: dict[str, dict] = {}
     for name, rec in classes.items():
         sci = str(rec.get("scientific_name") or name).strip()
@@ -688,6 +716,7 @@ def load_sound_classes() -> dict[str, dict]:
             "parent": reviewed.get("parent", ""),
             "description": reviewed.get("description", ""),
         }
+        result[sci]["common_names"].update(reviewed_names.get(sci, {}))
         result[sci]["common_names"].setdefault("en", sci)
     return result
 
@@ -2976,7 +3005,7 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
         "record_type", "scientific_name_aliases", "common_name_aliases",
         "inat_id", "ebird_code", "gbif_id", "ncbi_id",
         "avibase_id", "birdlife_id", "ml_taxon_code", "xc_name",
-        "observationorg_id", "wikidata_qid",
+        "observationorg_id", "wikidata_qid", "audioset_id",
         "commonness",
         "description_source",
         "metadata_quality_score", "metadata_quality_flags", "low_resource",

@@ -166,4 +166,12 @@ Non-species sound classes live in `overrides/sound_classes.csv`. These records u
 their English display name as `scientific_name`, carry `record_type: sound_class`, and
 are grouped separately from biological taxa: `Anthropogenic`, `Geophony`, `Human`,
 `Music`, and `Soundscape`. The CSV always wins: the build takes reviewed fields from it
-and only labels and images from the collector's cache.
+and only labels and images from the collector's cache. Class names are singular
+(`Power tool`), and a renamed class keeps its former name as an alias.
+
+Localized names come from Wikidata labels, which are often literal. The names in
+`overrides/sound_class_names.csv` (`name`, `locale`, `common_name`, `source`) replace them.
+`source` is `reviewed` for a name a person checked and `llm` for a machine translation
+that still awaits review; change it to `reviewed` when you confirm or correct a name. The
+build fails on an unknown class, a duplicate or English row, an unclean name, or another
+`source`.
