@@ -18349,7 +18349,7 @@
   "Telephone": 90116,
   "Thunder": 90117,
   "Toilet flush": 90118,
-  "Traffic": 90119,
+  "Motor vehicle": 90119,
   "Train": 90120,
   "Truck": 90121,
   "Trumpet": 90122,
@@ -18365,7 +18365,7 @@
   "Yell": 90132,
   "Zipper": 90133,
   "Boom": 90135,
-  "Motor vehicle": 90136,
   "Rail transport": 90137,
-  "Helicopter": 90138
+  "Helicopter": 90138,
+  "Traffic": 90139
 }

@@ -93,6 +93,7 @@ SPLIT_FROM_FILE = ROOT / "overrides" / "split_from.csv"
 BN_IDS_FILE = ROOT / "bn_ids.json"
 BN_ID_CHANGES_FILE = ROOT / "bn_id_changes.csv"
 RETIRED_IDS_FILE = ROOT / "overrides" / "retired_ids.csv"
+ID_TAKEOVERS_FILE = ROOT / "overrides" / "id_takeovers.csv"
 ID_CHANGE_FIELDS = ("birdnet_id", "change", "related_id",
                     "old_scientific_name", "new_scientific_name")
 
@@ -2070,6 +2071,24 @@ def load_retired_ids() -> dict[str, dict]:
     return retired
 
 
+def load_id_takeovers() -> dict[str, str]:
+    """Reviewed exceptions in overrides/id_takeovers.csv: a record that takes the
+    ID of a record that stays in the taxonomy, which then gets a new ID."""
+    if not ID_TAKEOVERS_FILE.exists():
+        return {}
+    takeovers: dict[str, str] = {}
+    with open(ID_TAKEOVERS_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            sci = (row.get("scientific_name") or "").strip()
+            former = (row.get("takes_id_of") or "").strip()
+            if (not sci or not former or sci == former or sci in takeovers
+                    or former in takeovers.values() or not (row.get("reason") or "").strip()):
+                raise ValueError(f"{ID_TAKEOVERS_FILE}: line {line_no}: needs a unique "
+                                 "scientific_name, another name in takes_id_of, and a reason")
+            takeovers[sci] = former
+    return takeovers
+
+
 def _bn(num: int) -> str:
     return f"BN{num:05d}"
 
@@ -2082,7 +2101,9 @@ def _assign_bn_ids(records: list[dict]) -> dict:
     gets back the ID it was retired with, or gets the next number after the
     highest ID ever used in its range. A registered name that is no longer a
     record is lumped into the record holding it as an alias or must be listed
-    in overrides/retired_ids.csv; its ID stays reserved.
+    in overrides/retired_ids.csv; its ID stays reserved. The one exception is a
+    reviewed row in overrides/id_takeovers.csv: its record takes the ID of a
+    record that stays, which gets a new ID and is logged as split from it.
 
     The changes since the previous version are derived again on every build of
     the current version, so the log holds one net row per ID and version.
@@ -2138,6 +2159,19 @@ def _assign_bn_ids(records: list[dict]) -> dict:
     if outside:
         raise SystemExit(f"BirdNET IDs outside their range for {len(outside)} records "
                          f"(e.g. {outside[0]})")
+    # Reviewed takeovers. A record registered at the previous version has taken
+    # its ID already, so its row is spent.
+    takeovers: dict[str, str] = {}  # the record that gave its ID → the record that took it
+    for name, former in load_id_takeovers().items():
+        if name not in by_name or former not in by_name:
+            raise SystemExit(f"{ID_TAKEOVERS_FILE}: '{name}' and '{former}' must both be records")
+        if name in base_by_name:
+            continue
+        if former not in assigned or not in_range(name, assigned[former]):
+            raise SystemExit(f"{ID_TAKEOVERS_FILE}: '{former}' has no released ID in the "
+                             f"range of '{name}'")
+        assigned[name] = assigned.pop(former)
+        takeovers[former] = name
     vanished = {name: num for name, num in base_by_name.items() if name not in by_name}
     released = set(base) | set(retired)
     left = {name: num for name, num in provisional.items() if name not in by_name}
@@ -2162,6 +2196,8 @@ def _assign_bn_ids(records: list[dict]) -> dict:
             pending.append(name)
     # A number is never given twice, whether released, withdrawn, or added by
     # an earlier build of this version.
+    left.update({name: num for name, num in provisional.items()
+                 if name in assigned and assigned[name] != num})
     still_withdrawn = {num: name for name, num in left.items() if num not in assigned.values()}
     used = released | reserved | set(provisional.values()) | set(assigned.values())
     for kind, (lo, hi) in ranges.items():
@@ -2212,7 +2248,8 @@ def _assign_bn_ids(records: list[dict]) -> dict:
             if base[num] == name:
                 continue
             # The guard of the registry: an existing ID must still name its taxon.
-            if base[num] not in rec.get("scientific_name_aliases", []):
+            if (base[num] not in rec.get("scientific_name_aliases", [])
+                    and takeovers.get(base[num]) != name):
                 raise SystemExit(f"{_bn(num)} moved from '{base[num]}' to '{name}', "
                                  "which does not hold that name as an alias")
             rows.append({"birdnet_id": _bn(num), "change": "renamed", "related_id": "",
@@ -2221,7 +2258,7 @@ def _assign_bn_ids(records: list[dict]) -> dict:
             rows.append({"birdnet_id": _bn(num), "change": "restored", "related_id": "",
                          "old_scientific_name": "", "new_scientific_name": name})
         else:
-            parent = rec.get("split_from") or ""
+            parent = rec.get("split_from") or takeovers.get(name, "")
             parent_rec = by_name.get(parent) or next(
                 (by_name[h] for h in alias_holders.get(parent, [])[:1]), None)
             rows.append({

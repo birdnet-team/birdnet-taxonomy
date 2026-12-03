@@ -180,12 +180,13 @@ model it is the sum of its dropped classes.
 
 Four sound classes of the model need care when joining by ID:
 
-- The model was trained on the classes Boom, Motor vehicle and Rail transport, and its
-  label file ties them to `BN90051`, `BN90119` and `BN90120`, which are Explosion, Traffic
-  and Train in the taxonomy. The label file names these rows Explosion, Motor vehicle and
-  Train. `in_model` and the hours are on those three IDs; the taxonomy's own records Boom
-  (`BN90135`), Motor vehicle (`BN90136`) and Rail transport (`BN90137`) are newer and are
-  not classes of the model.
+- The model was trained on the classes Boom and Rail transport, and its label file ties
+  them to `BN90051` and `BN90120` under the names Explosion and Train, as in the taxonomy.
+  `in_model` and the hours are on those two IDs; the taxonomy's own records Boom
+  (`BN90135`) and Rail transport (`BN90137`) are newer and are not classes of the model.
+- `BN90119` was Traffic in v0.5. The model was trained on Motor vehicle under this ID and
+  names it so in its label file, so from v0.6 on `BN90119` is Motor vehicle. Traffic stays
+  as a narrower class with the new ID `BN90139` and is not a class of the model.
 - `BN90002` was Airplane in v0.5 and is Aircraft from v0.6 on, the broader class the model
   was trained on and names in its label file. Airplane stays as an alias.
 
@@ -228,6 +229,12 @@ in all three ranges, so `birdnet_id` is a stable join key from v0.5 on:
 - **An ID is fixed from the build that adds it,** not only from the release. A record
   added in the version under work keeps its ID through a rename, and when it leaves again
   before the release its ID is logged as `withdrawn` and stays unused.
+
+- **One reviewed exception.** A row in `overrides/id_takeovers.csv` (`scientific_name`,
+  `takes_id_of`, `reason`) lets a record take the ID of a record that stays in the
+  taxonomy. It is for an ID that a published model uses for another class than the
+  taxonomy did: Motor vehicle took `BN90119` from Traffic in v0.6. The log shows the ID as
+  `renamed`, and the record that gave it up as `split_from` it with a new ID.
 
 The build fails when a record with an ID is gone and no record holds its name as an alias.
 Then add the alias in `overrides/species_aliases.csv` (a rename or lump), or retire the ID

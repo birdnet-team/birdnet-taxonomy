@@ -1,0 +1,2 @@
+scientific_name,takes_id_of,reason
+Motor vehicle,Traffic,"BirdNET+ V3.0 was trained on Motor vehicle under BN90119, which was Traffic in v0.5. Traffic stays as a narrower class with a new ID."
