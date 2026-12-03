@@ -46,6 +46,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 from config import (
     RELEASE_PREFIX, load_config, image_url_prefix, release_file, id_changes_file, LOCALE_NAMES,
+    get_models,
 )
 from collectors._common import (
     load_description_overrides, rejected_articles, strip_rejected_articles,
@@ -659,6 +660,32 @@ def clean_common_aliases(values: list[str] | tuple[str, ...] | set[str]) -> list
             continue
         seen.add(key)
         result.append(value)
+    return result
+
+
+def load_model_classes() -> dict[str, dict[str, dict]]:
+    """Classes of the models in config `models`:
+    {BirdNET ID: {model name: {in_model, training_hours}}}."""
+    result: dict[str, dict[str, dict]] = {}
+    for model in get_models():
+        path = ROOT / model["classes"]
+        with open(path, encoding="utf-8", newline="") as f:
+            for line_no, row in enumerate(csv.DictReader(f), start=2):
+                bn_id = (row.get("birdnet_id") or "").strip()
+                in_model = (row.get("in_model") or "").strip()
+                try:
+                    hours = float(row.get("training_hours") or "")
+                except ValueError:
+                    hours = -1.0
+                if in_model not in ("0", "1") or hours < 0:
+                    raise ValueError(f"{path}: line {line_no}: in_model must be 0 or 1 and "
+                                     f"training_hours a number")
+                if model["name"] in result.get(bn_id, {}):
+                    raise ValueError(f"{path}: line {line_no}: duplicate BirdNET ID '{bn_id}'")
+                result.setdefault(bn_id, {})[model["name"]] = {
+                    "in_model": in_model == "1",
+                    "training_hours": hours,
+                }
     return result
 
 
@@ -3003,6 +3030,19 @@ def build_metadata(taxonomy: dict, wiki: dict,
     # Assign BirdNET species IDs (persistent; ranges per record kind)
     id_state = _assign_bn_ids(records)
 
+    # Models that have the record as a class, with their training data
+    model_classes = load_model_classes()
+    unknown_ids = sorted(set(model_classes) - {r["birdnet_id"] for r in records})
+    if unknown_ids:
+        raise ValueError(f"Model class files reference BirdNET IDs without a record: "
+                         f"{', '.join(unknown_ids[:10])}")
+    for rec in records:
+        rec["models"] = model_classes.get(rec["birdnet_id"], {})
+    for model in get_models():
+        entries = [r["models"][model["name"]] for r in records if model["name"] in r["models"]]
+        print(f"  {model['name']}: {sum(e['in_model'] for e in entries)} classes, "
+              f"{len(entries)} records with training data")
+
     # Sort by BirdNET ID; drop build-internal fields
     records.sort(key=lambda r: r.get("birdnet_id") or "")
     _assign_commonness(records)
@@ -3081,7 +3121,9 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
         "avicommons_image_url", "avicommons_image_author", "avicommons_image_license",
     ]
     locale_cols = [f"common_name_{loc}" for loc in top_locales]
-    fieldnames = base_cols + locale_cols
+    models = get_models()
+    model_cols = [col for model in models for col in (model["key"], f"{model['key']}_hours")]
+    fieldnames = base_cols + model_cols + locale_cols
 
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=fieldnames, extrasaction="ignore")
@@ -3099,6 +3141,10 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
         row["avicommons_image_url"] = av.get("medium", "")
         row["avicommons_image_author"] = av.get("author", "")
         row["avicommons_image_license"] = av.get("license", "")
+        for model in models:
+            entry = (rec.get("models") or {}).get(model["name"])
+            row[model["key"]] = "1" if entry and entry["in_model"] else "0"
+            row[f"{model['key']}_hours"] = entry["training_hours"] if entry else ""
         for loc in top_locales:
             row[f"common_name_{loc}"] = rec.get("common_names", {}).get(loc, "")
         writer.writerow(row)

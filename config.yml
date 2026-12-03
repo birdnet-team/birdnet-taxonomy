@@ -194,6 +194,15 @@ csv_export:
     - zh
     - zh_CN
 
+# Models built on this taxonomy. `classes` is a tracked CSV with one row per
+# BirdNET ID the model was trained on: whether the released model has the class
+# and the hours of training audio. `key` names the model's CSV columns.
+models:
+  - name: "BirdNET+ V3.0"
+    key: "birdnet_v3.0"
+    classes: "overrides/model_classes/birdnet_v3.0.csv"
+    url: "https://doi.org/10.5281/zenodo.24362980"
+
 # AviList checklist download
 avilist:
   url: "https://www.avilist.org/wp-content/uploads/2026/10/AviList-v2026-20Oct2026-extended-version.xlsx"

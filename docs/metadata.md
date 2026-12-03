@@ -45,6 +45,7 @@ except `inat_id` and `observationorg_id`, which are integers or `null`.
 | `commonness` | See [Commonness](#commonness); `null` for sound classes |
 | `metadata_quality_score`, `metadata_quality_flags` | See [Quality Filter](#quality-filter) |
 | `low_resource` | See [Low-Resource Records](#low-resource-records) |
+| `models` | See [Models](#models) |
 | `audioset_id`, `parent` | Sound classes only: the AudioSet ID and the parent class, which can be empty. The CSV has `audioset_id` for every record, empty for species |
 
 Description sources are `wikipedia`, `llm` (LLM translation or shortening of Wikipedia
@@ -119,6 +120,39 @@ different recording effort (birds vs. insects) on the same scale. Raw
 observation counts are used only inside the build (quality score, tie-breaks)
 and are not published. The web UI labels it very common (80+), common (60+),
 moderately common (40+), uncommon (20+), or rare (below 20).
+
+## Models
+
+`models` says which models were trained on a record. It is an object keyed by model name,
+empty for a record no model was trained on:
+
+```json
+"models": {"BirdNET+ V3.0": {"in_model": true, "training_hours": 428.665}}
+```
+
+| Key | Meaning |
+|-----|---------|
+| `in_model` | `true` when the released model has the record as a class |
+| `training_hours` | Hours of training audio for the class, estimated from the training recordings |
+
+A record with `in_model: false` had training audio, but its class was dropped from the
+release, in nearly all cases for having fewer than 10 training samples. The CSV has two
+columns per model, named after the model's `key` in `config.yml`: `birdnet_v3.0` (`1` or
+`0`) and `birdnet_v3.0_hours` (empty without training audio).
+
+The models are listed under `models` in `config.yml`, each with a tracked class file in
+`overrides/model_classes/` (`birdnet_id`, `scientific_name`, `in_model`, `training_hours`).
+The build matches by `birdnet_id` and fails on an ID without a record; `scientific_name`
+is there for readers only.
+
+**BirdNET+ V3.0** ([10.5281/zenodo.24362980](https://doi.org/10.5281/zenodo.24362980)) has
+11,725 classes: 11,709 species and 16 sound classes. `in_model` follows the BirdNET IDs in
+the model's label file. Where the taxonomy folds several training classes into one record,
+`training_hours` is that of the class the model kept, and for a record that is not in the
+model it is the sum of its dropped classes. Three sound classes of the model carry the ID
+of a v0.5 record with another meaning, and are marked there: Boom on Explosion
+(`BN90051`), Motor vehicle on Traffic (`BN90119`), and Rail transport on Train
+(`BN90120`).
 
 ## Image Fields
 

@@ -437,6 +437,7 @@ overrides/
     common_name_aliases.csv  # Git-tracked manual common-name search aliases
     description_overrides.csv  # Git-tracked rejected articles and text fixes
     label_aliases.csv      # Git-tracked reviewed name aliases
+    model_classes/         # Git-tracked classes and training hours per model
     priority_species.csv   # Git-tracked reviewed taxonomy additions
     retired_ids.csv        # Git-tracked records retired without a successor alias
     sound_class_names.csv  # Git-tracked localized sound class names

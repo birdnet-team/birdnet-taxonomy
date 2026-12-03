@@ -110,6 +110,8 @@ only copy of a fix.
 - `overrides/species_overrides.csv`: images, crop anchors, `gbif_id`, and `ebird_code`.
 - `overrides/sound_class_names.csv`: localized names of sound classes (`source`: `reviewed` or `llm`).
 - `overrides/split_from.csv`: the former name of a split species.
+- `overrides/model_classes/`: per model in `config.yml` (`models`), the classes it was
+  trained on by BirdNET ID, whether the release has them, and their training hours.
 - `overrides/priority_species.csv`: a row's `inat_id` wins over any cached record.
 
 ## Images
