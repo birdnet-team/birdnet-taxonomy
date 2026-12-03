@@ -18232,7 +18232,7 @@
   "Zyzomys woodwardi": 27208,
   "Accordion": 90000,
   "Acoustic guitar": 90001,
-  "Airplane": 90002,
+  "Aircraft": 90002,
   "Alarm": 90003,
   "Anthropophony": 90004,
   "Applause": 90005,
@@ -18364,8 +18364,8 @@
   "Xylophone": 90131,
   "Yell": 90132,
   "Zipper": 90133,
-  "Aircraft": 90134,
   "Boom": 90135,
   "Motor vehicle": 90136,
-  "Rail transport": 90137
+  "Rail transport": 90137,
+  "Helicopter": 90138
 }

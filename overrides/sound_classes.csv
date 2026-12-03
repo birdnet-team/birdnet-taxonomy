@@ -61,7 +61,7 @@ Female speech,Human,,/m/02zsn,Speech,,,,Speech uttered by an adult female human.
 Finger snapping,Human,Q3269139,/m/025_jnm,,,,,A snapping or clicking sound usually caused by building tension between the thumb and another finger and then moving the other finger forcefully downward to hits the palm at high speed.
 Fire,Geophony,Q3196,/m/02_41,,,,,"Sounds resulting from  the rapid oxidation of a material in the exothermic chemical process of combustion, releasing heat, light, and various reaction products."
 Fireworks,Anthropogenic,Q127933,/m/0g6b5,Explosion,,,,Sounds of a class of low explosive pyrotechnic devices used for aesthetic and entertainment purposes.
-Airplane,Anthropogenic,Q2875704,/m/0cmf2,Aircraft,,Fixed-wing aircraft,,Sounds of an aircraft capable of flight using wings that generate lift caused by the vehicle's forward airspeed and the shape of the wings.
+Aircraft,Anthropogenic,Q11436,/m/0k5j,,,airplane|fixed-wing aircraft,Airplane,Sound of vehicles that fly by gaining support from the air.
 Frying,Anthropogenic,Q300472,/m/0dxrf,,,,,The sound of cooking food in oil or another fat.
 Gasp,Human,,/m/07s0dtb,Breathing,,,,A short labored intake of breath with the mouth open. Often indicates shock or surprise.
 Giggle,Human,,/m/07r660_,Laughter,,,,A foolish or nervous laugh.
@@ -133,7 +133,7 @@ Plucked string instrument,Music,Q230262,/m/0fx80y,Music,,,,"Sounds of a musical 
 Shatter,Anthropogenic,,/m/07rn7sz,,,,,The sound of a brittle rigid substance rapidly breaking into many pieces.
 Waves,Geophony,Q165848,/m/034srq,,,surf,,"Sounds caused by the surface waves that occur on the free surface of oceans, seas, lakes, rivers, etc., resulting from the wind blowing over the surface."
 Woodwind instrument,Music,Q181247,/m/085jw,Music,,Wind instrument,,Sounds of a family of musical instruments in which a column of air within a resonator is set into vibration by the player blowing into a mouthpiece set at the end of the resonator.
-Aircraft,Anthropogenic,Q11436,/m/0k5j,,,,,Sound of vehicles that fly by gaining support from the air.
 Motor vehicle,Anthropogenic,Q752870,/m/012f08,,,,,"Sounds of self-propelled land vehicles, usually wheeled, that do not operate on rails. Includes ""off-road"" vehicles designed for unmade roads."
 Rail transport,Anthropogenic,Q3565868,/m/06d_3,,,,,Sounds associated with wheeled vehicles running on rails (tracks).
 Boom,Anthropogenic,,/m/07qqyl4,Explosion,,,,A deep prolonged loud noise.
+Helicopter,Anthropogenic,Q34486,/m/09ct_,Aircraft,,,,"Sounds of a type of rotorcraft in which lift and thrust are supplied by rotors. This allows the helicopter to take off and land vertically, to hover, and to fly forward, backward, and laterally."
