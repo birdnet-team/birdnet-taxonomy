@@ -79,7 +79,8 @@ everything (and writes `raw_data/taxonomy.json`, which later collector runs use)
   model files. New records are appended to their range, never sorted in. A renamed record
   keeps its ID and holds the old name as an alias. A record that leaves is retired
   (`overrides/retired_ids.csv`) or lumped into the record holding its name as an alias, and
-  its ID is never reused. The build derives these changes, fails on an unexplained one, and
+  its ID is never reused. An ID added in the version under work is fixed too: if its record
+  leaves before the release, the ID is logged as `withdrawn`. The build derives these changes, fails on an unexplained one, and
   logs them per version in the git-tracked `bn_id_changes.csv`. Do not edit `bn_ids.json`
   or `bn_id_changes.csv` by hand.
 

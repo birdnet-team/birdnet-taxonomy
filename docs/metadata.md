@@ -14,7 +14,7 @@ also the Git tag):
 | `BirdNET+_Taxonomy_<version>_id_changes.csv` | BirdNET ID changes since the previous version; see [ID Changes](#id-changes) |
 | `BirdNET+_Taxonomy_<version>.zip` | The three files above and `LICENSE-DATA.md` |
 
-The JSON output contains full multilingual descriptions and every collected common-name locale. The CSV output is a lighter export and does not include description excerpts; scientific and common-name aliases, eBird alias codes, and metadata quality flags are exported as pipe-separated fields. It has one `common_name_<locale>` column per locale listed under `csv_export.locales` in `config.yml`, so the column set stays stable between builds. Region variants are written with an underscore (`es_MX`, `pt_PT`, `zh_CN`).
+The JSON output contains full multilingual descriptions and every collected common-name locale. The CSV output is a lighter export and does not include description excerpts; scientific and common-name aliases, eBird alias codes, and metadata quality flags are exported as pipe-separated fields. It has one `common_name_<locale>` column per locale listed under `csv_export.locales` in `config.yml`, so the column set stays stable between builds. Region variants of the release locales are written with an underscore (`es_MX`, `pt_PT`, `zh_CN`); other locales in the JSON keep the code of their source, such as Wikidata's `zh-tw` or `en-gb`.
 
 ## Fields
 
@@ -161,23 +161,33 @@ empty for a record no model was trained on:
 | `training_hours` | Hours of training audio for the class, estimated from the training recordings |
 
 A record with `in_model: false` had training audio, but its class was dropped from the
-release, in nearly all cases for having fewer than 10 training samples. The CSV has two
+release: a species for having fewer than 10 training samples, a sound class because the
+release keeps only 16 of them, whatever their amount of audio. The CSV has two
 columns per model, named after the model's `key` in `config.yml`: `birdnet_v3.0` (`1` or
 `0`) and `birdnet_v3.0_hours` (empty without training audio).
 
 The models are listed under `models` in `config.yml`, each with a tracked class file in
 `overrides/model_classes/` (`birdnet_id`, `scientific_name`, `in_model`, `training_hours`).
-The build matches by `birdnet_id` and fails on an ID without a record; `scientific_name`
-is there for readers only.
+The build matches by `birdnet_id`; `scientific_name` is there for readers only. A row
+whose ID was lumped or retired since counts for the record that replaced it, and the build
+fails on an ID that names no record and has no replacement.
 
 **BirdNET+ V3.0** ([10.5281/zenodo.24362980](https://doi.org/10.5281/zenodo.24362980)) has
 11,725 classes: 11,709 species and 16 sound classes. `in_model` follows the BirdNET IDs in
 the model's label file. Where the taxonomy folds several training classes into one record,
 `training_hours` is that of the class the model kept, and for a record that is not in the
-model it is the sum of its dropped classes. Three sound classes of the model carry the ID
-of a v0.5 record with another meaning, and are marked there: Boom on Explosion
-(`BN90051`), Motor vehicle on Traffic (`BN90119`), and Rail transport on Train
-(`BN90120`).
+model it is the sum of its dropped classes.
+
+Four sound classes of the model need care when joining by ID:
+
+- The model was trained on the classes Boom, Motor vehicle and Rail transport, and its
+  label file ties them to `BN90051`, `BN90119` and `BN90120`, which are Explosion, Traffic
+  and Train in the taxonomy. The label file names these rows Explosion, Motor vehicle and
+  Train. `in_model` and the hours are on those three IDs; the taxonomy's own records Boom
+  (`BN90135`), Motor vehicle (`BN90136`) and Rail transport (`BN90137`) are newer and are
+  not classes of the model.
+- `BN90002` was Airplane in v0.5 and is Aircraft from v0.6 on, the broader class the model
+  was trained on and names in its label file. Airplane stays as an alias.
 
 ## Image Fields
 
@@ -215,14 +225,16 @@ in all three ranges, so `birdnet_id` is a stable join key from v0.5 on:
   the ID, and the others get new IDs.
 - **A retired ID is never used again.** It stays in the change log with the ID that
   replaces it, if there is one.
+- **An ID is fixed from the build that adds it,** not only from the release. A record
+  added in the version under work keeps its ID through a rename, and when it leaves again
+  before the release its ID is logged as `withdrawn` and stays unused.
 
 The build fails when a record with an ID is gone and no record holds its name as an alias.
 Then add the alias in `overrides/species_aliases.csv` (a rename or lump), or retire the ID
 with a row in `overrides/retired_ids.csv` (`scientific_name`, `replaced_by`, `reason`;
 `replaced_by` is the scientific name of a current record or empty). It also fails if a
-range is full, an ID lies outside its record's range, or an ID would name a record that
-does not hold the ID's previous name as an alias. The registry and the log are saved only
-after the build has passed its audit.
+range is full or an ID lies outside its record's range. The registry and the log are saved
+only after the build has passed its audit.
 
 ### ID Changes
 
@@ -234,12 +246,13 @@ the version that made it. Each release ships that version's rows as
 | Column | Meaning |
 |--------|---------|
 | `birdnet_id` | The ID the row is about |
-| `change` | `added`, `renamed`, `retired`, `lumped_into`, `split_from`, or `restored` |
+| `change` | `added`, `renamed`, `retired`, `lumped_into`, `split_from`, `restored`, or `withdrawn` |
 | `related_id` | `lumped_into` and `retired`: the ID that replaces it. `split_from`: the ID of the record that holds the former name |
 | `old_scientific_name` | The name before the change; for `split_from`, the name that covered the species before |
 | `new_scientific_name` | The name after the change; for `lumped_into` and `retired`, the name of the replacing record |
 
 `split_from` is an added record with a reviewed former name, and `restored` is a retired
-ID whose name is a record again. The rows of a version are worked out again on every build
+ID whose name is a record again. `withdrawn` is an ID that was added and removed again
+before the version was released; `old_scientific_name` holds the name it had. The rows of a version are worked out again on every build
 of that version, as the difference from the previous version, so set `taxonomy.version`
 to the new version before the first build that changes a released data set.

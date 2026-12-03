@@ -1072,12 +1072,15 @@ def fetch_lineage(existing: dict, delay: float, limit: int = 0) -> int:
         for rec in batch:
             result = by_id.get(rec["inat_id"])
             if result is not None:
-                rec.update(_lineage_fields(result))
-                done += LINEAGE_KEY in rec
-        if (batch_idx + 1) % 50 == 0 or batch_idx == len(batches) - 1:
+                # A taxon without ancestors gets an empty lineage, so it is not asked for again.
+                rec[LINEAGE_KEY] = _lineage_fields(result).get(LINEAGE_KEY, {})
+                done += 1
+        if (batch_idx + 1) % 50 == 0:
             print(f"  Fetched {done}/{len(todo)}", flush=True)
             save_json(existing, OUTPUT_FILE)
         time.sleep(delay)
+    print(f"  Fetched {done}/{len(todo)}", flush=True)
+    save_json(existing, OUTPUT_FILE)
     return done
 
 

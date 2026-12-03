@@ -118,9 +118,11 @@ def _call_anthropic(
     )
     with urlopen(req, timeout=300) as resp:
         data = json.loads(resp.read())
-    for block in data.get("content", []):
-        if block.get("type") == "text":
-            return block["text"].strip()
+    if data.get("stop_reason") == "max_tokens":
+        raise LLMError(f"Anthropic reply cut off at max_tokens ({max_tokens})")
+    text = "".join(block["text"] for block in data.get("content", []) if block.get("type") == "text")
+    if text.strip():
+        return text.strip()
     raise LLMError(f"Unexpected Anthropic response: {data}")
 
 
