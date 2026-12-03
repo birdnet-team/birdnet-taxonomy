@@ -150,7 +150,14 @@ class SpeciesRecord(BaseModel):
     commonness: Optional[float] = Field(
         None, description="How often the species is observed on iNaturalist, as a percentile (0-100) within its taxon group; not abundance",
         examples=[100.0])
+    class_: Optional[str] = Field(None, alias="class", description="Taxonomic class; empty for sound classes", examples=["Aves"])
+    order: Optional[str] = Field(None, description="Taxonomic order; empty for sound classes", examples=["Passeriformes"])
+    family: Optional[str] = Field(None, description="Taxonomic family; empty for sound classes", examples=["Turdidae"])
+    genus: Optional[str] = Field(None, description="Genus, the first word of the scientific name; empty for sound classes", examples=["Turdus"])
     audioset_id: Optional[str] = Field(None, description="AudioSet ontology ID (sound classes)", examples=["/m/09x0r"])
+    audioset_path: Optional[list[str]] = Field(
+        None, description="Sound classes: the class's path in the AudioSet ontology, top class first",
+        examples=[["Sounds of things", "Vehicle", "Aircraft", "Helicopter"]])
     parent: Optional[str] = Field(None, description="Nearest broader sound class in the AudioSet hierarchy (sound classes)", examples=["Speech"])
     models: Optional[dict[str, dict]] = Field(
         None,
@@ -719,6 +726,7 @@ def image_proxy(scientific_name: str,
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 async def home(request: FRequest, q: str = "", group: str = "",
                lang: str = "", sort: str = "", model: str = "", hours: str = "",
+               order: str = "", family: str = "", genus: str = "",
                page: int = 1, per_page: int = 51):
     """Home page with search and species listing.
 
@@ -728,6 +736,8 @@ async def home(request: FRequest, q: str = "", group: str = "",
     page = max(1, page)
     per_page = min(max(1, per_page), MAX_PER_PAGE)
     results = _search(q, group)
+
+    results = _filter_species(results, order=order, family=family, genus=genus)
 
     # `model` is a model key: only the classes of that model.
     models = get_models()
@@ -775,6 +785,7 @@ async def home(request: FRequest, q: str = "", group: str = "",
         sort=sort,
         model=model,
         hours=hours,
+        ranks={"order": order, "family": family, "genus": genus},
         models=models,
         model_name=model_name,
         total_hours=total_hours,
@@ -999,6 +1010,9 @@ def _filter_species(data: list[dict], *,
                     has_description: str = "",
                     description_source: str = "",
                     model: str = "",
+                    order: str = "",
+                    family: str = "",
+                    genus: str = "",
                     min_training_hours: float | None = None,
                     max_training_hours: float | None = None,
                     min_commonness: float | None = None,
@@ -1023,6 +1037,10 @@ def _filter_species(data: list[dict], *,
         sources = {s.strip().lower() for s in description_source.split(",") if s.strip()}
         result = [r for r in result
                   if (r.get("description_source") or "").lower() in sources]
+
+    for rank, value in (("order", order), ("family", family), ("genus", genus)):
+        if value:
+            result = [r for r in result if (r.get(rank) or "").lower() == value.lower()]
 
     model_name = _model_name(model)
     if model:
@@ -1187,6 +1205,9 @@ async def api_search(
     has_description: str = Query("", description="Filter: true/false"),
     description_source: str = Query("", description="Filter by source (wikipedia, audioset, llm, llm_fallback)"),
     model: str = Query("", description="Only classes of this model, by name or key (e.g. birdnet_v3.0)"),
+    order: str = Query("", description="Filter by taxonomic order (e.g. Passeriformes)"),
+    family: str = Query("", description="Filter by taxonomic family (e.g. Turdidae)"),
+    genus: str = Query("", description="Filter by genus (e.g. Turdus)"),
     min_training_hours: Optional[float] = Query(None, ge=0, description="Minimum hours of training audio in the model (default: the first model)"),
     max_training_hours: Optional[float] = Query(None, ge=0, description="Maximum hours of training audio; records without training audio are left out"),
     min_commonness: Optional[float] = Query(None, ge=0, le=100, description="Minimum commonness (0-100)"),
@@ -1205,6 +1226,7 @@ async def api_search(
         results, group=group,
         has_image=has_image, has_description=has_description,
         description_source=description_source, model=model,
+        order=order, family=family, genus=genus,
         min_training_hours=min_training_hours, max_training_hours=max_training_hours,
         min_commonness=min_commonness, max_commonness=max_commonness,
     )
@@ -1265,6 +1287,9 @@ async def api_species_list(
     has_description: str = Query("", description="Filter: true/false"),
     description_source: str = Query("", description="Filter by source (wikipedia, audioset, llm, llm_fallback)"),
     model: str = Query("", description="Only classes of this model, by name or key (e.g. birdnet_v3.0)"),
+    order: str = Query("", description="Filter by taxonomic order (e.g. Passeriformes)"),
+    family: str = Query("", description="Filter by taxonomic family (e.g. Turdidae)"),
+    genus: str = Query("", description="Filter by genus (e.g. Turdus)"),
     min_training_hours: Optional[float] = Query(None, ge=0, description="Minimum hours of training audio in the model (default: the first model)"),
     max_training_hours: Optional[float] = Query(None, ge=0, description="Maximum hours of training audio; records without training audio are left out"),
     min_commonness: Optional[float] = Query(None, ge=0, le=100, description="Minimum commonness (0-100)"),
@@ -1283,6 +1308,7 @@ async def api_species_list(
         base_list, group=group,
         has_image=has_image, has_description=has_description,
         description_source=description_source, model=model,
+        order=order, family=family, genus=genus,
         min_training_hours=min_training_hours, max_training_hours=max_training_hours,
         min_commonness=min_commonness, max_commonness=max_commonness,
     )

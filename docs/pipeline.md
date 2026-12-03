@@ -15,7 +15,7 @@ Run collectors in order — later steps depend on earlier output. All scripts ar
 | 7. Xeno-Canto | `python -m collectors.xenocanto` | `raw_data/xc_data.json` |
 | 8. observation.org | `python -m collectors.observationorg` | `raw_data/observationorg_data.json` |
 | 9. Avicommons | `python -m collectors.avicommons` | `raw_data/avicommons_data.json` |
-| 10. Sound Classes | `python -m collectors.sound_classes` | `raw_data/sound_classes.json` |
+| 10. Sound Classes | `python -m collectors.sound_classes` | `raw_data/sound_classes.json`, `raw_data/audioset_ontology.json` |
 | 11. LLM Translation (optional) | `python -m collectors.translate` | `raw_data/translate_data.json` |
 | 12. Build | `python -m build.metadata` | `dist/BirdNET+_Taxonomy_<version>.{json,csv,zip}`, `dist/BirdNET+_Taxonomy_<version>_id_changes.csv`, `raw_data/taxonomy.json` |
 | 13. Images (optional) | `python -m collectors.images` | `dist/images/` (`--dev` → `dev/images/`) |
@@ -40,6 +40,8 @@ Reviewed issue-specific additions can be listed in `overrides/priority_species.c
 
 After group fetching, runs a **taxon status** phase: cached records are re-checked against the iNat taxa API (`is_active`, current name, `current_synonymous_taxon_ids`). The cache is incremental, so without this a taxon iNat retired in a swap or merge would linger next to its replacement as a duplicate species. Replacement taxa not yet cached are fetched. Records are checked once (`status_checked` date); `--refresh-status` re-checks all of them and also refreshes default photos (iNat photos get replaced, deleted, or relicensed) and observation counts.
 
+Then runs a **lineage** phase: records of groups other than birds that have no `lineage` yet get the ranks and names of their iNaturalist ancestors, 30 taxa per request. The build takes class, order and family from it; birds take theirs from AviList.
+
 Then runs an **observation photo fallback** phase: for any species whose default taxon photo is missing or not CC-licensed, queries the iNat observations API for a CC-licensed photo from a research-grade observation (sorted by community votes). The result is stored in the `obs_photo` field, and unsuccessful lookups are cached in `inat_data.json` so later runs do not repeat the same slow checks.
 
 | Flag | Description |
@@ -57,6 +59,7 @@ Then runs an **observation photo fallback** phase: for any species whose default
 | `--priority-only` | Only run reviewed priority species |
 | `--skip-priority` | Skip reviewed priority species |
 | `--status-only` | Only run the taxon status phase |
+| `--lineage-only` | Only fetch the lineage (ancestor ranks) of records that lack it |
 | `--skip-status` | Skip the taxon status phase |
 | `--refresh-status` | Re-check the iNat status of all records, not just unchecked ones |
 | `--refresh-names` | With the status phase, also refresh common names (all locales, plus every English alternative in `english_names`) for records fetched before alternatives were kept; reviewed names from `priority_species.csv` are re-applied |
@@ -235,7 +238,9 @@ Collects the non-species sound classes in `overrides/sound_classes.csv`. Each ro
 (`name`, `group`, `wikidata_qid`, `audioset_id`, `parent`, `image_file`, `aliases`,
 `scientific_aliases`, `description`) uses its English common name as the final
 `scientific_name`. The collector fetches localized labels from Wikidata and uses a
-licensed Wikimedia Commons image when available. SVG files are skipped. The
+licensed Wikimedia Commons image when available. SVG files are skipped. It also
+downloads the AudioSet ontology (`audioset.ontology_url` in `config.yml`), from which the
+build takes each class's `audioset_path`. The
 localized names in `overrides/sound_class_names.csv` replace the Wikidata labels in the
 build; its `source` column tells reviewed names from LLM translations.
 Set `image_file` to a Commons filename to override the Wikidata P18 image for a
@@ -437,6 +442,7 @@ overrides/
     common_name_aliases.csv  # Git-tracked manual common-name search aliases
     description_overrides.csv  # Git-tracked rejected articles and text fixes
     label_aliases.csv      # Git-tracked reviewed name aliases
+    lineage.csv            # Git-tracked reviewed class, order and family
     model_classes/         # Git-tracked classes and training hours per model
     priority_species.csv   # Git-tracked reviewed taxonomy additions
     retired_ids.csv        # Git-tracked records retired without a successor alias

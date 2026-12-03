@@ -257,6 +257,12 @@
             {% if s.taxon_group %}
             <tr><td>Taxon group</td><td><span class="badge badge-{{ s.taxon_group|lower }}">{{ s.taxon_group }}</span></td></tr>
             {% endif %}
+            {% if s.family %}
+            <tr><td>Classification</td><td><a href="{{ base }}/?group={{ s.taxon_group|urlencode }}">{{ s['class'] }}</a> &rsaquo; {% if s.order %}<a href="{{ base }}/?order={{ s.order|urlencode }}">{{ s.order }}</a> &rsaquo; {% endif %}<a href="{{ base }}/?family={{ s.family|urlencode }}">{{ s.family }}</a> &rsaquo; <a href="{{ base }}/?genus={{ s.genus|urlencode }}"><em>{{ s.genus }}</em></a></td></tr>
+            {% endif %}
+            {% if s.audioset_path %}
+            <tr><td>AudioSet</td><td>{{ s.audioset_path|join(' &rsaquo; '|safe) }}</td></tr>
+            {% endif %}
             {% if s.commonness is not none %}
             {% set c = s.commonness %}
             <tr><td>Commonness</td><td>{{ 'Very common' if c >= 80 else 'Common' if c >= 60 else 'Moderately common' if c >= 40 else 'Uncommon' if c >= 20 else 'Rare' }} ({{ c|round|int }}/100)<br><small style="color: var(--muted);">How often it is observed on iNaturalist compared with other {{ s.taxon_group }}, not how abundant it is</small></td></tr>

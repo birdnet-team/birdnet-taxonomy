@@ -28,6 +28,7 @@ except `inat_id` and `observationorg_id`, which are integers or `null`.
 | `common_name` | English display name, or the scientific name when there is none |
 | `common_name_alt` | The Clements/eBird English name of a bird, when it differs from `common_name` |
 | `taxon_group` | Group such as `Aves`; sound classes use `Anthropogenic`, `Geophony`, `Human`, `Music`, or `Soundscape` |
+| `class`, `order`, `family`, `genus` | The species' place in the taxonomy; see [Lineage](#lineage). Empty for sound classes |
 | `record_type` | `species` or `sound_class` |
 | `common_names` | Locale → common name |
 | `common_name_aliases`, `scientific_name_aliases` | Search aliases; see [Aliases and Description Sources](#aliases-and-description-sources) |
@@ -46,6 +47,7 @@ except `inat_id` and `observationorg_id`, which are integers or `null`.
 | `metadata_quality_score`, `metadata_quality_flags` | See [Quality Filter](#quality-filter) |
 | `low_resource` | See [Low-Resource Records](#low-resource-records) |
 | `models` | See [Models](#models) |
+| `audioset_path` | Sound classes only: the class's path in the AudioSet ontology, top class first; see [Lineage](#lineage). A list in the JSON, joined by ` > ` in the CSV |
 | `audioset_id`, `parent` | Sound classes only: the AudioSet ID and the parent class, which can be empty. The CSV has `audioset_id` for every record, empty for species |
 
 Description sources are `wikipedia`, `llm` (LLM translation or shortening of Wikipedia
@@ -120,6 +122,29 @@ different recording effort (birds vs. insects) on the same scale. Raw
 observation counts are used only inside the build (quality score, tie-breaks)
 and are not published. The web UI labels it very common (80+), common (60+),
 moderately common (40+), uncommon (20+), or rare (below 20).
+
+## Lineage
+
+Every species has `class`, `order`, `family` and `genus`. Intermediate ranks such as
+suborder or subfamily are left out, because only some groups have them.
+
+| Group | Source |
+|-------|--------|
+| Birds | AviList's order and family; `class` is `Aves` |
+| Other animals | iNaturalist's ancestors of the species' taxon |
+| Species without an iNaturalist taxon | The lineage of another species of the same genus in the taxonomy |
+
+`genus` is the first word of `scientific_name`. `class` equals `taxon_group`, except where
+iNaturalist ranks the group differently. A reviewed row in `overrides/lineage.csv`
+(`scientific_name`, `class`, `order`, `family`, `source`, `notes`) wins over the sources, and
+the build fails on a species without a class or family.
+
+Sound classes have no ranks. Those with an `audioset_id` get `audioset_path`, their path in
+the [AudioSet ontology](https://github.com/audioset/ontology) (CC BY-SA 4.0), for example
+`["Sounds of things", "Vehicle", "Aircraft", "Helicopter"]`. Where AudioSet gives a class
+several parents, the path follows the one that leads to the record's reviewed `parent`,
+otherwise the first one AudioSet lists. `parent` itself stays the reviewed hierarchy among
+the taxonomy's own sound classes and can differ from AudioSet's.
 
 ## Models
 
