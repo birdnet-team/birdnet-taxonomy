@@ -54,6 +54,7 @@ TAXA_URL = "https://api.inaturalist.org/v1/taxa"
 COUNTS_PER_PAGE = 500  # max for species_counts endpoint
 TAXA_BATCH_SIZE = 30   # IDs per taxa batch request
 STATUS_KEY = "status_checked"  # date the iNat taxon status was last verified
+LINEAGE_KEY = "lineage"        # {rank: name} of the taxon's ancestors
 
 _shutdown = setup_shutdown()
 
@@ -332,8 +333,18 @@ def extract_record(result: dict, group_name: str, sound_count: int) -> dict:
         "sound_observations_count": sound_count,
         "preferred_common_name": names["preferred_common_name"],
         "extinct": bool(result.get("extinct", False)),
+        **_lineage_fields(result),
         **_status_fields(result),
     }
+
+
+def _lineage_fields(result: dict) -> dict:
+    """Ancestors as {rank: name}. Only a lookup by taxon ID returns them, so a
+    result without them leaves the record's lineage as it is."""
+    if "ancestors" not in result:
+        return {}
+    return {LINEAGE_KEY: {a["rank"]: a["name"] for a in result["ancestors"]
+                          if a.get("rank") and a.get("name")}}
 
 
 def _status_fields(result: dict) -> dict:
@@ -967,6 +978,7 @@ def refresh_taxon_status(existing: dict, delay: float, all_names: bool,
                 # Photos get replaced or deleted on iNat; counts grow.
                 rec.update(_photo_fields(result))
                 rec["observations_count"] = result.get("observations_count", 0)
+            rec.update(_lineage_fields(result))
             rec.update(_status_fields(result))
             checked += 1
         if (batch_idx + 1) % 50 == 0 or batch_idx == len(batches) - 1:
@@ -1027,6 +1039,46 @@ def refresh_taxon_status(existing: dict, delay: float, all_names: bool,
     save_json(existing, OUTPUT_FILE)
     print(f"  Status refresh complete: {checked} checked, {new_count} replacements added")
     return new_count
+
+
+def _lineage_pending(existing: dict) -> list[dict]:
+    """Records with an iNat taxon and no lineage yet. Birds are left out: the
+    build takes their order and family from AviList."""
+    return [
+        rec for rec in existing.values()
+        if rec.get("inat_id") is not None and LINEAGE_KEY not in rec
+        and rec.get("taxon_group") != "Aves"
+    ]
+
+
+def fetch_lineage(existing: dict, delay: float, limit: int = 0) -> int:
+    """Fetch the ancestors (class, order, family, ...) of records that lack them."""
+    print(f"\n{'='*60}")
+    print("Lineage")
+    todo = _lineage_pending(existing)
+    if limit:
+        todo = todo[:limit]
+    print(f"  Need lineage: {len(todo)} records")
+
+    done = 0
+    batches = [todo[i:i + TAXA_BATCH_SIZE] for i in range(0, len(todo), TAXA_BATCH_SIZE)]
+    for batch_idx, batch in enumerate(batches):
+        if is_shutting_down():
+            break
+        results = _fetch_taxa_status([rec["inat_id"] for rec in batch], delay)
+        if results is None:
+            continue  # retried on the next run
+        by_id = {r.get("id"): r for r in results}
+        for rec in batch:
+            result = by_id.get(rec["inat_id"])
+            if result is not None:
+                rec.update(_lineage_fields(result))
+                done += LINEAGE_KEY in rec
+        if (batch_idx + 1) % 50 == 0 or batch_idx == len(batches) - 1:
+            print(f"  Fetched {done}/{len(todo)}", flush=True)
+            save_json(existing, OUTPUT_FILE)
+        time.sleep(delay)
+    return done
 
 
 # ── Priority species ──────────────────────────────────────────────────
@@ -1450,6 +1502,10 @@ def main():
         help="Only run the taxon status refresh phase"
     )
     parser.add_argument(
+        "--lineage-only", action="store_true",
+        help="Only fetch the lineage (class, order, family, genus) of records that lack it"
+    )
+    parser.add_argument(
         "--refresh-status", action="store_true",
         help="Re-check the iNat status of all records, not just unchecked ones"
     )
@@ -1492,6 +1548,7 @@ def main():
             if v.get("inat_id") is not None and (args.refresh_status or STATUS_KEY not in v)
         )
         print(f"  Taxon status checks pending: {unchecked}")
+        print(f"  Lineage lookups pending: {len(_lineage_pending(existing))}")
         return
 
     inat_cfg = cfg.get("inat", {})
@@ -1499,7 +1556,7 @@ def main():
         args.save_every = inat_cfg.get("save_every", 500)
     total_new = 0
     only_phase = (args.avilist_only or args.obs_photos_only
-                  or args.priority_only or args.status_only)
+                  or args.priority_only or args.status_only or args.lineage_only)
 
     if not only_phase:
         for group in groups:
@@ -1512,7 +1569,7 @@ def main():
 
     # Priority species — reviewed exceptions / issue-driven additions
     if (not args.skip_priority and not args.avilist_only and not args.status_only
-            and not args.obs_photos_only and not is_shutting_down()):
+            and not args.obs_photos_only and not args.lineage_only and not is_shutting_down()):
         priority_new = fetch_priority_species(
             existing, cfg,
             delay=inat_cfg.get("request_delay", 1.1),
@@ -1525,7 +1582,7 @@ def main():
 
     # AviList reconciliation — find AviList species missing from iNat data
     if (not args.skip_avilist and not args.obs_photos_only and not args.priority_only
-            and not args.status_only and not is_shutting_down()):
+            and not args.status_only and not args.lineage_only and not is_shutting_down()):
         avilist_new = reconcile_avilist(
             existing, cfg,
             delay=inat_cfg.get("request_delay", 1.1),
@@ -1537,7 +1594,7 @@ def main():
 
     # Taxon status — drop retired (swapped/merged) taxa, fetch their replacements
     if (not args.skip_status and not args.avilist_only and not args.obs_photos_only
-            and not args.priority_only and not is_shutting_down()):
+            and not args.priority_only and not args.lineage_only and not is_shutting_down()):
         total_new += refresh_taxon_status(
             existing,
             delay=inat_cfg.get("request_delay", 1.1),
@@ -1548,9 +1605,14 @@ def main():
             refresh_names=args.refresh_names,
         )
 
+    # Lineage — ancestors of records fetched before they were kept
+    if (not args.avilist_only and not args.obs_photos_only and not args.priority_only
+            and not args.status_only and not is_shutting_down()):
+        fetch_lineage(existing, delay=inat_cfg.get("request_delay", 1.1), limit=args.limit)
+
     # Observation photo fallback — CC-licensed photos from observations
     if (not args.skip_obs_photos and not args.new_only and not args.status_only
-            and not args.priority_only and not is_shutting_down()):
+            and not args.priority_only and not args.lineage_only and not is_shutting_down()):
         obs_found = fetch_obs_photos(
             existing,
             delay=inat_cfg.get("request_delay", 1.1),

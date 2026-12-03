@@ -78,6 +78,9 @@ XC_DATA_FILE = RAW_DIR / "xc_data.json"
 OBSERVATIONORG_DATA_FILE = RAW_DIR / "observationorg_data.json"
 AVICOMMONS_FILE = RAW_DIR / "avicommons_data.json"
 SOUND_CLASSES_FILE = RAW_DIR / "sound_classes.json"
+AUDIOSET_ONTOLOGY_FILE = RAW_DIR / "audioset_ontology.json"
+LINEAGE_FILE = ROOT / "overrides" / "lineage.csv"
+LINEAGE_RANKS = ("class", "order", "family", "genus")
 TAXONOMY_FILE = RAW_DIR / "taxonomy.json"
 MANUAL_OVERRIDES_FILE = ROOT / "overrides" / "species_overrides.csv"
 MANUAL_ALIASES_FILE = ROOT / "overrides" / "species_aliases.csv"
@@ -661,6 +664,135 @@ def clean_common_aliases(values: list[str] | tuple[str, ...] | set[str]) -> list
         seen.add(key)
         result.append(value)
     return result
+
+
+def load_lineage_overrides() -> dict[str, dict[str, str]]:
+    """Reviewed class, order and family in overrides/lineage.csv, for species the
+    sources give none for, or a wrong one: {species: {rank: name}}."""
+    result: dict[str, dict[str, str]] = {}
+    if not LINEAGE_FILE.exists():
+        return result
+    with open(LINEAGE_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            name = (row.get("scientific_name") or "").strip()
+            ranks = {rank: (row.get(rank) or "").strip() for rank in ("class", "order", "family")}
+            if not name or name in result or not all(
+                    re.fullmatch(r"[A-Z][a-z]+", value) for value in ranks.values()):
+                raise ValueError(f"{LINEAGE_FILE}: line {line_no}: needs a species not listed "
+                                 f"before and a class, order and family")
+            result[name] = ranks
+    return result
+
+
+def _avilist_lineage(cfg: dict) -> dict[str, dict[str, str]]:
+    """Order and family of each AviList species."""
+    csv_name = cfg.get("avilist", {}).get("csv_file", "")
+    result: dict[str, dict[str, str]] = {}
+    if not csv_name or not (RAW_DIR / csv_name).exists():
+        return result
+    with open(RAW_DIR / csv_name, encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter=";"):
+            if row.get("Taxon_rank") == "species":
+                result[(row.get("Scientific_name") or "").strip()] = {
+                    "class": "Aves",
+                    "order": (row.get("Order") or "").strip().capitalize(),
+                    "family": (row.get("Family") or "").strip(),
+                }
+    return result
+
+
+def _audioset_paths(records: list[dict]) -> dict[str, list[str]]:
+    """Each sound class's path in the AudioSet ontology, top class first.
+
+    A class with several AudioSet parents takes the one that leads to the
+    record's reviewed parent class, else the first one AudioSet lists.
+    """
+    ontology = load_json(AUDIOSET_ONTOLOGY_FILE)
+    nodes = {node["id"]: node for node in ontology} if isinstance(ontology, list) else {}
+    parents: dict[str, list[str]] = {}
+    for node in nodes.values():
+        for child in node.get("child_ids", []):
+            parents.setdefault(child, []).append(node["id"])
+
+    def ancestors(node_id: str) -> set[str]:
+        found = set()
+        stack = list(parents.get(node_id, []))
+        while stack:
+            current = stack.pop()
+            if current not in found:
+                found.add(current)
+                stack.extend(parents.get(current, []))
+        return found
+
+    def path(node_id: str, prefer: str) -> list[str]:
+        ids = [node_id]
+        while parents.get(ids[0]):
+            options = parents[ids[0]]
+            choice = next((p for p in options if prefer and (p == prefer or prefer in ancestors(p))),
+                          options[0])
+            ids.insert(0, choice)
+        return [nodes[i]["name"] for i in ids]
+
+    by_name = {r["scientific_name"]: r for r in records if is_sound_class_record(r)}
+    result = {}
+    for name, rec in by_name.items():
+        if rec.get("audioset_id") in nodes:
+            parent = by_name.get(rec.get("parent") or "", {})
+            result[name] = path(rec["audioset_id"], parent.get("audioset_id", ""))
+    return result
+
+
+def assign_lineage(records: list[dict], cfg: dict, bird_splits: dict[str, str]) -> None:
+    """Set class, order, family and genus on species and audioset_path on sound classes.
+
+    Birds follow AviList and other animals iNaturalist. A species without an
+    iNaturalist taxon takes the lineage of another species of its genus.
+    overrides/lineage.csv wins over all of them. Fails on a species without a
+    class or family.
+    """
+    overrides = load_lineage_overrides()
+    unknown = sorted(set(overrides) - {r["scientific_name"] for r in records})
+    if unknown:
+        raise ValueError(f"{LINEAGE_FILE} references unknown species: {', '.join(unknown[:10])}")
+    avilist = _avilist_lineage(cfg)
+    inat = {rec.get("inat_id"): rec.get("lineage") or {} for rec in load_json(INAT_FILE).values()}
+    audioset = _audioset_paths(records)
+
+    by_genus: dict[tuple[str, str], dict[str, str]] = {}
+    pending = []
+    for rec in records:
+        name = rec["scientific_name"]
+        if is_sound_class_record(rec):
+            rec.update({rank: "" for rank in LINEAGE_RANKS})
+            rec["audioset_path"] = audioset.get(name, [])
+            continue
+        if rec["taxon_group"] == "Aves":
+            source = avilist.get(name) or avilist.get(bird_splits.get(name, "")) or {}
+        else:
+            source = inat.get(rec.get("inat_id")) or {}
+        source = overrides.get(name) or source
+        lineage = {rank: source.get(rank, "") for rank in ("class", "order", "family")}
+        lineage["genus"] = name.split()[0]
+        rec.update(lineage)
+        if lineage["class"] and lineage["family"]:
+            by_genus.setdefault((rec["taxon_group"], lineage["genus"]), lineage)
+        else:
+            pending.append(rec)
+
+    missing = []
+    for rec in pending:
+        congener = by_genus.get((rec["taxon_group"], rec["genus"]))
+        if congener:
+            rec.update(congener)
+        else:
+            missing.append(rec["scientific_name"])
+    if missing:
+        raise ValueError(f"No class or family for {len(missing)} species; fetch it with "
+                         f"`python -m collectors.inat --lineage-only` or add it to "
+                         f"{LINEAGE_FILE}: {', '.join(missing[:20])}")
+    print(f"  Lineage: {len(records) - len(pending)} from the sources, "
+          f"{len(pending)} from a species of the same genus, {len(overrides)} reviewed; "
+          f"{len(audioset)} sound classes with an AudioSet path")
 
 
 def load_model_classes() -> dict[str, dict[str, dict]]:
@@ -3030,6 +3162,9 @@ def build_metadata(taxonomy: dict, wiki: dict,
     # Assign BirdNET species IDs (persistent; ranges per record kind)
     id_state = _assign_bn_ids(records)
 
+    # Class, order, family and genus; AudioSet path of sound classes
+    assign_lineage(records, load_config(), load_bird_splits())
+
     # Models that have the record as a class, with their training data
     model_classes = load_model_classes()
     unknown_ids = sorted(set(model_classes) - {r["birdnet_id"] for r in records})
@@ -3108,10 +3243,11 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
     base_cols = [
         "birdnet_id",
         "scientific_name", "common_name", "common_name_alt", "taxon_group",
+        "class", "order", "family", "genus",
         "record_type", "scientific_name_aliases", "common_name_aliases",
         "inat_id", "ebird_code", "ebird_code_aliases", "gbif_id", "ncbi_id",
         "avibase_id", "birdlife_id", "ml_taxon_code", "xc_name",
-        "observationorg_id", "wikidata_qid", "audioset_id",
+        "observationorg_id", "wikidata_qid", "audioset_id", "audioset_path",
         "split_from", "split_from_checklist",
         "commonness",
         "description_source",
@@ -3134,6 +3270,7 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
         row["scientific_name_aliases"] = "|".join(rec.get("scientific_name_aliases", []))
         row["common_name_aliases"] = "|".join(rec.get("common_name_aliases", []))
         row["ebird_code_aliases"] = "|".join(rec.get("ebird_code_aliases", []))
+        row["audioset_path"] = " > ".join(rec.get("audioset_path", []))
         row["metadata_quality_flags"] = "|".join(rec.get("metadata_quality_flags", []))
         row["low_resource"] = "1" if rec.get("low_resource") else "0"
         row["image_url"] = (rec.get("image") or {}).get("medium", "")

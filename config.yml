@@ -194,6 +194,11 @@ csv_export:
     - zh
     - zh_CN
 
+# AudioSet ontology (CC BY-SA 4.0): the sound class collector downloads it, and
+# the build takes each sound class's path in the ontology from it.
+audioset:
+  ontology_url: "https://raw.githubusercontent.com/audioset/ontology/master/ontology.json"
+
 # Models built on this taxonomy. `classes` is a tracked CSV with one row per
 # BirdNET ID the model was trained on: whether the released model has the class
 # and the hours of training audio. `key` names the model's CSV columns, and

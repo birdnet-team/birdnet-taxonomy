@@ -110,6 +110,8 @@ only copy of a fix.
 - `overrides/species_overrides.csv`: images, crop anchors, `gbif_id`, and `ebird_code`.
 - `overrides/sound_class_names.csv`: localized names of sound classes (`source`: `reviewed` or `llm`).
 - `overrides/split_from.csv`: the former name of a split species.
+- `overrides/lineage.csv`: reviewed class, order and family of a species the sources give
+  none for, or a wrong one.
 - `overrides/model_classes/`: per model in `config.yml` (`models`), the classes it was
   trained on by BirdNET ID, whether the release has them, and their training hours.
 - `overrides/priority_species.csv`: a row's `inat_id` wins over any cached record.
@@ -151,7 +153,8 @@ only copy of a fix.
   `bn_id_changes.csv`, and the files in `overrides/` (`species_overrides.csv`,
   `species_aliases.csv`, `common_name_aliases.csv`, `bird_splits.csv`,
   `priority_species.csv`, `sound_classes.csv`, `sound_class_names.csv`,
-  `description_overrides.csv`, `label_aliases.csv`, `split_from.csv`, `retired_ids.csv`)
+  `description_overrides.csv`, `label_aliases.csv`, `split_from.csv`, `retired_ids.csv`,
+  `lineage.csv`)
   are git-tracked and meaningful.
 - Secrets (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XC_API_KEY`, etc.)
   live in `.env`, never in `config.yml` or source.

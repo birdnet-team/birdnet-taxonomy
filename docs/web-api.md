@@ -91,7 +91,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 
 | Route | Description |
 |-------|-------------|
-| `/` | Home page — search, browse, filter by taxon group, to the classes of a model, and by hours of training audio; sort by training audio. Each card marks the classes of a model with a checkmark and the model's short name, and the result line gives the total hours of training audio; the species page shows a record's hours. Browsing shows the most common species first, a search its best matches first |
+| `/` | Home page — search, browse, filter by taxon group, to the classes of a model, by hours of training audio, and by `order`, `family` or `genus` (the lineage on a species page links here); sort by training audio. Each card marks the classes of a model with a checkmark and the model's short name, and the result line gives the total hours of training audio; the species page shows a record's hours. Browsing shows the most common species first, a search its best matches first |
 | `/species/{name}` | Species detail page (HTML) |
 | `/about` | About the dataset (HTML) |
 | `/download` | Download page (HTML) |
@@ -123,6 +123,7 @@ All list/search endpoints (`/api/species`, `/api/search`) support these paramete
 | `locale` | `?locale=en,de,fr` | Filter `common_names` and `descriptions` to specific locales |
 | `sort` | `?sort=-commonness` | Sort by field; prefix `-` for descending. Records without a value come last. `training_hours` sorts by the training audio of the first configured model |
 | `group` | `?group=Aves` | Filter by taxon group |
+| `order`, `family`, `genus` | `?family=Turdidae` | Filter by taxonomic order, family, or genus |
 | `has_image` | `?has_image=true` | Filter species with/without images |
 | `has_description` | `?has_description=true` | Filter species with/without English description |
 | `description_source` | `?description_source=llm,wikipedia` | Filter by description source |

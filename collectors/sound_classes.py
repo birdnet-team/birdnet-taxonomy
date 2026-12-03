@@ -14,6 +14,7 @@ import json
 import urllib.parse
 import urllib.request
 
+from config import load_config
 from collectors._common import (
     RAW_DIR, USER_AGENT, LOCALE_NORMALIZE,
     is_clean_common_name, load_json, load_manual_sound_classes, save_json,
@@ -21,6 +22,7 @@ from collectors._common import (
 from collectors.wikidata import check_commons_licenses
 
 OUTPUT_FILE = RAW_DIR / "sound_classes.json"
+ONTOLOGY_FILE = RAW_DIR / "audioset_ontology.json"
 WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
 
 
@@ -41,6 +43,22 @@ def _sparql_query(query: str) -> list[dict]:
     except Exception as exc:
         print(f"  WARNING: Wikidata query failed: {exc}")
         return []
+
+
+def fetch_audioset_ontology() -> None:
+    """Download the AudioSet ontology, which gives each class its place in the hierarchy."""
+    url = load_config().get("audioset", {}).get("ontology_url", "")
+    if not url:
+        return
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            ontology = json.loads(resp.read())
+    except Exception as exc:
+        print(f"  WARNING: AudioSet ontology download failed: {exc}")
+        return
+    save_json(ontology, ONTOLOGY_FILE)
+    print(f"  Saved: {ONTOLOGY_FILE} ({len(ontology)} AudioSet classes)")
 
 
 def _query_labels_and_images(qids: list[str]) -> tuple[dict[str, dict[str, str]], dict[str, str]]:
@@ -121,6 +139,8 @@ def main() -> None:
         for row in targets:
             print(f"    {row['name']} ({row['group']})")
         return
+
+    fetch_audioset_ontology()
 
     qids = [row["wikidata_qid"] for row in targets if row.get("wikidata_qid")]
     labels_by_qid, image_files_by_qid = _query_labels_and_images(qids)
