@@ -51,6 +51,11 @@
         padding: 0.5rem 0.7rem; border: 1px solid var(--border);
         border-radius: var(--radius); font-size: 0.9rem; background: white;
     }
+    .filter-panel .filter-check {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.5rem 0.7rem; border: 1px solid var(--border);
+        border-radius: var(--radius); font-size: 0.9rem; background: white; cursor: pointer;
+    }
     .filter-panel .filter-clear {
         font-size: 0.85rem; color: var(--muted); cursor: pointer;
         text-decoration: underline; margin-left: 0.3rem;
@@ -85,13 +90,12 @@
         {% endfor %}
     </select>
     {% if models %}
-    <select name="model" form="search-form">
-        <option value="">All records</option>
-        {% for m in models %}
-        <option value="{{ m.key }}" {% if model == m.key %}selected{% endif %}>In {{ m.name }}</option>
-        <option value="-{{ m.key }}" {% if model == '-' ~ m.key %}selected{% endif %}>Not in {{ m.name }}</option>
-        {% endfor %}
-    </select>
+    {% for m in models %}
+    <label class="filter-check" title="Only classes of {{ m.name }}">
+        <input type="checkbox" name="model" value="{{ m.key }}" form="search-form" {% if model == m.key %}checked{% endif %}>
+        In {{ m.label or m.name }}
+    </label>
+    {% endfor %}
     <select name="hours" form="search-form">
         <option value="">Training audio</option>
         <option value="0-1" {% if hours == '0-1' %}selected{% endif %}>Under 1 hour</option>
@@ -144,10 +148,11 @@
                     <span style="font-weight:500; color: var(--muted); font-size: 0.8rem;">{{ s.birdnet_id }}</span> &middot;
                     {% endif %}
                     <span class="badge badge-{{ s.taxon_group|lower }}">{{ s.taxon_group }}</span>
-                    {% set m = (s.models or {}).get(model_name) %}
-                    {% if m %}
-                    &middot; <span style="color: var(--muted); font-size: 0.8rem;" title="{{ model_name }}: {{ 'class of the model' if m.in_model else 'not in the model' }}, hours of training audio">{{ '%.1f'|format(m.training_hours) if m.training_hours >= 0.1 else '&lt;0.1'|safe }} h{% if not m.in_model %} (not in model){% endif %}</span>
+                    {% for m in models %}
+                    {% if ((s.models or {}).get(m.name) or {}).in_model %}
+                    &middot; <span style="color: var(--muted); font-size: 0.8rem; white-space: nowrap;" title="Class of {{ m.name }}">&#10003; {{ m.label or m.name }}</span>
                     {% endif %}
+                    {% endfor %}
                 </div>
             </div>
         </a>
@@ -257,10 +262,11 @@
     const toggle = document.getElementById('filter-toggle');
     const panel = document.getElementById('filter-panel');
     const selects = panel.querySelectorAll('select');
+    const checks = panel.querySelectorAll('input[type="checkbox"]');
     const clear = document.getElementById('filter-clear');
 
     function updateDot() {
-        const active = Array.from(selects).some(s => s.value);
+        const active = Array.from(selects).some(s => s.value) || Array.from(checks).some(c => c.checked);
         toggle.classList.toggle('has-filters', active);
     }
 
@@ -271,11 +277,12 @@
 
     clear.addEventListener('click', function() {
         selects.forEach(s => s.value = '');
+        checks.forEach(c => c.checked = false);
         updateDot();
         document.getElementById('search-form').submit();
     });
 
-    selects.forEach(s => s.addEventListener('change', function() {
+    [...selects, ...checks].forEach(s => s.addEventListener('change', function() {
         updateDot();
         document.getElementById('search-form').submit();
     }));
