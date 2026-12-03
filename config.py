@@ -47,6 +47,11 @@ def get_taxonomy_version() -> str:
     return str(load_config().get("taxonomy", {}).get("version", "")).strip()
 
 
+def get_models() -> list[dict]:
+    """Models that use the taxonomy (config `models`): name, key, classes file, url."""
+    return load_config().get("models") or []
+
+
 def release_file(directory: Path, extension: str) -> Path:
     """Path of a release file, which carries the taxonomy version in its name."""
     return directory / f"{RELEASE_PREFIX}{get_taxonomy_version()}.{extension}"

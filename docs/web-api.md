@@ -91,7 +91,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 
 | Route | Description |
 |-------|-------------|
-| `/` | Home page — search, browse, filter by taxon group. Browsing shows the most common species first, a search its best matches first |
+| `/` | Home page — search, browse, filter by taxon group, by model (in or not in), and by hours of training audio; sort by training audio. Each card shows the hours, and the result line their total. Browsing shows the most common species first, a search its best matches first |
 | `/species/{name}` | Species detail page (HTML) |
 | `/about` | About the dataset (HTML) |
 | `/download` | Download page (HTML) |
@@ -106,7 +106,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 | `/api/download/id-changes` | Download the BirdNET ID changes since the previous version (`BirdNET+_Taxonomy_<version>_id_changes.csv`) |
 | `/api/fields` | List all available field names |
 | `/api/groups` | List taxon groups with counts |
-| `/api/stats` | Dataset statistics |
+| `/api/stats` | Dataset statistics, including each model's number of classes and their hours of training audio |
 | `/docs` | Interactive API docs (Swagger UI) |
 
 `gbif_id`, `ncbi_id`, and `birdlife_id` are strings in `/api/species` and `/api/search`,
@@ -121,11 +121,14 @@ All list/search endpoints (`/api/species`, `/api/search`) support these paramete
 | `fields` | `?fields=scientific_name,common_name` | Return only specified fields (comma-separated) |
 | `exclude` | `?exclude=common_names,descriptions` | Return all fields except these |
 | `locale` | `?locale=en,de,fr` | Filter `common_names` and `descriptions` to specific locales |
-| `sort` | `?sort=-commonness` | Sort by field; prefix `-` for descending. Records without a value come last |
+| `sort` | `?sort=-commonness` | Sort by field; prefix `-` for descending. Records without a value come last. `training_hours` sorts by the training audio of the first configured model |
 | `group` | `?group=Aves` | Filter by taxon group |
 | `has_image` | `?has_image=true` | Filter species with/without images |
 | `has_description` | `?has_description=true` | Filter species with/without English description |
 | `description_source` | `?description_source=llm,wikipedia` | Filter by description source |
+| `model` | `?model=birdnet_v3.0` | Only records that are a class of this model, by its name or key |
+| `min_training_hours` | `?min_training_hours=10` | Minimum hours of training audio in the model named by `model`, or the first configured model |
+| `max_training_hours` | `?max_training_hours=1` | Maximum hours; records without training audio are left out |
 | `min_commonness` | `?min_commonness=80` | Minimum `commonness` (0–100) |
 | `max_commonness` | `?max_commonness=20` | Maximum `commonness` (0–100) |
 | `format` | `?format=csv` | Response format — `json` (default) or `csv` |

@@ -261,6 +261,9 @@
             {% set c = s.commonness %}
             <tr><td>Commonness</td><td>{{ 'Very common' if c >= 80 else 'Common' if c >= 60 else 'Moderately common' if c >= 40 else 'Uncommon' if c >= 20 else 'Rare' }} ({{ c|round|int }}/100)<br><small style="color: var(--muted);">How often it is observed on iNaturalist compared with other {{ s.taxon_group }}, not how abundant it is</small></td></tr>
             {% endif %}
+            {% for name, m in (s.models or {}).items() %}
+            <tr><td>{{ name }}</td><td>{{ 'Class of the model' if m.in_model else 'Not in the model' }}<br><small style="color: var(--muted);">{{ '%.1f'|format(m.training_hours) if m.training_hours >= 0.1 else 'Under 0.1' }} hours of training audio</small></td></tr>
+            {% endfor %}
             {% if s.image_source %}
             <tr><td>Image source</td><td>{{ s.image_source }}</td></tr>
             {% endif %}

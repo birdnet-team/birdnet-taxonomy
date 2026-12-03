@@ -43,7 +43,7 @@ from fastapi.templating import Jinja2Templates
 
 from config import (
     ROOT, LOCALE_NAMES, get_taxonomy_version, load_config,
-    load_root_path, load_host_name, release_file, id_changes_file,
+    load_root_path, load_host_name, release_file, id_changes_file, get_models,
 )
 
 _taxonomy_version = get_taxonomy_version()
@@ -152,6 +152,12 @@ class SpeciesRecord(BaseModel):
         examples=[100.0])
     audioset_id: Optional[str] = Field(None, description="AudioSet ontology ID (sound classes)", examples=["/m/09x0r"])
     parent: Optional[str] = Field(None, description="Nearest broader sound class in the AudioSet hierarchy (sound classes)", examples=["Speech"])
+    models: Optional[dict[str, dict]] = Field(
+        None,
+        description="Models trained on the record, by model name: in_model says whether the released "
+                    "model has the class, training_hours how much training audio it had",
+        examples=[{"BirdNET+ V3.0": {"in_model": True, "training_hours": 428.665}}],
+    )
     low_resource: Optional[bool] = Field(
         None,
         description="true when the record has no real image or English description; image URLs then serve the dummy image",
@@ -253,6 +259,9 @@ class StatsResponse(BaseModel):
     total_species: int = Field(..., examples=[18093])
     groups: dict[str, int] = Field(..., examples=[{"Aves": 11022, "Insecta": 2842, "Amphibia": 2302, "Mammalia": 1369, "Reptilia": 215, "Actinopterygii": 155, "Anthropogenic": 56}])
     locales: list[str] = Field(..., examples=[["af", "ar", "bg", "de", "es", "fr", "ja", "ko", "zh"]])
+    models: dict[str, dict] = Field(
+        ..., description="Per model: its number of classes and their hours of training audio",
+        examples=[{"BirdNET+ V3.0": {"classes": 11725, "training_hours": 58197.1}}])
 
 
 class GroupCount(BaseModel):
@@ -709,7 +718,8 @@ def image_proxy(scientific_name: str,
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 async def home(request: FRequest, q: str = "", group: str = "",
-               lang: str = "", sort: str = "", page: int = 1, per_page: int = 51):
+               lang: str = "", sort: str = "", model: str = "", hours: str = "",
+               page: int = 1, per_page: int = 51):
     """Home page with search and species listing.
 
     Without a chosen sort, browsing shows the most common species first and a
@@ -718,6 +728,18 @@ async def home(request: FRequest, q: str = "", group: str = "",
     page = max(1, page)
     per_page = min(max(1, per_page), MAX_PER_PAGE)
     results = _search(q, group)
+
+    # `model` is a model key, or "-<key>" for records that are not in the model.
+    models = get_models()
+    model_name = _model_name(model.lstrip("-"))
+    if model and model_name:
+        want = not model.startswith("-")
+        results = [r for r in results
+                   if bool((r.get("models") or {}).get(model_name, {}).get("in_model")) == want]
+    low, high = HOURS_RANGES.get(hours, (None, None))
+    if low is not None:
+        results = [r for r in results
+                   if (h := _training_hours(r, model_name)) is not None and low <= h < high]
 
     def _name_sort_key(r):
         name = r.get("common_name") or r.get("scientific_name", "")
@@ -733,8 +755,11 @@ async def home(request: FRequest, q: str = "", group: str = "",
         results = sorted(results, key=lambda r: r.get("commonness") or 0, reverse=True)
     elif sort == "bn":
         results = sorted(results, key=lambda r: r.get("birdnet_id") or "")
+    elif sort in ("hours", "hours-asc"):
+        results = _sort_species(results, "-training_hours" if sort == "hours" else "training_hours")
 
     total = len(results)
+    total_hours = sum(_training_hours(r, model_name) or 0 for r in results)
     start = (page - 1) * per_page
     end = start + per_page
     page_results = results[start:end]
@@ -749,6 +774,11 @@ async def home(request: FRequest, q: str = "", group: str = "",
         group=group,
         lang=lang,
         sort=sort,
+        model=model,
+        hours=hours,
+        models=models,
+        model_name=model_name,
+        total_hours=total_hours,
         locales=_all_locales,
         groups=groups,
         total=total,
@@ -943,11 +973,35 @@ def _project(record: dict, fields: str | None, exclude: str | None,
     return rec
 
 
+# Home page filter: training audio in hours, lower bound included.
+HOURS_RANGES = {
+    "0-1": (0, 1), "1-10": (1, 10), "10-100": (10, 100), "100-": (100, float("inf")),
+}
+
+
+def _model_name(model: str = "") -> str:
+    """Name of the model given by name or key; the first configured model by default."""
+    models = get_models()
+    for m in models:
+        if model.lower() in (m["name"].lower(), m["key"].lower()):
+            return m["name"]
+    return models[0]["name"] if models and not model else ""
+
+
+def _training_hours(rec: dict, model_name: str) -> float | None:
+    """Hours of training audio the model had for the record, or None."""
+    entry = (rec.get("models") or {}).get(model_name)
+    return entry["training_hours"] if entry else None
+
+
 def _filter_species(data: list[dict], *,
                     group: str = "",
                     has_image: str = "",
                     has_description: str = "",
                     description_source: str = "",
+                    model: str = "",
+                    min_training_hours: float | None = None,
+                    max_training_hours: float | None = None,
                     min_commonness: float | None = None,
                     max_commonness: float | None = None) -> list[dict]:
     """Apply boolean / range filters to a species list."""
@@ -970,6 +1024,18 @@ def _filter_species(data: list[dict], *,
         sources = {s.strip().lower() for s in description_source.split(",") if s.strip()}
         result = [r for r in result
                   if (r.get("description_source") or "").lower() in sources]
+
+    model_name = _model_name(model)
+    if model:
+        result = [r for r in result
+                  if (r.get("models") or {}).get(model_name, {}).get("in_model")]
+
+    if min_training_hours is not None:
+        result = [r for r in result if (_training_hours(r, model_name) or 0) >= min_training_hours]
+
+    if max_training_hours is not None:
+        result = [r for r in result
+                  if (h := _training_hours(r, model_name)) is not None and h <= max_training_hours]
 
     if min_commonness is not None:
         result = [r for r in result
@@ -996,6 +1062,13 @@ def _sort_species(data: list[dict], sort: str) -> list[dict]:
         if isinstance(v, (int, float)):
             return (0, v)
         return (0, str(v).lower())
+
+    if key == "training_hours":
+        # Of the first configured model.
+        name = _model_name()
+        present = [r for r in data if _training_hours(r, name) is not None]
+        return (sorted(present, key=lambda r: _training_hours(r, name), reverse=desc)
+                + [r for r in data if _training_hours(r, name) is None])
 
     # Records without a value go last in either direction.
     present = [r for r in data if r.get(key) is not None]
@@ -1069,6 +1142,14 @@ async def api_stats():
         "total_species": len(_species_list),
         "groups": dict(sorted(groups.items())),
         "locales": [code for code, _ in _all_locales],
+        "models": {
+            m["name"]: {
+                "classes": len(entries := [e for r in _species_list
+                                           if (e := (r.get("models") or {}).get(m["name"])) and e["in_model"]]),
+                "training_hours": round(sum(e["training_hours"] for e in entries), 1),
+            }
+            for m in get_models()
+        },
     }
 
 
@@ -1106,6 +1187,9 @@ async def api_search(
     has_image: str = Query("", description="Filter: true/false"),
     has_description: str = Query("", description="Filter: true/false"),
     description_source: str = Query("", description="Filter by source (wikipedia, audioset, llm, llm_fallback)"),
+    model: str = Query("", description="Only classes of this model, by name or key (e.g. birdnet_v3.0)"),
+    min_training_hours: Optional[float] = Query(None, ge=0, description="Minimum hours of training audio in the model (default: the first model)"),
+    max_training_hours: Optional[float] = Query(None, ge=0, description="Maximum hours of training audio; records without training audio are left out"),
     min_commonness: Optional[float] = Query(None, ge=0, le=100, description="Minimum commonness (0-100)"),
     max_commonness: Optional[float] = Query(None, ge=0, le=100, description="Maximum commonness (0-100)"),
     sort: str = Query("", description="Sort field (prefix '-' for desc, e.g. -commonness)"),
@@ -1121,7 +1205,8 @@ async def api_search(
     results = _filter_species(
         results, group=group,
         has_image=has_image, has_description=has_description,
-        description_source=description_source,
+        description_source=description_source, model=model,
+        min_training_hours=min_training_hours, max_training_hours=max_training_hours,
         min_commonness=min_commonness, max_commonness=max_commonness,
     )
     results = _sort_species(results, sort)
@@ -1180,6 +1265,9 @@ async def api_species_list(
     has_image: str = Query("", description="Filter: true/false"),
     has_description: str = Query("", description="Filter: true/false"),
     description_source: str = Query("", description="Filter by source (wikipedia, audioset, llm, llm_fallback)"),
+    model: str = Query("", description="Only classes of this model, by name or key (e.g. birdnet_v3.0)"),
+    min_training_hours: Optional[float] = Query(None, ge=0, description="Minimum hours of training audio in the model (default: the first model)"),
+    max_training_hours: Optional[float] = Query(None, ge=0, description="Maximum hours of training audio; records without training audio are left out"),
     min_commonness: Optional[float] = Query(None, ge=0, le=100, description="Minimum commonness (0-100)"),
     max_commonness: Optional[float] = Query(None, ge=0, le=100, description="Maximum commonness (0-100)"),
     sort: str = Query("", description="Sort field (prefix '-' for desc, e.g. -commonness)"),
@@ -1195,7 +1283,8 @@ async def api_species_list(
     data = _filter_species(
         base_list, group=group,
         has_image=has_image, has_description=has_description,
-        description_source=description_source,
+        description_source=description_source, model=model,
+        min_training_hours=min_training_hours, max_training_hours=max_training_hours,
         min_commonness=min_commonness, max_commonness=max_commonness,
     )
     data = _sort_species(data, sort)
