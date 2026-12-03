@@ -40,6 +40,8 @@ except `inat_id` and `observationorg_id`, which are integers or `null`.
 | `image_crop_anchor` | `1`–`9` when a reviewed crop position overrides smart crop, otherwise `null` |
 | `avicommons_image` | Reference to a bird's Avicommons photo, or `null` |
 | `inat_id`, `ebird_code`, `gbif_id`, `ncbi_id`, `avibase_id`, `birdlife_id`, `ml_taxon_code`, `xc_name`, `observationorg_id`, `wikidata_qid` | External identifiers; see [Identifiers](taxonomy.md#identifiers) |
+| `ebird_code_aliases` | Codes of eBird species that the record includes as aliases, because AviList lumps them; empty otherwise |
+| `split_from`, `split_from_checklist` | For a reviewed split: the scientific name that covered the species before, and the checklist edition that split it; see [Split Species](taxonomy.md#split-species). Empty otherwise |
 | `commonness` | See [Commonness](#commonness); `null` for sound classes |
 | `metadata_quality_score`, `metadata_quality_flags` | See [Quality Filter](#quality-filter) |
 | `low_resource` | See [Low-Resource Records](#low-resource-records) |

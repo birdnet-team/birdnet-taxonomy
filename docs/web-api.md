@@ -76,7 +76,7 @@ in the linked policy.
 - BirdNET ID (e.g., `BN10484`)
 - Scientific alias from `scientific_name_aliases`
 - Common-name alias from `common_name_aliases`
-- eBird species code (e.g., `eurbla`)
+- eBird species code (e.g., `eurbla`), including the codes in `ebird_code_aliases`
 - Macaulay Library taxon code (e.g., `eurbla`, or `t-…` for non-birds)
 - Xeno-Canto name (`xc_name`)
 - iNaturalist taxon ID (e.g., `12716`)

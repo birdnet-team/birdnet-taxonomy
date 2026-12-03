@@ -54,6 +54,20 @@ are part of the accepted name.
   code, and English name (looked up by scientific name in the eBird taxonomy).
 - Species AviList marks as extinct are excluded; possibly extinct and
   extinct-in-the-wild species are kept.
+- An eBird species that AviList ranks as a subspecies becomes an alias of the AviList
+  species, also when iNaturalist does not list it. Its eBird code goes into
+  `ebird_code_aliases`, so data keyed by eBird code still resolves to one record
+  (e.g. the six swamphens of eBird to *Porphyrio porphyrio*).
+
+### Split Species
+
+Data on an older checklist reports a split species under the name that covered it before
+(*Setophaga aestiva* as *Setophaga petechia* until Clements v2025). That name is not an
+alias, because it still names another species. Reviewed splits are listed in
+`overrides/split_from.csv` (`scientific_name`, `split_from`, `checklist`, `notes`) and
+published as `split_from` and `split_from_checklist`. The same fields cover a name that
+changed its meaning (*Strix butleri* named the Desert Owl *Strix hadorami* until 2015).
+The build fails on an unknown species or a former name that is an alias of the same record.
 
 Non-bird groups are included through configured iNaturalist coverage rules and
 reviewed priority species additions.
@@ -81,6 +95,9 @@ names become aliases of the replacement taxon.
   surviving one. IDs NCBI no longer knows, that name a sample ("*Hyperolius* cf.
   *platyceps* JK-2009"), or that NCBI gives to another species of the taxonomy are
   dropped.
+- `ebird_code` is an eBird species code. Where eBird has an AviList species only as a
+  subspecies group, a reviewed `ebird_code` in `overrides/species_overrides.csv` gives the
+  group's code (*Sphenopsis piurae*: `bkehem1`), which is also its Macaulay Library code.
 - Identifiers must match their format: numeric GBIF, NCBI, BirdLife, and
   observation.org IDs; 8-hex Avibase IDs; lowercase eBird codes; `Q`-prefixed
   Wikidata QIDs.

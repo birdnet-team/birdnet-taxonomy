@@ -87,7 +87,7 @@ part of the accepted name.
 
 ## Manual Overrides
 
-Community-maintained manual overrides live in `overrides/species_overrides.csv` and are applied during `python -m build.metadata`. They are tracked in Git and always take precedence over fetched image data. Current support covers image replacement and manual crop anchoring.
+Community-maintained manual overrides live in `overrides/species_overrides.csv` and are applied during `python -m build.metadata`. They are tracked in Git and always take precedence over fetched data. Current support covers image replacement, manual crop anchoring, and replacement GBIF and eBird identifiers.
 
 Rules:
 
@@ -95,6 +95,7 @@ Rules:
 - If any of `image_url`, `image_author`, `image_license`, or `image_source` is set, all four are required.
 - `image_crop_anchor` is optional and must be an integer from `1` to `9`: a 3×3 grid position that bypasses smart crop, where `5` is center crop, `3` is top-right, `7` is bottom-left, etc.
 - `gbif_id` is optional and replaces a wrong GBIF key, such as a homonym in another kingdom. Say why in `notes`.
+- `ebird_code` is optional and gives the code of the eBird subspecies group that matches a species eBird does not rank as one. Say why in `notes`.
 - `source_url` and `notes` are optional but useful for review.
 
 The build fails on invalid anchors, duplicate rows, partial image overrides, or unknown species names.

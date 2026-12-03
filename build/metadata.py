@@ -85,6 +85,7 @@ MANUAL_SPLITS_FILE = ROOT / "overrides" / "bird_splits.csv"
 PRIORITY_SPECIES_FILE = ROOT / "overrides" / "priority_species.csv"
 LABEL_ALIASES_FILE = ROOT / "overrides" / "label_aliases.csv"
 SOUND_CLASS_NAMES_FILE = ROOT / "overrides" / "sound_class_names.csv"
+SPLIT_FROM_FILE = ROOT / "overrides" / "split_from.csv"
 BN_IDS_FILE = ROOT / "bn_ids.json"
 BN_ID_CHANGES_FILE = ROOT / "bn_id_changes.csv"
 RETIRED_IDS_FILE = ROOT / "overrides" / "retired_ids.csv"
@@ -486,6 +487,7 @@ def load_manual_overrides() -> dict[str, dict]:
                 **image_fields,
                 "image_crop_anchor": crop_anchor,
                 "gbif_id": (row.get("gbif_id") or "").strip(),
+                "ebird_code": (row.get("ebird_code") or "").strip(),
                 "source_url": (row.get("source_url") or "").strip(),
                 "notes": (row.get("notes") or "").strip(),
             }
@@ -595,6 +597,27 @@ def load_bird_splits() -> dict[str, str]:
                     f"{MANUAL_SPLITS_FILE}: line {line_no}: duplicate or self-referencing '{sci}'"
                 )
             splits[sci] = parent
+    return splits
+
+
+def load_split_from() -> dict[str, dict]:
+    """Reviewed splits in overrides/split_from.csv:
+    {species: {split_from: the name that covered it before, checklist: the edition}}."""
+    if not SPLIT_FROM_FILE.exists():
+        return {}
+    splits: dict[str, dict] = {}
+    with open(SPLIT_FROM_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            sci = (row.get("scientific_name") or "").strip()
+            former = (row.get("split_from") or "").strip()
+            checklist = (row.get("checklist") or "").strip()
+            if (not is_clean_scientific_name(sci) or not is_clean_scientific_name(former)
+                    or sci == former or not checklist):
+                raise ValueError(f"{SPLIT_FROM_FILE}: line {line_no}: needs two different "
+                                 "scientific names and a checklist")
+            if sci in splits:
+                raise ValueError(f"{SPLIT_FROM_FILE}: line {line_no}: duplicate '{sci}'")
+            splits[sci] = {"split_from": former, "checklist": checklist}
     return splits
 
 
@@ -744,6 +767,9 @@ def print_manual_override_stats(overrides: dict[str, dict]):
             parts.append("image")
         if override.get("image_crop_anchor") is not None:
             parts.append(f"crop={override['image_crop_anchor']}")
+        for field in ("gbif_id", "ebird_code"):
+            if override.get(field):
+                parts.append(f"{field}={override[field]}")
         if override.get("source_url"):
             parts.append(f"source={override['source_url']}")
         if override.get("notes"):
@@ -1409,6 +1435,18 @@ def build_taxonomy(inat: dict, avilist_rows: list[dict],
             match_source="avilist_only",
         )
         stats["avilist_only"] += 1
+
+    # An eBird species that AviList ranks as a subspecies resolves to the
+    # AviList species.
+    for name in ebird_by_sci:
+        parts = name.split()
+        if name in taxonomy or len(parts) != 2:
+            continue
+        parents = avilist_subspecies.get((parts[0], parts[1]), set())
+        parent = next(iter(parents)) if len(parents) == 1 else ""
+        if parent in taxonomy and parent != name:
+            taxonomy[parent]["scientific_name_aliases"] = clean_aliases(
+                [*taxonomy[parent]["scientific_name_aliases"], name])
 
     # eBird codes (unique, validated against the eBird taxonomy)
     stats["ebird_codes"] = _assign_ebird_codes(
@@ -2609,7 +2647,8 @@ def build_metadata(taxonomy: dict, wiki: dict,
                    quality_cfg: dict | None = None,
                    avicommons: dict[str, dict] | None = None,
                    manual_common_aliases: dict[str, list[str]] | None = None,
-                   description_overrides: list[dict] | None = None) -> tuple[list[dict], dict]:
+                   description_overrides: list[dict] | None = None,
+                   split_from: dict[str, dict] | None = None) -> tuple[list[dict], dict]:
     """Merge taxonomy + raw sources into final species records.
 
     Returns the records and the BirdNET ID state for save_bn_id_state().
@@ -2644,6 +2683,8 @@ def build_metadata(taxonomy: dict, wiki: dict,
         avicommons = {}
     if manual_common_aliases is None:
         manual_common_aliases = {}
+    if split_from is None:
+        split_from = {}
 
     image_prefix = image_url_prefix()
     min_english_words = int(load_config().get("descriptions", {}).get("min_english_words", 40))
@@ -2653,7 +2694,8 @@ def build_metadata(taxonomy: dict, wiki: dict,
     rejected_english = {sci for sci, locales in rejected_articles().items() if "en" in locales}
     # Photos under a code eBird has retired (a split gives the parent a new
     # code): Avicommons still follows the older taxonomy.
-    retired_codes = set(avicommons) - set(load_json(EBIRD_TAXONOMY_FILE).get("species", {}))
+    ebird_species = load_json(EBIRD_TAXONOMY_FILE).get("species", {})
+    retired_codes = set(avicommons) - set(ebird_species)
     avicommons_by_name = {avicommons[code]["sci"]: avicommons[code] for code in retired_codes}
     canonical_set = set(taxonomy)
     # An English article linked from several species stays with the species
@@ -2872,15 +2914,19 @@ def build_metadata(taxonomy: dict, wiki: dict,
             "image_crop_anchor": override.get("image_crop_anchor"),
             "avicommons_image": None,
             "inat_id": tax.get("inat_id"),
-            "ebird_code": tax.get("ebird_code", ""),
+            "ebird_code": override.get("ebird_code") or tax.get("ebird_code", ""),
+            "ebird_code_aliases": [],
             "gbif_id": override.get("gbif_id") or tax.get("gbif_id", ""),
             "ncbi_id": tax.get("ncbi_id", ""),
             "avibase_id": tax.get("avibase_id", ""),
             "birdlife_id": tax.get("birdlife_id", ""),
-            "ml_taxon_code": tax.get("ml_taxon_code", ""),
+            # Macaulay identifies birds by their eBird code.
+            "ml_taxon_code": tax.get("ml_taxon_code", "") or override.get("ebird_code", ""),
             "xc_name": tax.get("xc_name", ""),
             "observationorg_id": tax.get("observationorg_id") or None,
             "wikidata_qid": tax.get("wikidata_qid", ""),
+            "split_from": split_from.get(sci_name, {}).get("split_from", ""),
+            "split_from_checklist": split_from.get(sci_name, {}).get("checklist", ""),
             "commonness": None,  # set once the final species set is known
             # iNat observation count: build-internal (quality score and
             # tie-breaks), not published.
@@ -2907,6 +2953,23 @@ def build_metadata(taxonomy: dict, wiki: dict,
             else:
                 avicommons_rejected.append(f"{av['sci']} ({record['ebird_code']}) ≠ {sci_name}")
         records.append(record)
+
+    # eBird species a bird holds as an alias (AviList lumps them) have no
+    # record of their own: the record lists their codes.
+    own_codes = {r["ebird_code"] for r in records if r["ebird_code"]}
+    codes_by_name: dict[str, list[str]] = {}
+    for code, rec in ebird_species.items():
+        codes_by_name.setdefault(rec.get("scientific_name", ""), []).append(code)
+    for record in records:
+        if record["taxon_group"] == "Aves":
+            record["ebird_code_aliases"] = sorted(
+                code for alias in record["scientific_name_aliases"]
+                for code in codes_by_name.get(alias, []) if code not in own_codes)
+    former_alias = sorted(r["scientific_name"] for r in records
+                          if r["split_from"] and r["split_from"] in r["scientific_name_aliases"])
+    if former_alias:
+        raise ValueError(f"{SPLIT_FROM_FILE}: split_from is an alias of the same species: "
+                         f"{', '.join(former_alias)}")
 
     print(f"  Texts dropped: {_drop_misplaced_texts(records)} (genus articles, "
           "shared texts, LLM text without a source link)")
@@ -3003,9 +3066,10 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
         "birdnet_id",
         "scientific_name", "common_name", "common_name_alt", "taxon_group",
         "record_type", "scientific_name_aliases", "common_name_aliases",
-        "inat_id", "ebird_code", "gbif_id", "ncbi_id",
+        "inat_id", "ebird_code", "ebird_code_aliases", "gbif_id", "ncbi_id",
         "avibase_id", "birdlife_id", "ml_taxon_code", "xc_name",
         "observationorg_id", "wikidata_qid", "audioset_id",
+        "split_from", "split_from_checklist",
         "commonness",
         "description_source",
         "metadata_quality_score", "metadata_quality_flags", "low_resource",
@@ -3024,6 +3088,7 @@ def records_to_csv(records: list[dict], locales: list[str] | None = None) -> str
         row = {k: rec.get(k, "") for k in base_cols}
         row["scientific_name_aliases"] = "|".join(rec.get("scientific_name_aliases", []))
         row["common_name_aliases"] = "|".join(rec.get("common_name_aliases", []))
+        row["ebird_code_aliases"] = "|".join(rec.get("ebird_code_aliases", []))
         row["metadata_quality_flags"] = "|".join(rec.get("metadata_quality_flags", []))
         row["low_resource"] = "1" if rec.get("low_resource") else "0"
         row["image_url"] = (rec.get("image") or {}).get("medium", "")
@@ -3158,6 +3223,13 @@ def main():
     print(f"  Label aliases: {sum(len(v) for v in label_scientific.values())} scientific and "
           f"{sum(len(v) for v in label_common.values())} common-name aliases")
 
+    split_from = load_split_from()
+    unknown_splits = sorted(set(split_from) - set(taxonomy))
+    if unknown_splits:
+        raise ValueError(f"{SPLIT_FROM_FILE} references unknown species: "
+                         f"{', '.join(unknown_splits[:10])}")
+    print(f"  Split records: {len(split_from)} species with a former name")
+
     print("\nMerging...")
     records, id_state = build_metadata(
         taxonomy,
@@ -3169,6 +3241,7 @@ def main():
         avicommons=avicommons,
         manual_common_aliases=manual_common_aliases,
         description_overrides=description_overrides,
+        split_from=split_from,
     )
 
     print("\nAuditing final metadata...")

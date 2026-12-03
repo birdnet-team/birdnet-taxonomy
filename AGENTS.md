@@ -91,7 +91,8 @@ everything (and writes `raw_data/taxonomy.json`, which later collector runs use)
 - If any image field (`image_url`, `image_author`, `image_license`, `image_source`)
   is set, **all four are required**.
 - `image_crop_anchor` is an optional `1`–`9` 3×3 grid position that bypasses smart
-  crop. `gbif_id` is an optional replacement for a wrong GBIF key. Build validation
+  crop. `gbif_id` is an optional replacement for a wrong GBIF key, and `ebird_code` gives
+  the eBird subspecies group of a species eBird does not rank as one. Build validation
   is strict and fails on duplicate rows, partial image overrides, invalid anchors,
   or unknown species.
 
@@ -106,8 +107,9 @@ only copy of a fix.
   the collector, the translator and the build. `replace` is a literal text fix, and the
   build fails if it stops matching. Articles that fail the identity check are removed
   automatically and need no row.
-- `overrides/species_overrides.csv`: images, crop anchors, and `gbif_id`.
+- `overrides/species_overrides.csv`: images, crop anchors, `gbif_id`, and `ebird_code`.
 - `overrides/sound_class_names.csv`: localized names of sound classes (`source`: `reviewed` or `llm`).
+- `overrides/split_from.csv`: the former name of a split species.
 - `overrides/priority_species.csv`: a row's `inat_id` wins over any cached record.
 
 ## Images
@@ -147,7 +149,7 @@ only copy of a fix.
   `bn_id_changes.csv`, and the files in `overrides/` (`species_overrides.csv`,
   `species_aliases.csv`, `common_name_aliases.csv`, `bird_splits.csv`,
   `priority_species.csv`, `sound_classes.csv`, `sound_class_names.csv`,
-  `description_overrides.csv`, `label_aliases.csv`, `retired_ids.csv`)
+  `description_overrides.csv`, `label_aliases.csv`, `split_from.csv`, `retired_ids.csv`)
   are git-tracked and meaningful.
 - Secrets (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XC_API_KEY`, etc.)
   live in `.env`, never in `config.yml` or source.

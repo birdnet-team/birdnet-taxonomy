@@ -129,6 +129,16 @@ class SpeciesRecord(BaseModel):
     record_type: Optional[str] = Field("species", examples=["species", "sound_class"])
     inat_id: Optional[int] = Field(None, examples=[6930])
     ebird_code: Optional[str] = Field(None, examples=["mallar3"])
+    ebird_code_aliases: Optional[list[str]] = Field(
+        None,
+        description="Codes of eBird species the record includes as aliases (AviList lumps them)",
+        examples=[["purswa2", "purswa6"]],
+    )
+    split_from: Optional[str] = Field(
+        None, description="Scientific name that covered the species before a reviewed split",
+        examples=["Setophaga petechia"])
+    split_from_checklist: Optional[str] = Field(
+        None, description="Checklist edition that split the species", examples=["Clements v2025"])
     ml_taxon_code: Optional[str] = Field(None, examples=["mallar3"])
     xc_name: Optional[str] = Field(None, examples=["Anas platyrhynchos"])
     observationorg_id: Optional[int] = Field(None, description="observation.org species ID", examples=[198])
@@ -391,6 +401,8 @@ def load_data(dev: bool = False):
         ebird_code = rec.get("ebird_code", "")
         if ebird_code:
             _species_by_ebird[ebird_code.lower()] = rec
+        for code in rec.get("ebird_code_aliases", []):
+            _species_by_ebird.setdefault(code.lower(), rec)
         bn_id = rec.get("birdnet_id", "")
         if bn_id:
             _species_by_birdnet[bn_id.upper()] = rec

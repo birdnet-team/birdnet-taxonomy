@@ -442,7 +442,8 @@ overrides/
     sound_class_names.csv  # Git-tracked localized sound class names
     sound_classes.csv      # Git-tracked reviewed non-species sound classes
     species_aliases.csv    # Git-tracked manual scientific-name aliases
-    species_overrides.csv  # Git-tracked manual image and crop overrides
+    species_overrides.csv  # Git-tracked manual image, crop, and identifier overrides
+    split_from.csv         # Git-tracked former names of split species
 raw_data/                  # Cached upstream source payloads and intermediate collector output
 utils/
     audit_descriptions.py  # Focused description coverage report
