@@ -52,7 +52,10 @@ except `inat_id` and `observationorg_id`, which are integers or `null`.
 
 Description sources are `wikipedia`, `llm` (LLM translation or shortening of Wikipedia
 text), `llm_fallback` (LLM text merged from Wikipedia articles in other languages), and
-`audioset` (AudioSet's wording for a sound class). `utils.translate` writes its own label,
+`audioset` (AudioSet's wording for a sound class). A sound class description in another
+language is a translation of that wording from `overrides/sound_class_descriptions.csv`:
+`llm` while it is a machine translation, `audioset` once a person reviewed it.
+`utils.translate` writes its own label,
 such as `Source: Wikipedia, translated by MyMemory`.
 
 The CSV has no `common_names`, `descriptions`, `description_sources`, `translate_locales`,

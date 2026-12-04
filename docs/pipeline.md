@@ -316,6 +316,7 @@ LLM descriptions are merged into the build while `llm.enabled` is true in `confi
 | `--retranslate-stale` | Also redo LLM translations made from an older English source (translations record a hash of their source; older ones count as stale when the English text is now at least twice as long) |
 | `--fallback-only` | Only generate English fallbacks |
 | `--species-file PATH` | Only process the species in this file, one name per line |
+| `--locales LIST` | Comma-separated target locales (default: `llm.locales` in `config.yml`) |
 | `--dry-run` | Preview without API calls |
 
 ## Step 12 — Build
@@ -444,9 +445,11 @@ overrides/
     id_takeovers.csv       # Git-tracked reviewed exceptions: a record takes another's ID
     label_aliases.csv      # Git-tracked reviewed name aliases
     lineage.csv            # Git-tracked reviewed class, order and family
+    localized_names.csv    # Git-tracked fixes of localized species names
     model_classes/         # Git-tracked classes and training hours per model
     priority_species.csv   # Git-tracked reviewed taxonomy additions
     retired_ids.csv        # Git-tracked records retired without a successor alias
+    sound_class_descriptions.csv  # Git-tracked translations of sound class descriptions
     sound_class_names.csv  # Git-tracked localized sound class names
     sound_classes.csv      # Git-tracked reviewed non-species sound classes
     species_aliases.csv    # Git-tracked manual scientific-name aliases
