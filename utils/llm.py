@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -64,6 +65,17 @@ class LLMError(Exception):
     pass
 
 
+# Tokens billed since the process started, where the provider reports them.
+USAGE = {"input_tokens": 0, "output_tokens": 0}
+_usage_lock = threading.Lock()
+
+
+def _count_usage(input_tokens: int, output_tokens: int) -> None:
+    with _usage_lock:
+        USAGE["input_tokens"] += int(input_tokens or 0)
+        USAGE["output_tokens"] += int(output_tokens or 0)
+
+
 # Maps provider name → (env_key, default_model)
 PROVIDERS: dict[str, tuple[str, str]] = {
     "gemini":    ("GEMINI_API_KEY",    "gemini-3.1-flash-lite"),
@@ -98,14 +110,17 @@ def get_api_key(provider: str) -> str:
 # ---------------------------------------------------------------------------
 
 def _call_anthropic(
-    model: str, system: str, user: str, max_tokens: int, api_key: str
+    model: str, system: str, user: str, max_tokens: int, api_key: str, effort: str = ""
 ) -> str:
-    payload = json.dumps({
+    body: dict = {
         "model": model,
         "max_tokens": max_tokens,
         "system": system,
         "messages": [{"role": "user", "content": user}],
-    }).encode()
+    }
+    if effort:  # reasoning depth; the reasoning counts towards max_tokens
+        body["output_config"] = {"effort": effort}
+    payload = json.dumps(body).encode()
     req = Request(
         "https://api.anthropic.com/v1/messages",
         data=payload,
@@ -118,6 +133,8 @@ def _call_anthropic(
     )
     with urlopen(req, timeout=300) as resp:
         data = json.loads(resp.read())
+    usage = data.get("usage") or {}
+    _count_usage(usage.get("input_tokens", 0), usage.get("output_tokens", 0))
     if data.get("stop_reason") == "max_tokens":
         raise LLMError(f"Anthropic reply cut off at max_tokens ({max_tokens})")
     text = "".join(block["text"] for block in data.get("content", []) if block.get("type") == "text")
@@ -209,6 +226,7 @@ def call_llm(
     max_tokens: int = 8192,
     max_retries: int = 4,
     pre_call_fn=None,
+    effort: str = "",
 ) -> str:
     """Call an LLM and return the plain-text response.
 
@@ -218,6 +236,8 @@ def call_llm(
     pre_call_fn: Optional callable invoked before EVERY attempt (initial + retries).
                  Pass a rate-limiter slot-acquire function so retries also respect
                  the request delay and don't cause a retry storm.
+    effort:      Anthropic only: "low", "medium", "high", "xhigh" or "max".
+                 Empty keeps the model's default.
     """
     effective_provider = provider if provider and provider != "auto" else (detect_provider() or "")
     if not effective_provider:
@@ -241,6 +261,8 @@ def call_llm(
         if pre_call_fn is not None:
             pre_call_fn()
         try:
+            if effort and effective_provider == "anthropic":
+                return fn(effective_model, system, user, max_tokens, api_key, effort)
             return fn(effective_model, system, user, max_tokens, api_key)
         except HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""

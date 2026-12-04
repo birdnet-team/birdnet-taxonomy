@@ -34,7 +34,7 @@ from utils.description_quality import (
     clean_description_text, is_disambiguation_text, names_other_species,
     source_hash as _source_hash, word_count as _word_count,
 )
-from utils.llm import call_llm, detect_provider, parse_json_response, PROVIDERS
+from utils.llm import call_llm, detect_provider, parse_json_response, PROVIDERS, USAGE
 
 setup_shutdown()
 
@@ -69,6 +69,7 @@ def _acquire_request_slot() -> None:
 # Set when the provider keeps answering 429 after retries (quota used up):
 # no further requests are sent; untranslated items are picked up next run.
 _quota_exhausted = threading.Event()
+_failed_calls = 0
 
 
 def _llm(system: str, user: str, max_tokens: int) -> str | None:
@@ -85,6 +86,8 @@ def _llm(system: str, user: str, max_tokens: int) -> str | None:
             pre_call_fn=_acquire_request_slot,
         )
     except Exception as exc:
+        global _failed_calls
+        _failed_calls += 1
         tqdm.write(f"  LLM error: {exc}")
         if "HTTP 429" in str(exc) and not _quota_exhausted.is_set():
             _quota_exhausted.set()
@@ -187,6 +190,10 @@ def translate_extracts(
         "- Preserve meaning, tone, and approximate length\n"
         "- Use natural phrasing in each language\n"
         "- Single flowing paragraph, no bullet points, no markdown\n"
+        "- Translate every phrase. Leave only scientific names and proper names "
+        "untranslated; an English common name the text cites as a name may stay, in that "
+        "language's own quotation marks. Never put a plain double quote inside a text: "
+        "it breaks the JSON\n"
         "- Call the species by the name listed under Names for that language; "
         "where none is listed, use the scientific name. Never invent a common name\n\n"
         "OUTPUT FORMAT — return ONLY valid JSON, no markdown fences:\n"
@@ -328,10 +335,18 @@ def _build_translation_batches(
     max_batch_size: int,
     char_budget: int,
     max_source_chars: int,
+    max_tokens: int = 0,
 ) -> list[tuple[tuple[str, ...], list[tuple[str, str]]]]:
+    """Batch species that miss the same locales. A reply holds every source text
+    once per locale, so the source budget shrinks with the number of locales,
+    and a long text is asked for in a few locales per call: a reply cut off at
+    max_tokens is lost whole."""
     grouped: dict[tuple[str, ...], list[tuple[str, str]]] = {}
     for sci, en_text, missing in items:
-        grouped.setdefault(missing, []).append((sci, en_text))
+        length = max(1, len(_truncate(en_text, max_source_chars)))
+        per_call = max(1, int(max_tokens * 0.6 / length)) if max_tokens else len(missing)
+        for start in range(0, len(missing), per_call):
+            grouped.setdefault(missing[start:start + per_call], []).append((sci, en_text))
 
     batches: list[tuple[tuple[str, ...], list[tuple[str, str]]]] = []
     sort_key = lambda item: (-len(item[1]), -len(item[0]), item[0])
@@ -339,7 +354,8 @@ def _build_translation_batches(
         for batch in _batch_by_char_budget(
             group,
             text_getter=lambda item: _truncate(item[1], max_source_chars),
-            char_budget=char_budget,
+            char_budget=(min(char_budget, int(max_tokens * 0.6 / max(1, len(missing))))
+                         if max_tokens else char_budget),
             max_items=max_batch_size,
         ):
             batches.append((missing, batch))
@@ -492,6 +508,8 @@ def main() -> None:
                         help="Also redo LLM translations made from an older English source")
     parser.add_argument("--species-file", default="",
                         help="Only process the species in this file, one name per line")
+    parser.add_argument("--locales", default="",
+                        help="Comma-separated target locales (default: llm.locales in config.yml)")
     parser.add_argument(
         "--provider", default="",
         choices=provider_choices,
@@ -507,6 +525,13 @@ def main() -> None:
         args.fallback_missing = True
         args.shorten_only = False
         args.translate_only = False
+
+    if args.locales:
+        target_locales = [loc.strip() for loc in args.locales.split(",") if loc.strip()]
+        unknown = [loc for loc in target_locales if loc not in LOCALE_NAMES]
+        if unknown:
+            raise SystemExit(f"ERROR: unknown locales: {', '.join(unknown)}")
+        target_non_en = [l for l in target_locales if l != "en"]
 
     # Resolve provider: CLI > config > auto-detect
     raw_provider = args.provider or cfg_provider
@@ -652,7 +677,7 @@ def main() -> None:
     )
     translation_batches = _build_translation_batches(
         needs_translation, max_batch_size=batch_size,
-        char_budget=char_budget, max_source_chars=max_source_chars,
+        char_budget=char_budget, max_source_chars=max_source_chars, max_tokens=max_tokens,
     )
     fallback_batches = _batch_by_char_budget(
         needs_fallback, text_getter=lambda x: "\n".join(x[1].values()),
@@ -801,6 +826,10 @@ def main() -> None:
         print("\nPhase 3: No English fallbacks needed")
 
     n_extracts = sum(len(v.get("extracts", {})) for v in existing.values())
+    if _failed_calls:
+        print(f"\nWARNING: {_failed_calls} LLM calls failed; their species stay pending.")
+    if USAGE["input_tokens"] or USAGE["output_tokens"]:
+        print(f"\nTokens: {USAGE['input_tokens']} in, {USAGE['output_tokens']} out")
     print(f"\nDone! {len(existing)} species, {n_extracts} total extracts in {OUTPUT_FILE.name}")
 
 
