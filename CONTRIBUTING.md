@@ -78,7 +78,14 @@ must carry `record_type: sound_class` in built metadata. To rename a class, chan
 `name` and put the former name in `scientific_aliases`, so it keeps its BirdNET ID.
 Localized names go in `overrides/sound_class_names.csv` (`name`, `locale`,
 `common_name`, `source`). Set `source` to `reviewed` for a name you checked; rows marked
-`llm` are machine translations that still need a review.
+`llm` are machine translations that still need a review. Translations of the English
+description go in `overrides/sound_class_descriptions.csv` (`name`, `locale`,
+`description`, `source`) in the same way.
+
+A wrong localized common name of a species is fixed in `overrides/localized_names.csv`
+(`scientific_name`, `locale`, `common_name`, `source`, `notes`). Leave `common_name` empty
+to remove a name without a replacement, and give the page that shows the right name in
+`source`.
 
 Scientific and common names must be canonical display names. Do not use
 parenthetical qualifiers, bracketed notes, slash alternatives, or informal

@@ -80,6 +80,7 @@ AVICOMMONS_FILE = RAW_DIR / "avicommons_data.json"
 SOUND_CLASSES_FILE = RAW_DIR / "sound_classes.json"
 AUDIOSET_ONTOLOGY_FILE = RAW_DIR / "audioset_ontology.json"
 LINEAGE_FILE = ROOT / "overrides" / "lineage.csv"
+LOCALIZED_NAMES_FILE = ROOT / "overrides" / "localized_names.csv"
 LINEAGE_RANKS = ("class", "order", "family", "genus")
 TAXONOMY_FILE = RAW_DIR / "taxonomy.json"
 MANUAL_OVERRIDES_FILE = ROOT / "overrides" / "species_overrides.csv"
@@ -89,6 +90,7 @@ MANUAL_SPLITS_FILE = ROOT / "overrides" / "bird_splits.csv"
 PRIORITY_SPECIES_FILE = ROOT / "overrides" / "priority_species.csv"
 LABEL_ALIASES_FILE = ROOT / "overrides" / "label_aliases.csv"
 SOUND_CLASS_NAMES_FILE = ROOT / "overrides" / "sound_class_names.csv"
+SOUND_CLASS_DESCRIPTIONS_FILE = ROOT / "overrides" / "sound_class_descriptions.csv"
 SPLIT_FROM_FILE = ROOT / "overrides" / "split_from.csv"
 BN_IDS_FILE = ROOT / "bn_ids.json"
 BN_ID_CHANGES_FILE = ROOT / "bn_id_changes.csv"
@@ -685,6 +687,27 @@ def load_lineage_overrides() -> dict[str, dict[str, str]]:
     return result
 
 
+def load_localized_name_overrides() -> dict[str, dict[str, str]]:
+    """Reviewed fixes of localized common names in overrides/localized_names.csv:
+    {species: {locale: name}}. An empty name removes a wrong one."""
+    result: dict[str, dict[str, str]] = {}
+    if not LOCALIZED_NAMES_FILE.exists():
+        return result
+    with open(LOCALIZED_NAMES_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            name = (row.get("scientific_name") or "").strip()
+            locale = (row.get("locale") or "").strip()
+            value = (row.get("common_name") or "").strip()
+            if (not name or locale not in LOCALE_NAMES or locale == "en"
+                    or locale in result.get(name, {}) or not (row.get("source") or "").strip()
+                    or (value and not is_clean_common_name(value))):
+                raise ValueError(f"{LOCALIZED_NAMES_FILE}: line {line_no}: needs a species, a "
+                                 f"non-English locale not listed before, a clean name or none, "
+                                 f"and a source")
+            result.setdefault(name, {})[locale] = value
+    return result
+
+
 def _avilist_lineage(cfg: dict) -> dict[str, dict[str, str]]:
     """Order and family of each AviList species."""
     csv_name = cfg.get("avilist", {}).get("csv_file", "")
@@ -857,6 +880,35 @@ def load_sound_class_names(classes: set[str]) -> dict[str, dict[str, str]]:
     return names
 
 
+def load_sound_class_descriptions(classes: set[str]) -> dict[str, dict[str, tuple[str, str]]]:
+    """Translations of the English description in overrides/sound_class_descriptions.csv:
+    {class: {locale: (text, source)}}. `source` is `reviewed` or `llm`, as for the names."""
+    texts: dict[str, dict[str, tuple[str, str]]] = {}
+    if not SOUND_CLASS_DESCRIPTIONS_FILE.exists():
+        return texts
+    with open(SOUND_CLASS_DESCRIPTIONS_FILE, encoding="utf-8", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            name = (row.get("name") or "").strip()
+            locale = (row.get("locale") or "").strip()
+            text = " ".join((row.get("description") or "").split())
+            source = (row.get("source") or "").strip()
+            where = f"{SOUND_CLASS_DESCRIPTIONS_FILE}: line {line_no}"
+            if name not in classes:
+                raise ValueError(f"{where}: unknown sound class '{name}'")
+            if locale not in LOCALE_NAMES or locale == "en" or locale in texts.get(name, {}):
+                raise ValueError(f"{where}: unknown, English or duplicate locale '{locale}' "
+                                 f"for '{name}'")
+            if not text or source not in ("reviewed", "llm"):
+                raise ValueError(f"{where}: needs a description and a source of "
+                                 f"'reviewed' or 'llm'")
+            for word in re.findall(r"[^\W\d_]+", text):
+                scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in word}
+                if "LATIN" in scripts and scripts & {"CYRILLIC", "GREEK", "ARABIC", "HEBREW"}:
+                    raise ValueError(f"{where}: '{word}' mixes scripts")
+            texts.setdefault(name, {})[locale] = (text, source)
+    return texts
+
+
 def load_sound_classes() -> dict[str, dict]:
     """Load reviewed non-species sound classes collected offline.
 
@@ -868,6 +920,8 @@ def load_sound_classes() -> dict[str, dict]:
     classes = load_json(SOUND_CLASSES_FILE)
     configured = {row["name"]: row for row in load_manual_sound_classes()}
     reviewed_names = load_sound_class_names(set(configured))
+    localized = load_sound_class_descriptions(
+        {name for name, row in configured.items() if (row.get("description") or "").strip()})
     result: dict[str, dict] = {}
     for name, rec in classes.items():
         sci = str(rec.get("scientific_name") or name).strip()
@@ -907,6 +961,7 @@ def load_sound_classes() -> dict[str, dict]:
             "audioset_id": reviewed.get("audioset_id", ""),
             "parent": reviewed.get("parent", ""),
             "description": reviewed.get("description", ""),
+            "localized_descriptions": localized.get(sci, {}),
         }
         result[sci]["common_names"].update(reviewed_names.get(sci, {}))
         result[sci]["common_names"].setdefault("en", sci)
@@ -2907,6 +2962,11 @@ def build_metadata(taxonomy: dict, wiki: dict,
             if alias != sci_name and canonical_names.get(alias.lower(), sci_name) == sci_name:
                 source_alias_claims[alias.lower()] += 1
 
+    localized_fixes = load_localized_name_overrides()
+    unknown_fixes = sorted(set(localized_fixes) - set(taxonomy))
+    if unknown_fixes:
+        raise ValueError(f"{LOCALIZED_NAMES_FILE} references unknown species: "
+                         f"{', '.join(unknown_fixes[:10])}")
     if translate is None:
         translate = {}
     if manual_overrides is None:
@@ -3053,6 +3113,11 @@ def build_metadata(taxonomy: dict, wiki: dict,
         if tax.get("description"):  # sound classes: AudioSet's own wording
             descriptions["en"] = tax["description"]
             description_sources["en"] = description_source = "audioset"
+            for loc, (text, source) in (tax.get("localized_descriptions") or {}).items():
+                descriptions[loc] = text
+                description_sources[loc] = "llm" if source == "llm" else "audioset"
+                if source == "llm":
+                    translate_locales.append(loc)
 
         desc_sources[description_source or "none"] += 1
         override = manual_overrides.get(sci_name, {})
@@ -3094,6 +3159,11 @@ def build_metadata(taxonomy: dict, wiki: dict,
             and (name != sci_name or is_sound_class_record(tax))
         }
         common_names = {loc: unicodedata.normalize("NFC", n) for loc, n in common_names.items()}
+        for loc, fixed in localized_fixes.get(sci_name, {}).items():
+            if fixed:
+                common_names[loc] = fixed
+            else:
+                common_names.pop(loc, None)
         # The English entry is the display name (none when that falls back to
         # the scientific name: such entries are synonyms or other languages).
         if is_sound_class_record(tax):

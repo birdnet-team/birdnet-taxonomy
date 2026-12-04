@@ -191,4 +191,5 @@ Localized names come from Wikidata labels, which are often literal. The names in
 `source` is `reviewed` for a name a person checked and `llm` for a machine translation
 that still awaits review; change it to `reviewed` when you confirm or correct a name. The
 build fails on an unknown class, a duplicate or English row, an unclean name, or another
-`source`.
+`source`. Translations of the English description are kept the same way in
+`overrides/sound_class_descriptions.csv` (`name`, `locale`, `description`, `source`).

@@ -70,40 +70,40 @@ Chainsaw,uk,Бензопила,reviewed
 Chainsaw,zh,电锯,reviewed
 Chainsaw,zh_CN,电锯,reviewed
 Aircraft,ar,طائرة,reviewed
-Aircraft,bg,Самолет,reviewed
+Aircraft,bg,Летателен апарат,llm
 Aircraft,ca,Aeronau,reviewed
 Aircraft,cs,Letadlo,reviewed
 Aircraft,cy,Awyren,reviewed
-Aircraft,da,Fly,reviewed
-Aircraft,de,Flugzeug,reviewed
+Aircraft,da,Luftfartøj,llm
+Aircraft,de,Luftfahrzeug,llm
 Aircraft,es,Aeronave,reviewed
 Aircraft,es_EC,Aeronave,reviewed
 Aircraft,es_ES,Aeronave,reviewed
 Aircraft,es_MX,Aeronave,reviewed
-Aircraft,et,Lennuk,reviewed
-Aircraft,fa,هواپیما,reviewed
-Aircraft,fi,Lentokone,reviewed
-Aircraft,fr,Avion,reviewed
+Aircraft,et,Õhusõiduk,llm
+Aircraft,fa,وسیله پرنده,llm
+Aircraft,fi,Ilma-alus,llm
+Aircraft,fr,Aéronef,llm
 Aircraft,he,כלי טיס,reviewed
 Aircraft,hr,Zrakoplov,reviewed
-Aircraft,hu,Repülőgép,reviewed
-Aircraft,it,Aereo,reviewed
+Aircraft,hu,Légijármű,llm
+Aircraft,it,Aeromobile,llm
 Aircraft,ja,航空機,reviewed
 Aircraft,ko,항공기,reviewed
 Aircraft,lt,Orlaivis,reviewed
-Aircraft,nl,Vliegtuig,reviewed
-Aircraft,no,Fly,reviewed
-Aircraft,pl,Samolot,reviewed
+Aircraft,nl,Luchtvaartuig,llm
+Aircraft,no,Luftfartøy,llm
+Aircraft,pl,Statek powietrzny,llm
 Aircraft,pt,Aeronave,reviewed
 Aircraft,pt_PT,Aeronave,reviewed
-Aircraft,ru,Самолёт,reviewed
+Aircraft,ru,Летательный аппарат,llm
 Aircraft,sk,Lietadlo,reviewed
 Aircraft,sr,Летелица,reviewed
-Aircraft,sv,Flygplan,reviewed
-Aircraft,tr,Uçak,reviewed
-Aircraft,uk,Літак,reviewed
-Aircraft,zh,飞机,reviewed
-Aircraft,zh_CN,飞机,reviewed
+Aircraft,sv,Luftfartyg,llm
+Aircraft,tr,Hava aracı,llm
+Aircraft,uk,Літальний апарат,llm
+Aircraft,zh,航空器,llm
+Aircraft,zh_CN,航空器,llm
 Boat,ar,قارب,reviewed
 Boat,bg,Лодка,reviewed
 Boat,ca,Embarcació,reviewed
@@ -1130,7 +1130,7 @@ Bicycle bell,es,Timbre de bicicleta,llm
 Bicycle bell,es_EC,Timbre de bicicleta,llm
 Bicycle bell,es_ES,Timbre de bicicleta,llm
 Bicycle bell,es_MX,Timbre de bicicleta,llm
-Bicycle bell,et,Jalgratta kell,llm
+Bicycle bell,et,Jalgrattakell,llm
 Bicycle bell,fa,زنگ دوچرخه,llm
 Bicycle bell,fi,Polkupyörän kello,llm
 Bicycle bell,fr,Sonnette de vélo,llm
@@ -1182,7 +1182,7 @@ Boiling,pl,Wrzenie,llm
 Boiling,pt,Fervura,llm
 Boiling,pt_PT,Fervura,llm
 Boiling,ru,Кипение,llm
-Boiling,sk,Varenie,llm
+Boiling,sk,Vrenie,llm
 Boiling,sr,Кључање,llm
 Boiling,sv,Kokning,llm
 Boiling,tr,Kaynama,llm
@@ -1220,7 +1220,7 @@ Breathing,ru,Дыхание,llm
 Breathing,sk,Dýchanie,llm
 Breathing,sr,Дисање,llm
 Breathing,sv,Andning,llm
-Breathing,tr,Nefes alma,llm
+Breathing,tr,Nefes alıp verme,llm
 Breathing,uk,Дихання,llm
 Breathing,zh,呼吸,llm
 Breathing,zh_CN,呼吸,llm
@@ -1369,7 +1369,7 @@ Chatter,bg,Глъчка,llm
 Chatter,ca,Xerrameca,llm
 Chatter,cs,Šum hovoru,llm
 Chatter,cy,Clebran,llm
-Chatter,da,Mumlen,llm
+Chatter,da,Snak,llm
 Chatter,de,Stimmengewirr,llm
 Chatter,es,Murmullo,llm
 Chatter,es_EC,Murmullo,llm
@@ -1401,9 +1401,9 @@ Chatter,zh,喧哗声,llm
 Chatter,zh_CN,喧哗声,llm
 Cheering,ar,هتاف,llm
 Cheering,bg,Възгласи на одобрение,llm
-Cheering,ca,Aclamació,llm
+Cheering,ca,Vitorejos,llm
 Cheering,cs,Jásot,llm
-Cheering,cy,Bloeddio,llm
+Cheering,cy,Banllefain,llm
 Cheering,da,Jubel,llm
 Cheering,de,Jubeln,llm
 Cheering,es,Vítores,llm
@@ -1411,7 +1411,7 @@ Cheering,es_EC,Vítores,llm
 Cheering,es_ES,Vítores,llm
 Cheering,es_MX,Porras,llm
 Cheering,et,Hõiskamine,llm
-Cheering,fa,تشویق فریادی,llm
+Cheering,fa,هلهله,llm
 Cheering,fi,Hurrausta,llm
 Cheering,fr,Acclamations,llm
 Cheering,he,קריאות עידוד,llm
@@ -1436,7 +1436,7 @@ Cheering,zh,欢呼,llm
 Cheering,zh_CN,欢呼,llm
 Chewing,ar,مضغ,llm
 Chewing,bg,Дъвчене,llm
-Chewing,ca,Mastegar,llm
+Chewing,ca,Mastegada,llm
 Chewing,cs,Žvýkání,llm
 Chewing,cy,Cnoi,llm
 Chewing,da,Tygning,llm
@@ -1520,7 +1520,7 @@ Chuckle,fa,خنده آرام,llm
 Chuckle,fi,Naurahdus,llm
 Chuckle,fr,Petit rire,llm
 Chuckle,he,צחוק חרישי,llm
-Chuckle,hr,Smijuljenje,llm
+Chuckle,hr,Tiho smijanje,llm
 Chuckle,hu,Halk nevetés,llm
 Chuckle,it,Risata sommessa,llm
 Chuckle,ja,含み笑い,llm
@@ -1528,15 +1528,15 @@ Chuckle,ko,피식 웃음,llm
 Chuckle,lt,Juoktelėjimas,llm
 Chuckle,nl,Grinniken,llm
 Chuckle,no,Klukkende latter,llm
-Chuckle,pl,Chichot,llm
+Chuckle,pl,Stłumiony śmiech,llm
 Chuckle,pt,Riso contido,llm
 Chuckle,pt_PT,Risinho,llm
 Chuckle,ru,Тихий смех,llm
 Chuckle,sk,Tichý smiech,llm
-Chuckle,sr,Кикот,llm
-Chuckle,sv,Fniss,llm
+Chuckle,sr,Тихи смех,llm
+Chuckle,sv,Småskratt,llm
 Chuckle,tr,Hafifçe gülme,llm
-Chuckle,uk,Хихотіння,llm
+Chuckle,uk,Тихий сміх,llm
 Chuckle,zh,轻笑,llm
 Chuckle,zh_CN,轻笑,llm
 Church bell,ar,جرس الكنيسة,llm
@@ -1620,7 +1620,7 @@ Clock,es,Reloj,llm
 Clock,es_EC,Reloj,llm
 Clock,es_ES,Reloj,llm
 Clock,es_MX,Reloj,llm
-Clock,et,Kell,llm
+Clock,et,Seinakell,llm
 Clock,fa,ساعت,llm
 Clock,fi,Kello,llm
 Clock,fr,Horloge,llm
@@ -1840,7 +1840,7 @@ Crash cymbal,hu,Crash cintányér,llm
 Crash cymbal,it,Piatto crash,llm
 Crash cymbal,ja,クラッシュシンバル,llm
 Crash cymbal,ko,크래시 심벌즈,llm
-Crash cymbal,lt,Crash lėkštė,llm
+Crash cymbal,lt,Akcentinė lėkštė,llm
 Crash cymbal,nl,Crashbekken,llm
 Crash cymbal,no,Crashcymbal,llm
 Crash cymbal,pl,Talerz crash,llm
@@ -1853,7 +1853,7 @@ Crash cymbal,sv,Crashcymbal,llm
 Crash cymbal,tr,Crash zil,llm
 Crash cymbal,uk,Креш-тарілка,llm
 Crash cymbal,zh,强音镲,llm
-Crash cymbal,zh_CN,强音镲,llm
+Crash cymbal,zh_CN,碎音镲,llm
 Crowd,ar,حشد,llm
 Crowd,bg,Тълпа,llm
 Crowd,ca,Multitud,llm
@@ -1925,7 +1925,7 @@ Crying,uk,Плач,llm
 Crying,zh,哭泣,llm
 Crying,zh_CN,哭泣,llm
 Cupboard,ar,خزانة,llm
-Cupboard,bg,Шкаф,llm
+Cupboard,bg,Шкафче,llm
 Cupboard,ca,Armari,llm
 Cupboard,cs,Skříňka,llm
 Cupboard,cy,Cwpwrdd,llm
@@ -1941,12 +1941,12 @@ Cupboard,fi,Kaappi,llm
 Cupboard,fr,Placard,llm
 Cupboard,he,ארון,llm
 Cupboard,hr,Ormar,llm
-Cupboard,hu,Szekrény,llm
+Cupboard,hu,Szekrényajtó,llm
 Cupboard,it,Armadio,llm
 Cupboard,ja,戸棚,llm
 Cupboard,ko,찬장,llm
 Cupboard,lt,Spintelė,llm
-Cupboard,nl,Kast,llm
+Cupboard,nl,Kastdeur,llm
 Cupboard,no,Skap,llm
 Cupboard,pl,Szafka,llm
 Cupboard,pt,Armário,llm
@@ -1993,7 +1993,7 @@ Cutlery,sv,Bestick,llm
 Cutlery,tr,Çatal bıçak takımı,llm
 Cutlery,uk,Столові прибори,llm
 Cutlery,zh,刀叉,llm
-Cutlery,zh_CN,刀叉,llm
+Cutlery,zh_CN,餐具,llm
 Cymbal,ar,صنج,llm
 Cymbal,bg,Чинел,llm
 Cymbal,ca,Plat,llm
@@ -2066,7 +2066,7 @@ Dishes,zh,碗碟,llm
 Dishes,zh_CN,碗碟,llm
 Doorbell,ar,جرس الباب,llm
 Doorbell,bg,Звънец на врата,llm
-Doorbell,ca,Timbre,llm
+Doorbell,ca,Timbre de la porta,llm
 Doorbell,cs,Zvonek,llm
 Doorbell,cy,Cloch drws,llm
 Doorbell,da,Dørklokke,llm
@@ -2108,7 +2108,7 @@ Drawer,da,Skuffe,llm
 Drawer,de,Schublade,llm
 Drawer,es,Cajón,llm
 Drawer,es_EC,Cajón,llm
-Drawer,es_ES,Cajón,llm
+Drawer,es_ES,Cajón de mueble,llm
 Drawer,es_MX,Cajón,llm
 Drawer,et,Sahtel,llm
 Drawer,fa,کشو,llm
@@ -2220,7 +2220,7 @@ Drum kit,fa,درام کیت,llm
 Drum kit,fi,Rumpusetti,llm
 Drum kit,fr,Batterie,llm
 Drum kit,he,תופים,llm
-Drum kit,hr,Bubnjevi,llm
+Drum kit,hr,Bubnjarski set,llm
 Drum kit,hu,Dobfelszerelés,llm
 Drum kit,it,Batteria,llm
 Drum kit,ja,ドラムセット,llm
@@ -2289,8 +2289,8 @@ Fart,et,Peeretus,llm
 Fart,fa,گوز,llm
 Fart,fi,Piereskely,llm
 Fart,fr,Pet,llm
-Fart,he,פליטה,llm
-Fart,hr,Prdac,llm
+Fart,he,פלוץ,llm
+Fart,hr,Prdež,llm
 Fart,hu,Fing,llm
 Fart,it,Scoreggia,llm
 Fart,ja,おなら,llm
@@ -2394,7 +2394,7 @@ Finger snapping,et,Sõrmenipsutus,llm
 Finger snapping,fa,بشکن زدن,llm
 Finger snapping,fi,Sormien napsautus,llm
 Finger snapping,fr,Claquement de doigts,llm
-Finger snapping,he,הצמדת אצבעות,llm
+Finger snapping,he,נקישת אצבעות,llm
 Finger snapping,hr,Pucketanje prstima,llm
 Finger snapping,hu,Csettintés,llm
 Finger snapping,it,Schiocco di dita,llm
@@ -2433,8 +2433,8 @@ Frying,he,טיגון,llm
 Frying,hr,Prženje,llm
 Frying,hu,Sütés olajban,llm
 Frying,it,Frittura,llm
-Frying,ja,揚げ物,llm
-Frying,ko,튀김,llm
+Frying,ja,油で調理する音,llm
+Frying,ko,지글거리는 소리,llm
 Frying,lt,Kepimas,llm
 Frying,nl,Bakken,llm
 Frying,no,Steking,llm
@@ -2451,7 +2451,7 @@ Frying,zh,煎炸,llm
 Frying,zh_CN,煎炸,llm
 Gasp,ar,شهقة,llm
 Gasp,bg,Ахване,llm
-Gasp,ca,Esbufec,llm
+Gasp,ca,Badall sobtat,llm
 Gasp,cs,Zalapání po dechu,llm
 Gasp,cy,Ebychiad,llm
 Gasp,da,Gisp,llm
@@ -2461,10 +2461,10 @@ Gasp,es_EC,Grito ahogado,llm
 Gasp,es_ES,Grito ahogado,llm
 Gasp,es_MX,Grito ahogado,llm
 Gasp,et,Ahmimine,llm
-Gasp,fa,نفس‌نفس,llm
+Gasp,fa,هین کشیدن,llm
 Gasp,fi,Haukkominen,llm
-Gasp,fr,Hoquet de surprise,llm
-Gasp,he,התנשפות,llm
+Gasp,fr,Souffle coupé,llm
+Gasp,he,שאיפת הפתעה,llm
 Gasp,hr,Dahtanje,llm
 Gasp,hu,Levegő után kapkodás,llm
 Gasp,it,Sussulto,llm
@@ -2475,7 +2475,7 @@ Gasp,nl,Snakken naar adem,llm
 Gasp,no,Gisp,llm
 Gasp,pl,Gwałtowny wdech,llm
 Gasp,pt,Suspiro de espanto,llm
-Gasp,pt_PT,Arfar,llm
+Gasp,pt_PT,Arquejo,llm
 Gasp,ru,Резкий вдох,llm
 Gasp,sk,Lapanie po dychu,llm
 Gasp,sr,Дахтање,llm
@@ -2536,11 +2536,11 @@ Glockenspiel,fi,Kellopeli,llm
 Glockenspiel,fr,Glockenspiel,llm
 Glockenspiel,he,גלוקנשפיל,llm
 Glockenspiel,hr,Glockenspiel,llm
-Glockenspiel,hu,Csengettyű,llm
+Glockenspiel,hu,Metallofon,llm
 Glockenspiel,it,Glockenspiel,llm
 Glockenspiel,ja,グロッケンシュピール,llm
 Glockenspiel,ko,글로켄슈필,llm
-Glockenspiel,lt,Gloknšpylis,llm
+Glockenspiel,lt,Glokenšpylis,llm
 Glockenspiel,nl,Klokkenspel,llm
 Glockenspiel,no,Klokkespill,llm
 Glockenspiel,pl,Dzwonki,llm
@@ -2720,7 +2720,7 @@ Hi-hat,nl,Hi-hat,llm
 Hi-hat,no,Hi-hat,llm
 Hi-hat,pl,Hi-hat,llm
 Hi-hat,pt,Chimbal,llm
-Hi-hat,pt_PT,Choque,llm
+Hi-hat,pt_PT,Charleston,llm
 Hi-hat,ru,Хай-хэт,llm
 Hi-hat,sk,Hi-hat,llm
 Hi-hat,sr,Хај-хет,llm
@@ -3270,14 +3270,14 @@ Ratchet,fa,جغجغه ضامن‌دار,llm
 Ratchet,fi,Räikkä,llm
 Ratchet,fr,Cliquet,llm
 Ratchet,he,מחגר,llm
-Ratchet,hr,Zapinjač,llm
+Ratchet,hr,Čegrtaljka,llm
 Ratchet,hu,Racsni,llm
 Ratchet,it,Cricchetto,llm
 Ratchet,ja,ラチェット,llm
 Ratchet,ko,래칫,llm
 Ratchet,lt,Terkšlė,llm
 Ratchet,nl,Palrad,llm
-Ratchet,no,Skrall,llm
+Ratchet,no,Skralle,llm
 Ratchet,pl,Mechanizm zapadkowy,llm
 Ratchet,pt,Catraca,llm
 Ratchet,pt_PT,Roquete,llm
@@ -3294,7 +3294,7 @@ Musical rattle,bg,Музикална дрънкалка,llm
 Musical rattle,ca,Sonall,llm
 Musical rattle,cs,Chrastítko,llm
 Musical rattle,cy,Offeryn ysgwyd,llm
-Musical rattle,da,Rasle,llm
+Musical rattle,da,Rangle,llm
 Musical rattle,de,Rassel,llm
 Musical rattle,es,Sonajero musical,llm
 Musical rattle,es_EC,Sonajero musical,llm
@@ -3302,7 +3302,7 @@ Musical rattle,es_ES,Sonajero musical,llm
 Musical rattle,es_MX,Sonaja,llm
 Musical rattle,et,Kõristi,llm
 Musical rattle,fa,جغجغه موسیقایی,llm
-Musical rattle,fi,Marakassi,llm
+Musical rattle,fi,Helistin,llm
 Musical rattle,fr,Hochet,llm
 Musical rattle,he,שקשקן,llm
 Musical rattle,hr,Zveckalo,llm
@@ -3312,7 +3312,7 @@ Musical rattle,ja,ラトル,llm
 Musical rattle,ko,래틀,llm
 Musical rattle,lt,Barškutis,llm
 Musical rattle,nl,Ratel,llm
-Musical rattle,no,Rasle,llm
+Musical rattle,no,Rangle,llm
 Musical rattle,pl,Grzechotka,llm
 Musical rattle,pt,Chocalho,llm
 Musical rattle,pt_PT,Chocalho,llm
@@ -3528,7 +3528,7 @@ Shout,pt,Grito,llm
 Shout,pt_PT,Grito,llm
 Shout,ru,Выкрик,llm
 Shout,sk,Zvolanie,llm
-Shout,sr,Дозивање,llm
+Shout,sr,Узвик,llm
 Shout,sv,Rop,llm
 Shout,tr,Bağırma,llm
 Shout,uk,Вигук,llm
@@ -3720,12 +3720,12 @@ Snare drum,es,Caja,llm
 Snare drum,es_EC,Tambor snare,llm
 Snare drum,es_ES,Caja,llm
 Snare drum,es_MX,Tarola,llm
-Snare drum,et,Väike trumm,llm
+Snare drum,et,Väiketrumm,llm
 Snare drum,fa,درام اسنیر,llm
 Snare drum,fi,Virveli,llm
 Snare drum,fr,Caisse claire,llm
 Snare drum,he,תוף סנייר,llm
-Snare drum,hr,Mali bubanj,llm
+Snare drum,hr,Doboš,llm
 Snare drum,hu,Pergődob,llm
 Snare drum,it,Rullante,llm
 Snare drum,ja,スネアドラム,llm
@@ -3819,7 +3819,7 @@ Stream,bg,Поток,llm
 Stream,ca,Rierol,llm
 Stream,cs,Potok,llm
 Stream,cy,Nant,llm
-Stream,da,Å,llm
+Stream,da,Bæk,llm
 Stream,de,Bach,llm
 Stream,es,Arroyo,llm
 Stream,es_EC,Riachuelo,llm
@@ -3838,7 +3838,7 @@ Stream,ko,개울,llm
 Stream,lt,Upelis,llm
 Stream,nl,Beek,llm
 Stream,no,Bekk,llm
-Stream,pl,Strumień,llm
+Stream,pl,Strumyk,llm
 Stream,pt,Riacho,llm
 Stream,pt_PT,Ribeiro,llm
 Stream,ru,Ручей,llm
@@ -3951,7 +3951,7 @@ Tambourine,sk,Tamburína,llm
 Tambourine,sr,Дајре,llm
 Tambourine,sv,Tamburin,llm
 Tambourine,tr,Tef,llm
-Tambourine,uk,Бубон,llm
+Tambourine,uk,Бубен,llm
 Tambourine,zh,铃鼓,llm
 Tambourine,zh_CN,铃鼓,llm
 Telephone,ar,هاتف,llm
@@ -4008,7 +4008,7 @@ Toilet flush,he,הורדת מים בשירותים,llm
 Toilet flush,hr,Ispiranje WC-a,llm
 Toilet flush,hu,WC-öblítés,llm
 Toilet flush,it,Sciacquone,llm
-Toilet flush,ja,トイレの水洗,llm
+Toilet flush,ja,トイレの水を流す音,llm
 Toilet flush,ko,변기 물 내리는 소리,llm
 Toilet flush,lt,Unitazo nuleidimas,llm
 Toilet flush,nl,Toiletspoeling,llm
@@ -4131,7 +4131,7 @@ Trumpet,zh,小号,llm
 Trumpet,zh_CN,小号,llm
 Typewriter sound,ar,صوت آلة كاتبة,llm
 Typewriter sound,bg,Звук на пишеща машина,llm
-Typewriter sound,ca,So de màquina d'escriure,llm
+Typewriter sound,ca,Màquina d'escriure,llm
 Typewriter sound,cs,Zvuk psacího stroje,llm
 Typewriter sound,cy,Sain teipiadur,llm
 Typewriter sound,da,Lyd af skrivemaskine,llm
@@ -4246,7 +4246,7 @@ Whispering,es_EC,Susurro,llm
 Whispering,es_ES,Susurro,llm
 Whispering,es_MX,Susurro,llm
 Whispering,et,Sosistamine,llm
-Whispering,fa,زمزمه,llm
+Whispering,fa,نجوا,llm
 Whispering,fi,Kuiskaus,llm
 Whispering,fr,Chuchotement,llm
 Whispering,he,לחישה,llm
@@ -4272,7 +4272,7 @@ Whispering,zh_CN,耳语,llm
 Wind chime,ar,جرس الرياح,llm
 Wind chime,bg,Вятърен звънец,llm
 Wind chime,ca,Mòbil de vent,llm
-Wind chime,cs,Zvonkohra do větru,llm
+Wind chime,cs,Větrná zvonkohra,llm
 Wind chime,cy,Clychau gwynt,llm
 Wind chime,da,Vindklokkespil,llm
 Wind chime,de,Windspiel,llm
@@ -4345,9 +4345,9 @@ Yell,ca,Bram,llm
 Yell,cs,Křik,llm
 Yell,cy,Bloeddio,llm
 Yell,da,Højt råb,llm
-Yell,de,Schrei,llm
-Yell,es,Berrido,llm
-Yell,es_EC,Berrido,llm
+Yell,de,Brüllen,llm
+Yell,es,Alarido,llm
+Yell,es_EC,Alarido,llm
 Yell,es_ES,Alarido,llm
 Yell,es_MX,Alarido,llm
 Yell,et,Karjatus,llm
@@ -4428,7 +4428,7 @@ Bowed string instrument,he,כלי קשת,llm
 Bowed string instrument,hr,Gudački instrument,llm
 Bowed string instrument,hu,Vonós hangszer,llm
 Bowed string instrument,it,Strumento ad arco,llm
-Bowed string instrument,ja,弓弦楽器,llm
+Bowed string instrument,ja,擦弦楽器,llm
 Bowed string instrument,ko,찰현악기,llm
 Bowed string instrument,lt,Lankinis styginis instrumentas,llm
 Bowed string instrument,nl,Strijkinstrument,llm
@@ -4516,13 +4516,13 @@ Drip,zh,滴水,llm
 Drip,zh_CN,滴水,llm
 Knock,ar,طرق,llm
 Knock,bg,Почукване,llm
-Knock,ca,Truc,llm
+Knock,ca,Truc a la porta,llm
 Knock,cs,Zaklepání,llm
 Knock,cy,Cnoc,llm
 Knock,da,Banken,llm
 Knock,de,Klopfen,llm
 Knock,es,Golpe en la puerta,llm
-Knock,es_EC,Golpe en la puerta,llm
+Knock,es_EC,Golpe,llm
 Knock,es_ES,Golpe en la puerta,llm
 Knock,es_MX,Golpe en la puerta,llm
 Knock,et,Koputus,llm
@@ -4584,12 +4584,12 @@ Percussion,tr,Vurmalı çalgılar,llm
 Percussion,uk,Ударні інструменти,llm
 Percussion,zh,打击乐器,llm
 Percussion,zh_CN,打击乐器,llm
-Plucked string instrument,ar,آلة وترية منقورة,llm
-Plucked string instrument,bg,Струнен инструмент с прибиране,llm
+Plucked string instrument,ar,آلة وترية نقرية,llm
+Plucked string instrument,bg,Щипков инструмент,llm
 Plucked string instrument,ca,Instrument de corda pinçada,llm
 Plucked string instrument,cs,Drnkací strunný nástroj,llm
 Plucked string instrument,cy,Offeryn tannau a blycir,llm
-Plucked string instrument,da,Strengeinstrument med plukning,llm
+Plucked string instrument,da,Plukket strengeinstrument,llm
 Plucked string instrument,de,Zupfinstrument,llm
 Plucked string instrument,es,Instrumento de cuerda pulsada,llm
 Plucked string instrument,es_EC,Instrumento de cuerda pulsada,llm
@@ -4599,7 +4599,7 @@ Plucked string instrument,et,Näppivad keelpillid,llm
 Plucked string instrument,fa,ساز زهی زخمه‌ای,llm
 Plucked string instrument,fi,Näppäilysoitin,llm
 Plucked string instrument,fr,Instrument à cordes pincées,llm
-Plucked string instrument,he,כלי מיתר פריטה,llm
+Plucked string instrument,he,כלי פריטה,llm
 Plucked string instrument,hr,Trzalački instrument,llm
 Plucked string instrument,hu,Pengetős hangszer,llm
 Plucked string instrument,it,Strumento a corde pizzicate,llm
@@ -4615,15 +4615,15 @@ Plucked string instrument,ru,Щипковый струнный инструме�
 Plucked string instrument,sk,Drnkací strunový nástroj,llm
 Plucked string instrument,sr,Жичани инструмент који се трза,llm
 Plucked string instrument,sv,Knäppt stränginstrument,llm
-Plucked string instrument,tr,Telli çalgı,llm
+Plucked string instrument,tr,Mızraplı çalgı,llm
 Plucked string instrument,uk,Щипковий струнний інструмент,llm
 Plucked string instrument,zh,弹拨乐器,llm
 Plucked string instrument,zh_CN,弹拨乐器,llm
 Shatter,ar,تحطم,llm
-Shatter,bg,Разбиване,llm
+Shatter,bg,Счупване,llm
 Shatter,ca,Trencament,llm
 Shatter,cs,Roztříštění,llm
-Shatter,cy,Chwalu,llm
+Shatter,cy,Chwilfriwio,llm
 Shatter,da,Smadring,llm
 Shatter,de,Zersplittern,llm
 Shatter,es,Rotura,llm
@@ -4642,12 +4642,12 @@ Shatter,ja,砕ける音,llm
 Shatter,ko,깨지는 소리,llm
 Shatter,lt,Dužimas,llm
 Shatter,nl,Versplintering,llm
-Shatter,no,Knusing,llm
+Shatter,no,Splintring,llm
 Shatter,pl,Rozbicie,llm
-Shatter,pt,Estilhaço,llm
+Shatter,pt,Estilhaçamento,llm
 Shatter,pt_PT,Estilhaço,llm
 Shatter,ru,Разбивание,llm
-Shatter,sk,Roztriešťenie,llm
+Shatter,sk,Rozbitie,llm
 Shatter,sr,Разбијање,llm
 Shatter,sv,Krossande,llm
 Shatter,tr,Parçalanma,llm
@@ -4697,9 +4697,9 @@ Woodwind instrument,cy,Offeryn chwyth pren,llm
 Woodwind instrument,da,Træblæseinstrument,llm
 Woodwind instrument,de,Holzblasinstrument,llm
 Woodwind instrument,es,Instrumento de viento madera,llm
-Woodwind instrument,es_EC,Instrumento de viento madera,llm
+Woodwind instrument,es_EC,Instrumento de viento de madera,llm
 Woodwind instrument,es_ES,Instrumento de viento madera,llm
-Woodwind instrument,es_MX,Instrumento de viento madera,llm
+Woodwind instrument,es_MX,Instrumento de viento de madera,llm
 Woodwind instrument,et,Puupuhkpill,llm
 Woodwind instrument,fa,ساز بادی چوبی,llm
 Woodwind instrument,fi,Puupuhallin,llm
@@ -4761,9 +4761,9 @@ Rail transport,zh,轨道交通,llm
 Rail transport,zh_CN,轨道交通,llm
 Boom,ar,دوي,llm
 Boom,bg,Гърмеж,llm
-Boom,ca,Estrèpit,llm
+Boom,ca,Retrò,llm
 Boom,cs,Dunění,llm
-Boom,cy,Su taranu,llm
+Boom,cy,Taran,llm
 Boom,da,Brag,llm
 Boom,de,Dröhnen,llm
 Boom,es,Estruendo,llm
