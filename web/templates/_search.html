@@ -1,0 +1,93 @@
+<form class="search-bar" method="get" action="{{ base }}/" id="search-form">
+    <div class="search-wrap">
+        <input type="text" name="q" value="{{ query|default('') }}" placeholder="Search by scientific or common name..." aria-label="Search species" {% if search_filters %}autofocus {% endif %}autocomplete="off">
+        <div class="ac-list" id="ac-list"></div>
+    </div>
+    {% if search_filters %}
+    <div class="filter-btn {{ 'has-filters' if group or lang or sort or model or hours or ranks.values()|select|list }}" id="filter-toggle" title="Filters">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span class="filter-dot"></span>
+    </div>
+    {% elif lang %}
+    <input type="hidden" name="lang" value="{{ lang }}">
+    {% endif %}
+    <button type="submit">Search</button>
+</form>
+<script>
+(function() {
+    const base = '{{ base }}';
+    const lang = '{{ lang }}';
+    const input = document.querySelector('.search-wrap input[name="q"]');
+    const list = document.getElementById('ac-list');
+    let debounce = null, active = -1, items = [];
+
+    function encodePath(name) {
+        return name.split('/').map(encodeURIComponent).join('/');
+    }
+
+    function esc(text) {
+        const el = document.createElement('span');
+        el.textContent = text;
+        return el.innerHTML;
+    }
+
+    function speciesUrl(sci) {
+        return `${base}/species/${encodePath(sci)}${lang ? '?lang=' + encodeURIComponent(lang) : ''}`;
+    }
+
+    function render(results) {
+        items = results;
+        active = -1;
+        if (!results.length) { list.classList.remove('open'); return; }
+        list.innerHTML = results.map((r, i) =>
+            `<a class="ac-item" href="${speciesUrl(r.scientific_name)}" data-idx="${i}">
+                <img src="${base}/api/image/${encodePath(r.scientific_name)}?size=thumb" alt="" loading="lazy">
+                <div>
+                    <div class="ac-common">${esc(r.common_name || '')}</div>
+                    <div class="ac-sci">${esc(r.scientific_name)}</div>
+                </div>
+            </a>`
+        ).join('');
+        list.classList.add('open');
+    }
+
+    input.addEventListener('input', function() {
+        const q = this.value.trim();
+        clearTimeout(debounce);
+        if (q.length < 2) { list.classList.remove('open'); return; }
+        debounce = setTimeout(() => {
+            const url = `${base}/api/suggest?q=${encodeURIComponent(q)}${lang ? '&lang=' + encodeURIComponent(lang) : ''}`;
+            fetch(url)
+                .then(r => r.json()).then(render)
+                .catch(() => list.classList.remove('open'));
+        }, 200);
+    });
+
+    input.addEventListener('keydown', function(e) {
+        const els = list.querySelectorAll('.ac-item');
+        if (!els.length) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, els.length - 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); }
+        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); els[active].click(); return; }
+        else if (e.key === 'Escape') { list.classList.remove('open'); return; }
+        else return;
+        els.forEach((el, i) => el.classList.toggle('active', i === active));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-wrap')) list.classList.remove('open');
+    });
+
+    input.addEventListener('focus', function() {
+        if (items.length && this.value.trim().length >= 2) list.classList.add('open');
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== input && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            input.focus();
+            input.select();
+        }
+    });
+})();
+</script>
