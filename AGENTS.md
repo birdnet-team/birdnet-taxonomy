@@ -129,6 +129,10 @@ only copy of a fix.
   stable while still forcing regeneration when a source URL or crop anchor changes.
 - Smart cropping uses a YOLO ONNX model with center-crop fallback. Override anchors
   take precedence over smart crop.
+- Accepted photo licenses are Creative Commons and public domain, never GFDL. A
+  no-derivatives (ND) photo must not be cropped: it is used only if it already has the
+  output aspect ratio (within `images.nd_aspect_tolerance`). Use `photo_usable()` in
+  `collectors/_common.py`.
 - Birds also reference their matching [Avicommons](https://avicommons.org) photo in
   `avicommons_image` (URLs, author, license). It is matched by `ebird_code` and kept
   only when Avicommons names the same species (scientific name or alias, or English

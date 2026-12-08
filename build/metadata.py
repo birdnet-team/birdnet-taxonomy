@@ -50,7 +50,8 @@ from config import (
 )
 from collectors._common import (
     load_description_overrides, rejected_articles, strip_rejected_articles,
-    ROOT, RAW_DIR, ACCEPTABLE_LICENSES, LOCALE_NORMALIZE, TRUSTED_XC_METHODS,
+    ROOT, RAW_DIR, ND_LICENSES, LOCALE_NORMALIZE, TRUSTED_XC_METHODS,
+    photo_usable, taxon_photo_candidates,
     clean_aliases, is_clean_common_name, is_clean_scientific_name,
     is_full_species_name, load_json, load_manual_sound_classes, load_manual_species_aliases,
     related_species_names, same_epithet_stem, save_json, xc_record_method,
@@ -304,15 +305,18 @@ def _file_names_other_species(url: str, sci: str, own: set[str], species: set[st
 
 def _usable_wikimedia_image(wd_rec: dict) -> dict | None:
     """A record's Commons image, unless it is a vector file (drawings, maps),
-    a skull or stamp, or its license requires attribution and no author is
-    known."""
+    a skull or stamp, GFDL licensed (the license requires its full text with
+    every copy), or its license requires attribution and no author is known."""
     img = wd_rec.get("image") or {}
     url = img.get("url", "")
     filename = unquote(url.rsplit("/", 1)[-1]).replace("_", " ")
     if not url or url.lower().endswith(".svg") or _NOT_ANIMAL_IMAGE_RE.search(filename):
         return None
     author = _parse_image_author(img.get("attribution", ""), "wikimedia")
-    return img if _attributable(author, _normalize_license(img.get("license", ""))) else None
+    license_name = _normalize_license(img.get("license", ""))
+    if license_name.startswith("gfdl"):
+        return None
+    return img if _attributable(author, license_name) else None
 
 
 def _normalize_license(value: str) -> str:
@@ -474,6 +478,13 @@ def load_manual_overrides() -> dict[str, dict]:
             if has_any_image and not has_all_image:
                 raise ValueError(
                     f"{MANUAL_OVERRIDES_FILE}: line {line_no}: image override requires image_url, image_author, image_license, and image_source"
+                )
+            override_license = _normalize_license(image_fields["image_license"])
+            if override_license.startswith("gfdl") or override_license.rsplit("-", 1)[0] in ND_LICENSES \
+                    or override_license in ND_LICENSES:
+                raise ValueError(
+                    f"{MANUAL_OVERRIDES_FILE}: line {line_no}: image_license '{image_fields['image_license']}' "
+                    f"is not accepted (GFDL, or ND, which does not allow the crop)"
                 )
 
             crop_anchor_raw = (row.get("image_crop_anchor") or "").strip()
@@ -1881,18 +1892,20 @@ def build_taxonomy(inat: dict, avilist_rows: list[dict],
 
     print("\n  Selecting default images...")
 
-    # 6a: iNat taxon photo — only if CC-licensed
+    # 6a: iNat taxon photo — the default, or the first of the taxon's other
+    # photos, whose license allows its use (an ND photo only uncropped)
     for sci, entry in taxonomy.items():
         inat_rec = inat.get(entry["inat_key"], {}) if entry["inat_key"] else {}
-        url = inat_rec.get("image_url", "")
-        lic = inat_rec.get("image_license", "")
-        author = _parse_image_author(inat_rec.get("image_attribution", ""), "inat")
-        if url and lic in ACCEPTABLE_LICENSES and _attributable(author, lic):
-            entry["image_url"] = url
-            entry["image_author"] = author
-            entry["image_license"] = lic
-            entry["image_source"] = "iNaturalist"
-            img_stats["inat"] += 1
+        for photo in taxon_photo_candidates(inat_rec):
+            author = _parse_image_author(photo["attribution"], "inat")
+            if (photo["url"] and _attributable(author, photo["license"])
+                    and photo_usable(photo["license"], photo.get("width"), photo.get("height"))):
+                entry["image_url"] = photo["url"]
+                entry["image_author"] = author
+                entry["image_license"] = photo["license"]
+                entry["image_source"] = "iNaturalist"
+                img_stats["inat"] += 1
+                break
 
     # 6b: eBird / Macaulay Library
     ebird_imgs = load_ebird_images()
@@ -1940,7 +1953,9 @@ def build_taxonomy(inat: dict, avilist_rows: list[dict],
         obs_photo = inat_rec.get("obs_photo")
         if (obs_photo and obs_photo.get("url") and _attributable(
                 _parse_image_author(obs_photo.get("attribution", ""), "inat"),
-                obs_photo.get("license", ""))):
+                obs_photo.get("license", ""))
+                and photo_usable(obs_photo.get("license", ""),
+                                 obs_photo.get("width"), obs_photo.get("height"))):
             entry["image_url"] = obs_photo["url"]
             entry["image_author"] = _parse_image_author(
                 obs_photo.get("attribution", ""), "inat")

@@ -42,7 +42,9 @@ After group fetching, runs a **taxon status** phase: cached records are re-check
 
 Then runs a **lineage** phase: records of groups other than birds that have no `lineage` yet get the ranks and names of their iNaturalist ancestors, 30 taxa per request. The build takes class, order and family from it; birds take theirs from AviList.
 
-Then runs an **observation photo fallback** phase: for any species whose default taxon photo is missing or not CC-licensed, queries the iNat observations API for a CC-licensed photo from a research-grade observation (sorted by community votes). The result is stored in the `obs_photo` field, and unsuccessful lookups are cached in `inat_data.json` so later runs do not repeat the same slow checks.
+Then runs a **taxon photos** phase: for a species whose default taxon photo is GFDL or no-derivatives (ND) licensed, the taxon's other photos are stored in `taxon_photos` with their license and original size, so the build can pick one it may use.
+
+Then runs an **observation photo fallback** phase: for any species with no usable taxon photo (none, none with an accepted license, or only ND photos that would need a crop), queries the iNat observations API for a usable photo from a research-grade observation (sorted by community votes). The result is stored in the `obs_photo` field, and unsuccessful lookups are cached in `inat_data.json` so later runs do not repeat the same slow checks.
 
 | Flag | Description |
 |------|-------------|
@@ -51,8 +53,8 @@ Then runs an **observation photo fallback** phase: for any species whose default
 | `--new-only` | Only fetch new species; skip count/photo refresh work |
 | `--save-every N` | Save progress every N new species (default: from config.yml) |
 | `--refresh` | Bypass cached Phase 1 data and re-fetch from API |
-| `--obs-photos-only` | Only run observation photo fallback |
-| `--skip-obs-photos` | Skip observation photo fallback |
+| `--obs-photos-only` | Only run the taxon photos and observation photo fallback phases |
+| `--skip-obs-photos` | Skip the taxon photos and observation photo fallback phases |
 | `--refresh-obs-photos` | Recheck species cached as having no obs photo |
 | `--avilist-only` | Only run AviList reconciliation |
 | `--skip-avilist` | Skip AviList reconciliation phase |
@@ -94,7 +96,7 @@ Fetches species identifiers, common name labels, and images from Wikidata and Wi
 - **Phase 2e — GBIF key status:** Looks up each stored GBIF key in the GBIF backbone (`gbif_status`: status, accepted key and name, occurrence count). Wikidata often holds the key of a GBIF synonym usage, e.g. GBIF still lists *Curruca nisoria* as *Sylvia nisoria*, or of a doubtful usage of the right name, e.g. *Falco sparverius* has an empty doubtful key next to its accepted one; such keys return few or no occurrences. For a key that is not accepted or has no occurrences, `same_name_key` records the accepted usage of the same name that holds them, which the build uses instead.
 - **Phase 2f — NCBI ID status:** Looks up each stored NCBI ID in the NCBI taxonomy (`ncbi_status`: current ID and name). NCBI merges taxa and keeps the old ID as an alias, so Wikidata often holds an outdated one. The build uses the current ID and drops IDs NCBI no longer knows, that name a sample rather than a species, or that NCBI gives to another species of the taxonomy.
 - **Phase 3 — Labels:** Fetches `rdfs:label` common names in all available languages.
-- **Phase 4 — Images:** Fetches Wikidata P18 images and checks Wikimedia Commons licenses (CC, PD, GFDL).
+- **Phase 4 — Images:** Fetches Wikidata P18 images and checks Wikimedia Commons licenses (CC, PD).
 
 | Flag | Description |
 |------|-------------|
@@ -330,10 +332,12 @@ Merges all pre-collected data into the final metadata file. Runs purely offline 
 4. Collects common names from iNaturalist, eBird (63 locales), and Wikidata labels; names shared between species in a locale stay with the most authoritative source
 5. Raw data collected under an older name (e.g. Wikipedia text keyed by the iNat name of a bird AviList renamed) is found through the species' source names
 6. Selects the best image for each species through a priority chain:
-   - **iNaturalist taxon photo** — default photo if CC-licensed
+   - **iNaturalist taxon photo** — the default photo, or the first of the taxon's other photos, with a usable license
    - **Macaulay Library** — eBird image (source tagged as "Macaulay Library ML{asset_id}")
-   - **Wikimedia Commons** — Wikidata P18 image if CC/PD/GFDL licensed
-   - **iNaturalist observation photo** — CC-licensed photo from research-grade observations (last resort)
+   - **Wikimedia Commons** — Wikidata P18 image if CC/PD licensed
+   - **iNaturalist observation photo** — usable photo from research-grade observations (last resort)
+
+   Accepted licenses are Creative Commons and public domain. GFDL photos are not used: the license requires its full text with every copy. A no-derivatives photo (`cc-by-nd`, `cc-by-nc-nd`) may be resized but not cropped, so it is used only if its aspect ratio is within `images.nd_aspect_tolerance` (2%) of the 3:2 output. Image overrides with a GFDL or ND license fail the build.
 
    Birds additionally get a reference to their matching Avicommons photo (`avicommons_image`), which never replaces the selected image.
 

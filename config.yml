@@ -257,6 +257,7 @@ images:
   medium_width: 480      # medium max width (3:2 aspect ratio)
   medium_height: 320     # medium max height
   medium_quality: 60     # medium WebP quality (1-100)
+  nd_aspect_tolerance: 0.02  # an ND-licensed photo is used only if its aspect ratio is this close to the output's
 
 # Wikidata / Wikimedia Commons settings
 wikidata:
