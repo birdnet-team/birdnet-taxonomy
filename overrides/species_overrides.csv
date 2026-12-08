@@ -2,7 +2,6 @@ scientific_name,image_url,image_author,image_license,image_source,image_crop_anc
 Actenoides bougainvillei,https://inaturalist-open-data.s3.amazonaws.com/photos/141358611/large.jpg,J. G. Keulemans,pd,iNaturalist,,,,https://commons.wikimedia.org/wiki/File:ActenoidesBougainvilleiKeulemans_(cropped).jpg,Author from the photo's Commons page
 Asthenes humilis,https://inaturalist-open-data.s3.amazonaws.com/photos/13131366/large.jpg,"Dominic Sherony, MPF",cc-by-sa,iNaturalist,,,,https://commons.wikimedia.org/wiki/File:Asthenes_humilis_Peru_1_cropped.jpg,Author from the photo's Commons page
 Bos grunniens,https://upload.wikimedia.org/wikipedia/commons/f/f9/Yak_Himalayas_King.jpg,Sujan.official,cc0,Wikimedia,,,,https://commons.wikimedia.org/wiki/File:Yak_Himalayas_King.jpg,Previous source photo is a truncated file
-Buteo jamaicensis,,,,,5,,,,Center crop override for Red-tailed Hawk
 Callogaeana viridula,,,,,,7511268,,,Stored key no longer exists
 Chainsaw,,,,,2,,,,Top-center crop override for Chainsaw
 Circaetus spectabilis,,,,,,2480724,,,Stored key no longer exists; GBIF uses Dryotriorchis spectabilis
@@ -31,3 +30,11 @@ Sphenopsis piurae,,,,,,,bkehem1,https://ebird.org/species/bkehem1,eBird has this
 Trombonia yayeyamana,,,,,,7634480,,https://www.gbif.org/species/7634480,GBIF lists this species as Pomponia yayeyamana
 Ovis gmelinii,,,,,,9542814,,https://www.gbif.org/species/9542814,GBIF key 8364375 is a doubtful homonym (Ovis gmelini Blyth); this is the accepted Ovis gmelini Linnaeus
 Saga natoliae,https://inaturalist-open-data.s3.amazonaws.com/photos/1656830/large.JPG,Roberto Sindaco,cc-by-nc-sa,iNaturalist,,,,https://www.inaturalist.org/taxa/462213,"The Commons photo is captioned as an unidentified insect, probably this species"
+Apis mellifera,https://inaturalist-open-data.s3.amazonaws.com/photos/389898647/large.jpeg,Lê Thanh Hoa,cc-by-nc,iNaturalist,,,,https://www.inaturalist.org/photos/389898647,The observation photo shows a bee floating on water; this is an iNaturalist taxon photo
+Dryobates scalaris,,,,,5,,,,Center crop keeps the head in the frame; smart crop cuts it off and a top crop shows mostly trunk
+Streptopelia orientalis,https://inaturalist-open-data.s3.amazonaws.com/photos/174788131/large.jpg,Zinogre,cc-by-sa,iNaturalist,,,,https://www.inaturalist.org/photos/174788131,The default photo carries a text watermark; this is an iNaturalist taxon photo
+Buteo jamaicensis,https://inaturalist-open-data.s3.amazonaws.com/photos/236676280/large.jpg,Liam Huber,cc-by-nc,iNaturalist,,,,https://www.inaturalist.org/photos/236676280,The default photo is a tall flight shot that does not fit the crop; this is an iNaturalist taxon photo
+Psittacula krameri,https://inaturalist-open-data.s3.amazonaws.com/photos/139495021/large.jpeg,Arun Sreekumar,cc-by-nc,iNaturalist,,,,https://www.inaturalist.org/photos/139495021,The default photo shows the bird hanging upside down; this is an iNaturalist taxon photo
+Progne subis,https://inaturalist-open-data.s3.amazonaws.com/photos/284813/large.jpg,Jamie Chavez,cc-by-nc,iNaturalist,,,,https://www.inaturalist.org/photos/284813,The first usable taxon photo shows a fledgling on the ground; this is an iNaturalist taxon photo of an adult male
+Corvus macrorhynchos,https://inaturalist-open-data.s3.amazonaws.com/photos/377092343/large.jpg,Татьяна Химера,cc-by-nc,iNaturalist,,,,https://www.inaturalist.org/photos/377092343,The default photo hides both birds' heads; this is an iNaturalist taxon photo
+Chenonetta jubata,https://inaturalist-open-data.s3.amazonaws.com/photos/108360023/large.jpg,Ashley M Bradford,cc-by-nc,iNaturalist,,,,https://www.inaturalist.org/photos/108360023,The default photo carries a large watermark; this is an iNaturalist taxon photo
