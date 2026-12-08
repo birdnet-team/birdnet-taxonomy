@@ -92,7 +92,7 @@ Codes are checked before common names, so a code wins when a name in another lan
 | Route | Description |
 |-------|-------------|
 | `/` | Home page — search, browse, filter by taxon group, to the classes of a model, by hours of training audio, and by `order`, `family` or `genus` (the lineage on a species page links here); sort by training audio. Each card marks the classes of a model with a checkmark and the model's short name, and the result line gives the total hours of training audio; the species page shows a record's hours. Browsing shows the most common species first, a search its best matches first |
-| `/species/{name}` | Species detail page (HTML) |
+| `/species/{name}` | Species detail page (HTML). It carries the search bar of the home page, with suggestions and without the filters, and a search from it keeps the page's `lang` |
 | `/about` | About the dataset (HTML) |
 | `/download` | Download page (HTML) |
 | `/ping` | Uptime check for monitors such as Uptime Kuma: `200` with `{"status": "ok", ...}`, or `503` when no metadata is loaded. Never cached |

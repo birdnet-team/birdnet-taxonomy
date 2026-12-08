@@ -73,6 +73,28 @@
             cursor: pointer;
         }
         .search-bar button:hover { background: var(--accent-light); }
+        .search-wrap { position: relative; flex: 1; min-width: 200px; }
+        .search-wrap input[type="text"] { width: 100%; }
+        .ac-list {
+            position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+            background: var(--card); border: 1px solid var(--border);
+            border-top: none; border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none; max-height: 360px; overflow-y: auto;
+        }
+        .ac-list.open { display: block; }
+        .ac-item {
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.5rem 0.8rem; cursor: pointer; text-decoration: none;
+            color: var(--text); font-size: 0.9rem;
+        }
+        .ac-item:hover, .ac-item.active { background: var(--bg); text-decoration: none; }
+        .ac-item img {
+            width: 40px; height: 28px; object-fit: cover;
+            border-radius: 4px; background: #e9ecef; flex-shrink: 0;
+        }
+        .ac-item .ac-common { font-weight: 500; }
+        .ac-item .ac-sci { font-size: 0.8rem; font-style: italic; color: var(--muted); }
 
         .stats { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
 

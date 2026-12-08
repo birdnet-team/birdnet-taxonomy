@@ -466,5 +466,5 @@ utils/
 web/
     server.py              # FastAPI app serving HTML, REST API, and image endpoints
     static/                # Static web assets, including the bundled Swagger UI
-    templates/             # Jinja2 templates (home, species, about, download)
+    templates/             # Jinja2 templates (home, species, about, download, and the shared `_search.html` search bar)
 ```
