@@ -363,7 +363,7 @@ def _is_commons_license_ok(license_short: str) -> bool:
     if not license_short:
         return False
     low = license_short.lower()
-    return any(x in low for x in ("cc", "public domain", "pd", "gfdl"))
+    return any(x in low for x in ("cc", "public domain", "pd"))
 
 
 def query_sitelinks(species_names: list[str], locales: list[str]) -> dict[str, dict[str, str]]:

@@ -9,6 +9,7 @@ Provides common infrastructure used by all collectors and build steps:
   - HTTP request caching (disk-backed)
 """
 
+import functools
 import hashlib
 import csv
 from urllib.parse import unquote
@@ -421,11 +422,50 @@ LOCALE_NORMALIZE: dict[str, str] = {
     "zh-CN": "zh_CN",  # iNat
 }
 
-# Acceptable photo licenses (CC variants, public domain, GFDL).
+# Acceptable photo licenses (CC variants, public domain). GFDL is left out:
+# it requires its full text with every copy.
 ACCEPTABLE_LICENSES = frozenset({
     "cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa",
-    "cc-by-nd", "cc-by-nc-nd", "pd", "gfdl",
+    "cc-by-nd", "cc-by-nc-nd", "pd",
 })
+
+# No-derivatives licenses: the photo may be resized, but not cropped.
+ND_LICENSES = frozenset({"cc-by-nd", "cc-by-nc-nd"})
+
+
+def photo_usable(license_code: str, width: int | None, height: int | None) -> bool:
+    """A photo's license allows the way the image step uses it. An ND photo
+    is usable only if it already has the output aspect ratio, within
+    `images.nd_aspect_tolerance`, so the image step only resizes it."""
+    if license_code not in ACCEPTABLE_LICENSES:
+        return False
+    if license_code not in ND_LICENSES:
+        return True
+    if not width or not height:
+        return False
+    target, tolerance = _nd_aspect()
+    return abs(width / height - target) <= target * tolerance
+
+
+@functools.lru_cache(maxsize=1)
+def _nd_aspect() -> tuple[float, float]:
+    """The output aspect ratio and the tolerance an ND photo must meet."""
+    from config import load_config
+    cfg = load_config().get("images", {})
+    return (cfg.get("medium_width", 480) / cfg.get("medium_height", 320),
+            cfg.get("nd_aspect_tolerance", 0.02))
+
+
+def taxon_photo_candidates(rec: dict) -> list[dict]:
+    """An iNat record's default photo, then the taxon's other photos, in iNat's order."""
+    default = {
+        "url": rec.get("image_url") or "",
+        "attribution": rec.get("image_attribution") or "",
+        "license": rec.get("image_license") or "",
+        "width": rec.get("image_width"),
+        "height": rec.get("image_height"),
+    }
+    return [default] + [p for p in rec.get("taxon_photos") or [] if p["url"] != default["url"]]
 
 
 def strip_html_tags(text: str) -> str:

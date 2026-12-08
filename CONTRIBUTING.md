@@ -100,6 +100,7 @@ Rules:
 
 - `scientific_name` is required and must match a known species exactly.
 - If any of `image_url`, `image_author`, `image_license`, or `image_source` is set, all four are required.
+- `image_license` must not be GFDL or a no-derivatives license (`cc-by-nd`, `cc-by-nc-nd`): the image is cropped.
 - `image_crop_anchor` is optional and must be an integer from `1` to `9`: a 3×3 grid position that bypasses smart crop, where `5` is center crop, `3` is top-right, `7` is bottom-left, etc.
 - `gbif_id` is optional and replaces a wrong GBIF key, such as a homonym in another kingdom. Say why in `notes`.
 - `ebird_code` is optional and gives the code of the eBird subspecies group that matches a species eBird does not rank as one. Say why in `notes`.

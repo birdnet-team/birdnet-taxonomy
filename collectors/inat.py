@@ -41,7 +41,7 @@ from urllib.error import HTTPError, URLError
 
 from config import load_config
 from collectors._common import (
-    ROOT, RAW_DIR, USER_AGENT, ACCEPTABLE_LICENSES,
+    ROOT, RAW_DIR, USER_AGENT, ACCEPTABLE_LICENSES, ND_LICENSES, photo_usable, taxon_photo_candidates,
     setup_shutdown, is_shutting_down,
     is_full_species_name, load_json, save_json,
 )
@@ -55,6 +55,7 @@ COUNTS_PER_PAGE = 500  # max for species_counts endpoint
 TAXA_BATCH_SIZE = 30   # IDs per taxa batch request
 STATUS_KEY = "status_checked"  # date the iNat taxon status was last verified
 LINEAGE_KEY = "lineage"        # {rank: name} of the taxon's ancestors
+TAXON_PHOTOS_KEY = "taxon_photos"  # the taxon's photos, kept when the default needs alternatives
 
 _shutdown = setup_shutdown()
 
@@ -302,19 +303,45 @@ def _name_fields(result: dict) -> dict:
     }
 
 
-def _photo_fields(result: dict) -> dict:
-    """Default taxon photo (large version) with attribution and license."""
-    photo = result.get("default_photo") or {}
-    photo_url = (
-        photo.get("url", "")
-        or photo.get("medium_url", "")
-        or photo.get("square_url", "")
-    )
+def _photo_record(photo: dict) -> dict:
+    """A photo's large URL, credit, license, and original size."""
+    dims = photo.get("original_dimensions") or {}
     return {
-        "image_url": photo_url_large(photo_url),
-        "image_attribution": photo.get("attribution", ""),
-        "image_license": photo.get("license_code", ""),
+        "url": photo_url_large(
+            photo.get("url", "") or photo.get("medium_url", "") or photo.get("square_url", "")),
+        "attribution": photo.get("attribution", ""),
+        "license": photo.get("license_code") or "",
+        "width": dims.get("width"),
+        "height": dims.get("height"),
     }
+
+
+def _needs_taxon_photos(license_code: str) -> bool:
+    """The default photo has a license that rules it out (GFDL) or limits
+    its use (ND), so the taxon's other photos are kept as alternatives."""
+    return bool(license_code) and (
+        license_code in ND_LICENSES or license_code not in ACCEPTABLE_LICENSES)
+
+
+def _photo_fields(result: dict) -> dict:
+    """Default taxon photo (large version) with attribution, license, and
+    original size. From a full taxon record, also the taxon's other photos
+    with an acceptable license, if the default needs alternatives."""
+    photo = _photo_record(result.get("default_photo") or {})
+    fields = {
+        "image_url": photo["url"],
+        "image_attribution": photo["attribution"],
+        "image_license": photo["license"],
+        "image_width": photo["width"],
+        "image_height": photo["height"],
+    }
+    if "taxon_photos" in result:
+        fields[TAXON_PHOTOS_KEY] = [
+            rec for tp in result.get("taxon_photos") or []
+            if (rec := _photo_record(tp.get("photo") or {}))["url"]
+            and rec["license"] in ACCEPTABLE_LICENSES
+        ] if _needs_taxon_photos(photo["license"]) else []
+    return fields
 
 
 def extract_record(result: dict, group_name: str, sound_count: int) -> dict:
@@ -1084,6 +1111,56 @@ def fetch_lineage(existing: dict, delay: float, limit: int = 0) -> int:
     return done
 
 
+def _taxon_photos_pending(existing: dict) -> list[dict]:
+    """Records whose default photo needs alternatives that were not fetched yet."""
+    return [
+        rec for rec in existing.values()
+        if rec.get("inat_id") is not None and rec.get("image_url")
+        and _needs_taxon_photos(rec.get("image_license", ""))
+        and TAXON_PHOTOS_KEY not in rec
+    ]
+
+
+def fetch_taxon_photos(existing: dict, delay: float, limit: int = 0) -> int:
+    """Fetch the taxon photos of records whose default photo is ND or GFDL licensed."""
+    print(f"\n{'='*60}")
+    print("Taxon photos")
+    todo = _taxon_photos_pending(existing)
+    if limit:
+        todo = todo[:limit]
+    print(f"  Need taxon photos: {len(todo)} records")
+
+    done = 0
+    batches = [todo[i:i + TAXA_BATCH_SIZE] for i in range(0, len(todo), TAXA_BATCH_SIZE)]
+    for batch_idx, batch in enumerate(batches):
+        if is_shutting_down():
+            break
+        results = _fetch_taxa_status([rec["inat_id"] for rec in batch], delay)
+        if results is None:
+            continue  # retried on the next run
+        by_id = {r.get("id"): r for r in results}
+        for rec in batch:
+            result = by_id.get(rec["inat_id"])
+            if result is not None:
+                rec.update(_photo_fields(result))
+                done += 1
+        if (batch_idx + 1) % 50 == 0:
+            print(f"  Fetched {done}/{len(todo)}", flush=True)
+            save_json(existing, OUTPUT_FILE)
+        time.sleep(delay)
+    print(f"  Fetched {done}/{len(todo)}", flush=True)
+    save_json(existing, OUTPUT_FILE)
+    return done
+
+
+def has_usable_photo(rec: dict) -> bool:
+    """The default photo or one of the taxon's other photos can be used."""
+    return any(
+        p["url"] and photo_usable(p["license"], p.get("width"), p.get("height"))
+        for p in taxon_photo_candidates(rec)
+    )
+
+
 # ── Priority species ──────────────────────────────────────────────────
 
 def load_priority_species() -> list[dict]:
@@ -1285,8 +1362,8 @@ def _fetch_obs_photo(inat_id: int, delay: float) -> dict | None:
     """Find the best CC-licensed photo for a taxon via the observations API.
 
     Queries research-grade observations sorted by votes (most-faved first)
-    and returns the first photo with an acceptable license.
-    Returns {url, attribution, license} or None.
+    and returns the first photo with a usable license.
+    Returns {url, attribution, license, width, height} or None.
     """
     url = (
         f"{INAT_OBS_URL}?taxon_id={inat_id}"
@@ -1304,13 +1381,9 @@ def _fetch_obs_photo(inat_id: int, delay: float) -> dict | None:
 
     for obs in data.get("results", []):
         for photo in obs.get("photos", []):
-            lic = photo.get("license_code", "")
-            if lic and lic in ACCEPTABLE_LICENSES:
-                return {
-                    "url": photo_url_large(photo.get("url", "")),
-                    "attribution": photo.get("attribution", ""),
-                    "license": lic,
-                }
+            rec = _photo_record(photo)
+            if rec["url"] and photo_usable(rec["license"], rec["width"], rec["height"]):
+                return rec
 
     return None
 
@@ -1320,7 +1393,9 @@ def fetch_obs_photos(existing: dict, delay: float,
                      refresh: bool = False) -> int:
     """Find CC-licensed observation photos for species without one.
 
-    Checks species whose default taxon photo is missing or not CC-licensed.
+    Checks species with no usable taxon photo: none at all, none with an
+    acceptable license, or only ND photos that would need a crop. An
+    observation photo that is no longer usable is looked up again.
     Stores result in the `obs_photo` field of each species record.
 
     Returns count of photos found.
@@ -1334,14 +1409,14 @@ def fetch_obs_photos(existing: dict, delay: float,
         inat_id = rec.get("inat_id")
         if not inat_id:
             continue
-        if rec.get("obs_photo"):
+        obs = rec.get("obs_photo")
+        if obs and photo_usable(obs.get("license", ""), obs.get("width"), obs.get("height")):
             continue  # already have one
-        if not refresh and _obs_photo_checked(rec):
+        if not obs and not refresh and _obs_photo_checked(rec):
             already_checked += 1
             continue
-        img_lic = rec.get("image_license", "")
-        if rec.get("image_url") and img_lic in ACCEPTABLE_LICENSES:
-            continue  # default taxon photo is CC
+        if has_usable_photo(rec):
+            continue  # a taxon photo is usable
         need_photo.append((sci, inat_id))
 
     print(f"  Species needing observation photo lookup: {len(need_photo)}")
@@ -1367,6 +1442,7 @@ def fetch_obs_photos(existing: dict, delay: float,
             _mark_obs_photo_lookup(existing[sci], "found")
             found += 1
         else:
+            existing[sci].pop("obs_photo", None)
             _mark_obs_photo_lookup(existing[sci], "not_found")
 
         if (i + 1) % 25 == 0:
@@ -1552,6 +1628,7 @@ def main():
         )
         print(f"  Taxon status checks pending: {unchecked}")
         print(f"  Lineage lookups pending: {len(_lineage_pending(existing))}")
+        print(f"  Taxon photo lookups pending: {len(_taxon_photos_pending(existing))}")
         return
 
     inat_cfg = cfg.get("inat", {})
@@ -1613,9 +1690,11 @@ def main():
             and not args.status_only and not is_shutting_down()):
         fetch_lineage(existing, delay=inat_cfg.get("request_delay", 1.1), limit=args.limit)
 
-    # Observation photo fallback — CC-licensed photos from observations
+    # Photo fallbacks — the taxon's other photos where the default is ND or
+    # GFDL licensed, then CC-licensed photos from observations
     if (not args.skip_obs_photos and not args.new_only and not args.status_only
             and not args.priority_only and not args.lineage_only and not is_shutting_down()):
+        fetch_taxon_photos(existing, delay=inat_cfg.get("request_delay", 1.1), limit=args.limit)
         obs_found = fetch_obs_photos(
             existing,
             delay=inat_cfg.get("request_delay", 1.1),
