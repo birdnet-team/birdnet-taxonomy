@@ -38,6 +38,7 @@ from collectors._common import (
     is_full_species_name, load_canonical_species, load_json, save_json,
     setup_shutdown, is_shutting_down,
     RateLimiter, TRUSTED_XC_METHODS, related_species_names, xc_record_method,
+    is_rejected_species_alias,
 )
 
 INAT_FILE = RAW_DIR / "inat_data.json"
@@ -213,6 +214,8 @@ def _is_foreign_name(sci: str, xc_name: str, rec: dict,
     """True if an XC name can't be this species: it is another species' name,
     a fuzzy match in a group XC can't filter by, or an unrelated name (new
     genus and epithet) without a trustworthy match method."""
+    if is_rejected_species_alias(sci, xc_name):
+        return True
     if xc_name == sci or xc_name in rec.get("scientific_name_aliases", []):
         return False
     if sci not in owners.get(xc_name, {sci}):
@@ -424,7 +427,7 @@ def main():
             if is_shutting_down() or _xc_unavailable():
                 break
             xc_name = _xc_lookup_direct(sci, api_key)
-            if xc_name:
+            if xc_name and not is_rejected_species_alias(sci, xc_name):
                 existing[sci] = {"xc_name": xc_name, "method": "direct"}
                 phase2_count += 1
             if phase2_count % 200 == 0 and phase2_count:
@@ -484,10 +487,10 @@ def main():
             ]
             resolved = False
             for syn in synonyms:
-                if sci not in owners.get(syn, {sci}):
+                if is_rejected_species_alias(sci, syn) or sci not in owners.get(syn, {sci}):
                     continue  # another species' name, not a synonym of this one
                 xc_name = _xc_lookup_direct(syn, api_key)
-                if xc_name:
+                if xc_name and not is_rejected_species_alias(sci, xc_name):
                     existing[sci] = {
                         "xc_name": xc_name,
                         "method": "synonym",
