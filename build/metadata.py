@@ -55,6 +55,7 @@ from collectors._common import (
     clean_aliases, is_clean_common_name, is_clean_scientific_name,
     is_full_species_name, load_json, load_manual_sound_classes, load_manual_species_aliases,
     related_species_names, same_epithet_stem, save_json, xc_record_method,
+    is_rejected_species_alias, without_rejected_aliases,
 )
 from utils.audit_metadata import audit_records, has_failures, print_report
 from utils.description_quality import (
@@ -1050,7 +1051,8 @@ def _own_aliases(sci: str, taxonomy: dict, names: list[str]) -> list[str]:
     Synonym sources (GBIF, Wikidata) list names that are valid species in
     our taxonomy, e.g. both halves of a split; those can't identify this one.
     """
-    return [a for a in clean_aliases(names) if a != sci and a not in taxonomy]
+    return [a for a in clean_aliases(names) if a != sci and a not in taxonomy
+            and not is_rejected_species_alias(sci, a)]
 
 
 def _new_entry(**fields) -> dict:
@@ -1184,7 +1186,8 @@ def _validated_xc_name(sci: str, entry: dict, xc_name: str,
     amphibians). Untagged legacy names need a related name in those groups
     (or the same genus).
     """
-    if not xc_name or not is_clean_scientific_name(xc_name):
+    if (not xc_name or not is_clean_scientific_name(xc_name)
+            or is_rejected_species_alias(sci, xc_name)):
         return ""
     trusted = name_owners.get(xc_name) == {sci}
     if xc_name == sci or xc_name in entry.get("scientific_name_aliases", []) or trusted:
@@ -1682,6 +1685,9 @@ def build_taxonomy(inat: dict, avilist_rows: list[dict],
         if parent in taxonomy and parent != name:
             taxonomy[parent]["scientific_name_aliases"] = clean_aliases(
                 [*taxonomy[parent]["scientific_name_aliases"], name])
+
+    # Do not trust reviewed false matches from cached source names or aliases.
+    taxonomy = {sci: without_rejected_aliases(sci, entry) for sci, entry in taxonomy.items()}
 
     # eBird codes (unique, validated against the eBird taxonomy)
     stats["ebird_codes"] = _assign_ebird_codes(
@@ -2963,6 +2969,8 @@ def build_metadata(taxonomy: dict, wiki: dict,
             image, image_author, image_license, image_source, avicommons_image,
       inat_id, ebird_code, gbif_id, ncbi_id, avibase_id, birdlife_id
     """
+    # Also protect a merge-only build using an older taxonomy cache.
+    taxonomy = {sci: without_rejected_aliases(sci, entry) for sci, entry in taxonomy.items()}
     records = []
     desc_sources: dict[str, int] = Counter()
     canonical_names = {
@@ -2988,6 +2996,9 @@ def build_metadata(taxonomy: dict, wiki: dict,
         manual_overrides = {}
     if manual_aliases is None:
         manual_aliases = {}
+    else:
+        manual_aliases = {sci: [a for a in aliases if not is_rejected_species_alias(sci, a)]
+                          for sci, aliases in manual_aliases.items()}
     if avicommons is None:
         avicommons = {}
     if manual_common_aliases is None:

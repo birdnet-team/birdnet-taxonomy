@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "raw_data"
 MANUAL_ALIASES_FILE = ROOT / "overrides" / "species_aliases.csv"
+REJECTED_ALIASES_FILE = ROOT / "overrides" / "rejected_species_aliases.csv"
 DESCRIPTION_OVERRIDES_FILE = ROOT / "overrides" / "description_overrides.csv"
 MANUAL_SOUND_CLASSES_FILE = ROOT / "overrides" / "sound_classes.csv"
 
@@ -166,6 +167,41 @@ TRUSTED_XC_METHODS = frozenset({"wikidata", "synonym", "english"})
 def xc_record_method(rec: dict) -> str:
     """How an xc_data.json entry was resolved ("" if recorded before methods were)."""
     return rec.get("method") or ("synonym" if rec.get("matched_name") else "")
+
+
+@functools.lru_cache(maxsize=1)
+def load_rejected_species_aliases() -> dict[str, set[str]]:
+    """Reviewed false cross-species name matches, even if a source claims them."""
+    rejected: dict[str, set[str]] = {}
+    with REJECTED_ALIASES_FILE.open(encoding="utf-8", newline="") as f:
+        for line, row in enumerate(csv.DictReader(f), start=2):
+            sci = (row.get("scientific_name") or "").strip()
+            alias = (row.get("alias") or "").strip()
+            if (not is_clean_scientific_name(sci) or not is_clean_scientific_name(alias)
+                    or sci == alias):
+                raise ValueError(f"{REJECTED_ALIASES_FILE}:{line}: invalid rejection")
+            if not (row.get("source") or "").strip() or alias in rejected.get(sci, ()):
+                raise ValueError(f"{REJECTED_ALIASES_FILE}:{line}: missing source or duplicate rejection")
+            rejected.setdefault(sci, set()).add(alias)
+    return rejected
+
+
+def is_rejected_species_alias(sci: str, candidate: str) -> bool:
+    return (candidate or "").strip() in load_rejected_species_aliases().get(sci, ())
+
+
+def without_rejected_aliases(sci: str, record: dict) -> dict:
+    """Remove reviewed false matches from a cached record without mutating it."""
+    if sci not in load_rejected_species_aliases():
+        return record
+    record = dict(record)
+    for field in ("source_names", "scientific_name_aliases", "xc_aliases"):
+        if field in record:
+            record[field] = [a for a in (record[field] or [])
+                             if not is_rejected_species_alias(sci, a)]
+    if is_rejected_species_alias(sci, record.get("xc_name", "")):
+        record["xc_name"] = ""
+    return record
 
 
 def clean_aliases(names: list[str] | tuple[str, ...] | set[str]) -> list[str]:
@@ -357,7 +393,8 @@ def load_manual_species_aliases() -> dict[str, list[str]]:
         for row in reader:
             sci = (row.get("scientific_name") or "").strip()
             alias = (row.get("alias") or "").strip()
-            if not is_clean_scientific_name(sci) or not is_clean_scientific_name(alias):
+            if (not is_clean_scientific_name(sci) or not is_clean_scientific_name(alias)
+                    or is_rejected_species_alias(sci, alias)):
                 continue
             aliases.setdefault(sci, []).append(alias)
     return {sci: clean_aliases(values) for sci, values in aliases.items()}
@@ -368,10 +405,12 @@ def _with_manual_aliases(
     rec: dict,
     manual_aliases: dict[str, list[str]],
 ) -> dict:
+    rec = without_rejected_aliases(sci, rec)
     aliases = clean_aliases([
         *(rec.get("scientific_name_aliases", []) or []),
         *manual_aliases.get(sci, []),
     ])
+    aliases = [a for a in aliases if not is_rejected_species_alias(sci, a)]
     if not aliases:
         return rec
     merged = dict(rec)

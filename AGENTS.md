@@ -111,6 +111,7 @@ only copy of a fix.
   build fails if it stops matching. Articles that fail the identity check are removed
   automatically and need no row.
 - `overrides/species_overrides.csv`: images, crop anchors, `gbif_id`, and `ebird_code`.
+- `overrides/rejected_species_aliases.csv`: reviewed false species name pairs, rejected by collectors and builds.
 - `overrides/sound_class_names.csv`: localized names of sound classes (`source`: `reviewed` or `llm`).
 - `overrides/split_from.csv`: the former name of a split species.
 - `overrides/sound_class_descriptions.csv`: translations of the English sound class descriptions (same `source`).

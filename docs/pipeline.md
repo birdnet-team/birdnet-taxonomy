@@ -186,7 +186,7 @@ Resolution cascade:
 4. **Alias synonym fallback** — tries reviewed aliases from `overrides/species_aliases.csv`, then GBIF synonyms, and retries the XC API
 5. **XC English name search** — last resort, matches by common name within the species' XC groups
 
-Each entry records how it was matched (`method`). Failed requests are never cached as "no XC name" (the run stops after 20 consecutive failures, e.g. during an XC outage; rerun later to continue). Fuzzy matches (3, 5) that are another species' name or alias are rejected. The build validates cached names again: an XC name must be the species' own name or alias, or a genus transfer within the same taxon group that is not another species' name.
+Each entry records how it was matched (`method`). Failed requests are never cached as "no XC name" (the run stops after 20 consecutive failures, e.g. during an XC outage; rerun later to continue). Fuzzy matches (3, 5) that are another species' name or alias are rejected. Reviewed false matches in `overrides/rejected_species_aliases.csv` are rejected even when source names or cached aliases would otherwise qualify. The build removes these names from both XC mappings and published aliases, including merge-only builds. The build validates cached names again: an XC name must be the species' own name or alias, or a genus transfer within the same taxon group that is not another species' name.
 
 | Flag | Description |
 |------|-------------|

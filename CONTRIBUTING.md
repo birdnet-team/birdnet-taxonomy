@@ -208,6 +208,11 @@ Rules:
 - Do not use an alias that is the canonical scientific name of another included species.
 - Keep each alias reviewed and source-backed; broad synonym imports belong in collectors, not this file.
 
+Reviewed false alias matches belong in `overrides/rejected_species_aliases.csv`
+(`scientific_name`, `alias`, `source`, `notes`). Use it only for a source-backed
+claim that two names identify different species; the collector and the build
+reject that pair without blocking legitimate synonyms for other species.
+
 ## Pull Requests
 
 AI-assisted contributions are welcome. If you use AI tools, keep the output focused on a single issue, feature, or cleanup rather than submitting large mixed changes or oversized commits.
