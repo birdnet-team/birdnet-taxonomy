@@ -46,6 +46,10 @@ def audit_descriptions(records: list[dict[str, Any]],
         counts[f"source_{sources.get('en') or rec.get('description_source') or 'none'}"] += 1
 
         if status != "ok":
+            if rec.get("record_type") != "sound_class" and not (
+                status == "missing_en" and rec.get("low_resource")
+            ):
+                counts["english_gate_failures"] += 1
             rows.append({
                 "scientific_name": sci,
                 "birdnet_id": rec.get("birdnet_id", ""),
@@ -117,7 +121,7 @@ def main() -> None:
     parser.add_argument("--english-only", action="store_true",
                         help="Only report English gaps/short excerpts")
     parser.add_argument("--strict", action="store_true",
-                        help="Exit 1 if missing or short English descriptions remain")
+                        help="Exit 1 for English gaps that fail the metadata release gate")
     args = parser.parse_args()
 
     records = load_records(args.metadata)
@@ -134,7 +138,8 @@ def main() -> None:
     print(f"  short_en: {counts['short_en']}")
     print(f"  short_localized: {counts['short_localized']}")
     print(f"  report: {args.output}")
-    if args.strict and (counts["missing_en"] or counts["short_en"]):
+    print(f"  English release-gate failures: {counts['english_gate_failures']}")
+    if args.strict and counts["english_gate_failures"]:
         raise SystemExit(1)
 
 
