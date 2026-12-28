@@ -370,9 +370,10 @@ python -m utils.audit_descriptions --output dev/description_audit.csv
 ```
 
 By default this report includes short excerpts in every available locale plus
-English release-gate gaps. Add `--english-only` to report only the English gate,
-`--min-english-words N` to change the gate, or `--strict` to exit with an error on
-gaps. `python -m utils.audit_metadata` checks the built metadata the same way, with
+English coverage gaps. Add `--english-only` to omit other locales,
+`--min-english-words N` to change the threshold, or `--strict` to fail on English
+release-gate gaps. Sound-class descriptions and missing English text for
+low-resource records remain in the coverage report but do not fail the gate. `python -m utils.audit_metadata` checks the built metadata the same way, with
 `--min-english-words N`, `--sample-limit N`, `--strict`, and `--self-test`.
 Prefer Wikipedia quality refetches before optional LLM fallback:
 
